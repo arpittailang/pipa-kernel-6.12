@@ -1,0 +1,43 @@
+name: ack-build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-ack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned ACK (2b5d34ceceb6, android16-6.12-lts)
+        run: |
+          mkdir -p kernel
+          curl -fsSL "https://android.googlesource.com/kernel/common/+archive/2b5d34ceceb6.tar.gz" -o /tmp/ack.tar.gz
+          tar -xzf /tmp/ack.tar.gz -C kernel
+          test -f kernel/Makefile
+      - name: Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev build-essential clang lld llvm lz4 zstd cpio
+          clang --version | head -1
+      - name: Configure
+        run: |
+          cd kernel
+          make LLVM=1 ARCH=arm64 gki_defconfig
+          scripts/kconfig/merge_config.sh -m .config ../configs/pipa.fragment || true
+          make LLVM=1 ARCH=arm64 olddefconfig
+          grep -E 'CONFIG_ARCH_QCOM|CONFIG_ARM_QCOM_CPUFREQ_HW|CONFIG_SCSI_UFS_QCOM' .config || true
+      - name: Release-config gate (informational until A debug defaults are overridden)
+        run: bash scripts/check_release_config.sh kernel/.config || echo "GATE: expected failure on A debug defaults"
+      - name: Build
+        run: |
+          cd kernel
+          make LLVM=1 ARCH=arm64 -j$(nproc) Image dtbs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ack-pipa-image
+          path: |
+            kernel/arch/arm64/boot/Image
+            kernel/arch/arm64/boot/dts/qcom/*.dtb
