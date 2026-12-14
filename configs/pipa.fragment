@@ -43,3 +43,5 @@ CONFIG_USB_CONFIGFS_F_MTP=y
 # The debug variant merges configs/debug.fragment afterwards, which re-enables them.
 # CONFIG_KASAN is not set
 # CONFIG_KASAN_HW_TAGS is not set
+# Bootloader cmdline only (A sets CONFIG_CMDLINE_EXTEND); also drops cgroup_disable=pressure.
+CONFIG_CMDLINE=""
