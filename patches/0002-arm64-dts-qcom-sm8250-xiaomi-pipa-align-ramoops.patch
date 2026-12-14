@@ -1,0 +1,52 @@
+From d956efed7a6a2458bdbc01cc6ecab07e404f6c02 Mon Sep 17 00:00:00 2001
+From: Arpit Tailang <arpittailang@gmail.com>
+Date: Mon, 14 Dec 2026 20:44:13 +0530
+Subject: [PATCH] arm64: dts: qcom: sm8250-xiaomi-pipa: align ramoops and keep
+ splash
+
+The pipa vendor userspace (HyperOS 4 port, running kernel C3) reads pstore
+records with 1 MiB records, a 2 MiB console, a 1 MiB pmsg buffer and no ECC
+(verified live from /sys/module/ramoops/parameters/*). The upstream node uses
+4 KiB records and 16-byte ECC, which changes the record format and makes those
+dumps undecodable when recovery runs the C3 kernel. Keep the address
+(0xb0000000, also the live value) and the 4 MiB total size.
+
+Disable simple-framebuffer for M1: the active panel mode is 1800x2880 video
+mode but the bootloader stride/format is not proven; writing a wrong format
+would corrupt the bootloader splash.
+
+Sources: [E:2b5d34ceceb6 arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts]
+[C1:live-dt reserved-memory] [L:/sys/module/ramoops/parameters]
+
+Signed-off-by: Arpit Tailang <arpittailang@gmail.com>
+---
+ arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
+index 86e1f7f..d1d8ec0 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-pipa.dts
+@@ -42,6 +42,7 @@
+ 
+ 		framebuffer: framebuffer@9c000000 {
+ 			compatible = "simple-framebuffer";
++			status = "disabled";
+ 			reg = <0x0 0x9c000000 0x0 0x2300000>;
+ 			width = <1800>;
+ 			height = <2880>;
+@@ -153,9 +154,9 @@
+ 		ramoops@b0000000 {
+ 			compatible = "ramoops";
+ 			reg = <0x0 0xb0000000 0x0 0x400000>;
+-			record-size = <0x1000>;
++			record-size = <0x100000>;
+ 			console-size = <0x200000>;
+-			ecc-size = <16>;
++			pmsg-size = <0x100000>;
+ 			no-map;
+ 		};
+ 	};
+-- 
+2.56.1.windows.2
+
