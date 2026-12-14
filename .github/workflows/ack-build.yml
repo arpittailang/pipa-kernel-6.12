@@ -1,6 +1,18 @@
 name: ack-build
 on:
   workflow_dispatch:
+    inputs:
+      c2_release_tag:
+        description: Release tag holding the private C2 boot.img asset
+        required: true
+        default: c2-inputs
+      c2_asset_name:
+        description: Asset file name
+        required: true
+        default: boot.img
+      c2_expected_sha256:
+        description: Expected SHA-256 of the C2 boot.img (fail closed on mismatch)
+        required: true
   push:
     branches: [main]
 permissions:
@@ -73,3 +85,74 @@ jobs:
         with:
           name: ack-pipa-image
           path: out/
+
+  package-kernel-only:
+    if: github.event_name == 'workflow_dispatch'
+    needs: build-ack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ack-pipa-image
+          path: built
+      - name: Fetch pinned AOSP mkbootimg tools (d2bb0af5)
+        run: |
+          mkdir -p tools
+          for f in unpack_bootimg.py mkbootimg.py; do
+            curl -fsSL "https://android.googlesource.com/platform/system/tools/mkbootimg/+/d2bb0af5ba6d3198a3e99529c97eda1be0b5a093/$f?format=TEXT" | base64 -d > "tools/$f"
+          done
+          grep -q 'def main' tools/unpack_bootimg.py
+      - name: Download private C2 boot.img
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "${{ inputs.c2_release_tag }}" --pattern "${{ inputs.c2_asset_name }}" --dir private --clobber
+          test -f "private/${{ inputs.c2_asset_name }}"
+          ACTUAL=$(sha256sum "private/${{ inputs.c2_asset_name }}" | cut -d' ' -f1)
+          echo "input sha256: $ACTUAL"
+          test "$ACTUAL" = "${{ inputs.c2_expected_sha256 }}"
+      - name: Repack with the built kernel only
+        run: |
+          set -euo pipefail
+          python3 tools/unpack_bootimg.py --boot_img "private/${{ inputs.c2_asset_name }}" --out in > in.txt
+          cat in.txt
+          PAGESIZE=4096
+          OSV=$(sed -n 's/^os version: //p' in.txt)
+          OSP=$(sed -n 's/^os patch level: //p' in.txt)
+          test -n "$OSV" && test -n "$OSP"
+          KERN=$(stat -c %s in/kernel)
+          RAM=$(stat -c %s in/ramdisk)
+          OFF=$(( PAGESIZE + (KERN + PAGESIZE - 1) / PAGESIZE * PAGESIZE ))
+          python3 -c "import sys; img=open(sys.argv[1],'rb').read(); ram=open(sys.argv[2],'rb').read(); off=int(sys.argv[3]); assert img[off:off+len(ram)]==ram, 'ramdisk not at 4096-page offset'; print('page-4096 layout verified at', off)" "private/${{ inputs.c2_asset_name }}" in/ramdisk "$OFF"
+          python3 tools/mkbootimg.py --header_version 3 --kernel built/Image --ramdisk in/ramdisk --pagesize "$PAGESIZE" --os_version "$OSV" --os_patch_level "$OSP" --cmdline "" --output m1-kernel-only.img
+          python3 tools/unpack_bootimg.py --boot_img m1-kernel-only.img --out out > out.txt
+          cat out.txt
+      - name: Verify only the kernel changed
+        run: |
+          set -euo pipefail
+          diff <(grep -v '^kernel' in.txt) <(grep -v '^kernel' out.txt)
+          sha256sum in/ramdisk out/ramdisk
+          test "$(sha256sum in/ramdisk | cut -d' ' -f1)" = "$(sha256sum out/ramdisk | cut -d' ' -f1)"
+          sha256sum built/Image out/kernel
+          test "$(sha256sum built/Image | cut -d' ' -f1)" = "$(sha256sum out/kernel | cut -d' ' -f1)"
+          test "$(stat -c %s built/Image)" = "$(stat -c %s out/kernel)"
+      - name: Manifest and checksums
+        run: |
+          { echo "input:  $(sha256sum "private/${{ inputs.c2_asset_name }}")"; echo "input ramdisk: $(sha256sum in/ramdisk)"; echo "output: $(sha256sum m1-kernel-only.img)"; echo "kernel: $(sha256sum built/Image)"; echo "mkbootimg commit: d2bb0af5ba6d3198a3e99529c97eda1be0b5a093"; echo "-- input header --"; cat in.txt; echo "-- output header --"; cat out.txt; } > m1-kernel-only-manifest.txt
+          cat m1-kernel-only-manifest.txt
+          sha256sum m1-kernel-only.img m1-kernel-only-manifest.txt > m1-kernel-only-sha256.txt
+      - name: Remove private input and unpacked files
+        if: always()
+        run: rm -rf private in out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m1-kernel-only-format-validated
+          path: |
+            m1-kernel-only.img
+            m1-kernel-only-manifest.txt
+            m1-kernel-only-sha256.txt
