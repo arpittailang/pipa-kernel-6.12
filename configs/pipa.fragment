@@ -45,3 +45,5 @@ CONFIG_USB_CONFIGFS_F_MTP=y
 # CONFIG_KASAN_HW_TAGS is not set
 # Bootloader cmdline only (A sets CONFIG_CMDLINE_EXTEND); also drops cgroup_disable=pressure.
 CONFIG_CMDLINE=""
+# Bounded panic: no -1 (B-13); ramoops keeps the log across the reboot.
+CONFIG_PANIC_TIMEOUT=5
