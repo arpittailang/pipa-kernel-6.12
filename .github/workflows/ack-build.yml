@@ -17,28 +17,59 @@ jobs:
           curl -fsSL "https://android.googlesource.com/kernel/common/+archive/2b5d34ceceb6.tar.gz" -o /tmp/ack.tar.gz
           tar -xzf /tmp/ack.tar.gz -C kernel
           test -f kernel/Makefile
+      - name: Snapshot ACK as git baseline
+        run: |
+          cd kernel
+          git init -q
+          git config user.email ci@ci
+          git config user.name ci
+          git add -A
+          git commit -qm "ACK 2b5d34ceceb6 baseline"
+          echo "BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Toolchain
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev build-essential clang lld llvm lz4 zstd cpio libdw-dev
           clang --version | head -1
-      - name: Configure
+      - name: Configure (gki_defconfig + pipa fragment)
         run: |
           cd kernel
           make LLVM=1 ARCH=arm64 gki_defconfig
-          scripts/kconfig/merge_config.sh -m .config ../configs/pipa.fragment || true
+          scripts/kconfig/merge_config.sh -m .config ../configs/pipa.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
-          grep -E 'CONFIG_ARCH_QCOM|CONFIG_ARM_QCOM_CPUFREQ_HW|CONFIG_SCSI_UFS_QCOM' .config || true
-      - name: Release-config gate (informational until A debug defaults are overridden)
+          mkdir -p ../out
+          cp .config ../out/pipa.config
+      - name: Apply M1 patch series
         run: |
-          bash scripts/check_release_config.sh kernel/.config || echo "GATE expected failure on A debug defaults"
-      - name: Build
+          set -euo pipefail
+          cd kernel
+          shopt -s nullglob
+          patches=(../patches/*.patch)
+          if [ ${#patches[@]} -eq 0 ]; then echo "ERROR: no patches found in patches/"; exit 1; fi
+          for p in "${patches[@]}"; do
+            echo "== applying $p"
+            git apply --check "$p"
+            git apply "$p"
+          done
+          git status --short
+      - name: Protected-path gate
+        run: bash scripts/check_protected_paths.sh kernel "$BASE"
+      - name: Release-config gate
+        run: bash scripts/check_release_config.sh kernel/.config
+      - name: Build Image and Qualcomm DTBs
         run: |
           cd kernel
           make LLVM=1 ARCH=arm64 -j$(nproc) Image dtbs
+      - name: Collect artifacts and checksums
+        run: |
+          mkdir -p out
+          cp kernel/arch/arm64/boot/Image out/
+          find kernel/arch/arm64/boot/dts/qcom -name '*.dtb' -exec cp {} out/ \;
+          cp kernel/.config out/pipa.config
+          cd out
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: ack-pipa-image
-          path: |
-            kernel/arch/arm64/boot/Image
-            kernel/arch/arm64/boot/dts/qcom/*.dtb
+          path: out/
