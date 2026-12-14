@@ -1,0 +1,35 @@
+name: validate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  repo-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          bash -n scripts/check_release_config.sh
+          bash -n scripts/check_protected_paths.sh
+      - name: Layout
+        run: |
+          test -f configs/pipa.fragment
+          test -f configs/debug.fragment
+          test -f docs/BASE.md
+          test -f docs/CONTRACT.md
+      - name: Release-config gate self-test
+        run: |
+          printf 'CONFIG_KASAN=y\n' > /tmp/bad.config
+          if bash scripts/check_release_config.sh /tmp/bad.config; then echo "gate did not reject KASAN"; exit 1; fi
+          printf '# CONFIG_KASAN is not set\n' > /tmp/good.config
+          bash scripts/check_release_config.sh /tmp/good.config
+      - name: Protected-path gate self-test
+        run: |
+          rm -rf /tmp/kt && mkdir -p /tmp/kt/drivers/of && cd /tmp/kt
+          git init -q && git config user.email ci@ci && git config user.name ci
+          echo a > drivers/of/base.c && git add . && git commit -qm base
+          echo b >> drivers/of/base.c && git commit -qam change
+          if bash "$GITHUB_WORKSPACE/scripts/check_protected_paths.sh" .; then echo "gate did not reject protected path"; exit 1; fi
