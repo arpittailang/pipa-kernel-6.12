@@ -30,7 +30,8 @@ jobs:
           make LLVM=1 ARCH=arm64 olddefconfig
           grep -E 'CONFIG_ARCH_QCOM|CONFIG_ARM_QCOM_CPUFREQ_HW|CONFIG_SCSI_UFS_QCOM' .config || true
       - name: Release-config gate (informational until A debug defaults are overridden)
-        run: bash scripts/check_release_config.sh kernel/.config || echo "GATE: expected failure on A debug defaults"
+        run: |
+          bash scripts/check_release_config.sh kernel/.config || echo "GATE expected failure on A debug defaults"
       - name: Build
         run: |
           cd kernel
