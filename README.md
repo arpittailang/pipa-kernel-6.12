@@ -1,4 +1,4 @@
-# pipa-kernel-6.12
+# pipa-kernel-6.12 Bringup for Xiaomi pad 6
 
 Research and bring-up work for a Linux 6.12 kernel (Android Common Kernel `android16-6.12-lts`) on the **Xiaomi Pad 6 ("pipa", Qualcomm SM8250 / kona)**.
 
