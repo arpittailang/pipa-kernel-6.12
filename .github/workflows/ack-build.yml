@@ -103,10 +103,11 @@ jobs:
       - name: Fetch pinned AOSP mkbootimg tools (d2bb0af5)
         run: |
           mkdir -p tools
-          for f in unpack_bootimg.py mkbootimg.py; do
-            curl -fsSL "https://android.googlesource.com/platform/system/tools/mkbootimg/+/d2bb0af5ba6d3198a3e99529c97eda1be0b5a093/$f?format=TEXT" | base64 -d > "tools/$f"
-          done
-          grep -q 'def main' tools/unpack_bootimg.py
+          git clone -q https://android.googlesource.com/platform/system/tools/mkbootimg tools/mkbootimg
+          git -C tools/mkbootimg checkout -q d2bb0af5ba6d3198a3e99529c97eda1be0b5a093
+          git -C tools/mkbootimg rev-parse HEAD
+          python3 tools/mkbootimg/unpack_bootimg.py --help > /dev/null
+          python3 tools/mkbootimg/mkbootimg.py --help > /dev/null
       - name: Download private C2 boot.img
         env:
           GH_TOKEN: ${{ github.token }}
@@ -119,7 +120,7 @@ jobs:
       - name: Repack with the built kernel only
         run: |
           set -euo pipefail
-          python3 tools/unpack_bootimg.py --boot_img "private/${{ inputs.c2_asset_name }}" --out in > in.txt
+          python3 tools/mkbootimg/unpack_bootimg.py --boot_img "private/${{ inputs.c2_asset_name }}" --out in > in.txt
           cat in.txt
           PAGESIZE=4096
           OSV=$(sed -n 's/^os version: //p' in.txt)
@@ -129,8 +130,8 @@ jobs:
           RAM=$(stat -c %s in/ramdisk)
           OFF=$(( PAGESIZE + (KERN + PAGESIZE - 1) / PAGESIZE * PAGESIZE ))
           python3 -c "import sys; img=open(sys.argv[1],'rb').read(); ram=open(sys.argv[2],'rb').read(); off=int(sys.argv[3]); assert img[off:off+len(ram)]==ram, 'ramdisk not at 4096-page offset'; print('page-4096 layout verified at', off)" "private/${{ inputs.c2_asset_name }}" in/ramdisk "$OFF"
-          python3 tools/mkbootimg.py --header_version 3 --kernel built/Image --ramdisk in/ramdisk --pagesize "$PAGESIZE" --os_version "$OSV" --os_patch_level "$OSP" --cmdline "" --output m1-kernel-only.img
-          python3 tools/unpack_bootimg.py --boot_img m1-kernel-only.img --out out > out.txt
+          python3 tools/mkbootimg/mkbootimg.py --header_version 3 --kernel built/Image --ramdisk in/ramdisk --pagesize "$PAGESIZE" --os_version "$OSV" --os_patch_level "$OSP" --cmdline "" --output m1-kernel-only.img
+          python3 tools/mkbootimg/unpack_bootimg.py --boot_img m1-kernel-only.img --out out > out.txt
           cat out.txt
       - name: Verify only the kernel changed
         run: |
