@@ -38,3 +38,8 @@ CONFIG_ARM_QCOM_CPUFREQ_HW=y
 # --- USB gadget ---
 CONFIG_USB_DWC3_QCOM=y
 CONFIG_USB_CONFIGFS_F_MTP=y
+
+# Release builds: A's gki_defconfig enables debug options (docs/BASE.md).
+# The debug variant merges configs/debug.fragment afterwards, which re-enables them.
+# CONFIG_KASAN is not set
+# CONFIG_KASAN_HW_TAGS is not set
