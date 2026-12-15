@@ -89,6 +89,10 @@ jobs:
           chmod +x scripts/config
           scripts/config --set-str MODULE_SIG_KEY "certs/signing_key.pem"
           scripts/config --set-val MODULE_SIG_FORCE y
+          # ../firmware-pipa is not published; embedded touch/Wi-Fi/regulatory
+          # firmware is removed for the boot-parity build only.
+          scripts/config --set-str EXTRA_FIRMWARE ""
+          scripts/config --set-str EXTRA_FIRMWARE_DIR ""
           make LLVM=1 ARCH=arm64 olddefconfig
 
       - name: Build kernel
