@@ -59,7 +59,7 @@ jobs:
 
       - name: Toolchain (clang/lld 20.1.8)
         run: |
-          wget -qO- https://apt.llvm.org/llvm-sha256-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
           sudo apt-get install -y clang-20 lld-20 llvm-20 bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod
