@@ -81,6 +81,7 @@ jobs:
           set -euo pipefail
           cd kernel
           cp ../configs/parity.config .config
+          chmod +x scripts/config
           scripts/config --set-str MODULE_SIG_KEY "certs/signing_key.pem"
           scripts/config --set-val MODULE_SIG_FORCE y
           make LLVM=1 ARCH=arm64 olddefconfig
