@@ -25,6 +25,10 @@ CONFIG_REGULATOR_QCOM_RPMH=y
 CONFIG_REGULATOR_QCOM_SPMI=y
 CONFIG_QCOM_SPMI_ADC5=y
 
+# --- KernelSU (root solution) ---
+# Source is fetched at CI time from https://github.com/tiann/KernelSU tag v3.3.2.
+CONFIG_KSU=y
+
 # --- Thermal safety (M1) ---
 CONFIG_QCOM_TSENS=y
 CONFIG_QCOM_LMH=y

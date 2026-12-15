@@ -1,4 +1,4 @@
-name: ack-build
+﻿name: ack-build
 on:
   workflow_dispatch:
     inputs:
@@ -43,12 +43,23 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev build-essential clang lld llvm lz4 zstd cpio libdw-dev
           clang --version | head -1
+      - name: Fetch KernelSU v3.3.2 and wire into kernel tree
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v3.3.2 https://github.com/tiann/KernelSU kernelsu
+          test -d kernelsu/kernel
+          ln -s "$(realpath --relative-to=kernel/drivers kernelsu/kernel)" kernel/drivers/kernelsu
+          printf '\nobj-$(CONFIG_KSU) += kernelsu/\n' >> kernel/drivers/Makefile
+          sed -i '/^endmenu/i source "drivers/kernelsu/Kconfig"' kernel/drivers/Kconfig
+          tail -2 kernel/drivers/Makefile
+          grep -n 'drivers/kernelsu/Kconfig' kernel/drivers/Kconfig
       - name: Configure (gki_defconfig + pipa fragment)
         run: |
           cd kernel
           make LLVM=1 ARCH=arm64 gki_defconfig
           scripts/kconfig/merge_config.sh -m .config ../configs/pipa.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
+          grep -q '^CONFIG_KSU=y' .config || { echo "ERROR: CONFIG_KSU did not resolve to y"; grep -n KSU .config || true; exit 1; }
           mkdir -p ../out
           cp .config ../out/pipa.config
       - name: Apply M1 patch series
