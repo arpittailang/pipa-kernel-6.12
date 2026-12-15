@@ -29,6 +29,11 @@ CONFIG_QCOM_SPMI_ADC5=y
 # Source is fetched at CI time from https://github.com/tiann/KernelSU tag v3.3.2.
 CONFIG_KSU=y
 
+# --- Display ---
+# simpledrm would claim DRM card0 from the bootloader framebuffer, pushing
+# msm_dpu to card1 which the vendor display HAL does not handle.
+# CONFIG_DRM_SIMPLEDRM is not set
+
 # --- Thermal safety (M1) ---
 CONFIG_QCOM_TSENS=y
 CONFIG_QCOM_LMH=y

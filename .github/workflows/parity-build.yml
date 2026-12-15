@@ -104,6 +104,10 @@ jobs:
           # firmware is removed for the boot-parity build only.
           scripts/config --set-str EXTRA_FIRMWARE ""
           scripts/config --set-str EXTRA_FIRMWARE_DIR ""
+          # simpledrm takes DRM card0 from the bootloader framebuffer before
+          # msm_dpu registers, leaving msm on card1, which the vendor display
+          # HAL and its SELinux labels do not expect.
+          scripts/config --disable DRM_SIMPLEDRM
           make LLVM=1 ARCH=arm64 olddefconfig
 
       - name: Build kernel
