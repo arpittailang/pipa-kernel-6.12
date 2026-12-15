@@ -2,7 +2,7 @@
 
 Research and bring-up work for a Linux 6.12 kernel (Android Common Kernel `android16-6.12-lts`) on the **Xiaomi Pad 6 ("pipa", Qualcomm SM8250 / kona)**.
 
-**Status: PAUSED. Nothing here has booted on the device yet.** The last kernel-only temporary boot (`fastboot boot`) was accepted by the bootloader but produced a black screen with no USB device and no attributable 6.12 kernel log. The cause is unknown. Do not treat any part of this repository as stable, working, or device-tested.
+**Status: ACTIVE. Nothing here has booted on the device yet.** The last kernel-only temporary boot (`fastboot boot`) was accepted by the bootloader but produced a black screen with no USB device and no attributable 6.12 kernel log. The cause is unknown. Do not treat any part of this repository as stable, working, or device-tested.
 
 ## What is here
 
