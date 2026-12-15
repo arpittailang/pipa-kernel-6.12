@@ -57,6 +57,11 @@ jobs:
           git -C kernel checkout ${{ inputs.upstream_sha }}
           git -C kernel rev-parse HEAD
 
+      - name: Normalise executable bits (upstream upload lost them)
+        run: |
+          chmod -R u+x kernel/scripts
+          find kernel -path kernel/scripts -prune -o -type f \( -name '*.sh' -o -name '*.pl' -o -name '*.py' \) -print0 | xargs -0 -r chmod u+x
+
       - name: Toolchain (clang/lld 20.1.8)
         run: |
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
