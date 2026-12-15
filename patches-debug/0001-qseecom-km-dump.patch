@@ -1,0 +1,81 @@
+diff --git a/drivers/misc/qseecom/qseecom.c b/drivers/misc/qseecom/qseecom.c
+index 3c23bc2..c613dc3 100644
+--- a/drivers/misc/qseecom/qseecom.c
++++ b/drivers/misc/qseecom/qseecom.c
+@@ -3886,6 +3886,23 @@ static int __qseecom_process_reentrancy(struct qseecom_command_scm_resp *resp,
+ 	return ret;
+ }
+ 
++
++static atomic_t pipa_dbg_n = ATOMIC_INIT(0);
++
++static void pipa_dbg_dump(const char *tag, u64 pa, u32 len)
++{
++	u32 n = min_t(u32, len, 64), i;
++	const u8 *p;
++
++	if (pa < 0x80000000ULL || pa >= 0x100000000ULL)
++		return;
++	p = (const u8 *)phys_to_virt((phys_addr_t)pa);
++	pr_err("pipa-dbg %s pa=%#llx len=%u:", tag, pa, len);
++	for (i = 0; i < n; i++)
++		pr_cont(" %02x", p[i]);
++	pr_cont("\n");
++}
++
+ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
+ 			struct qseecom_send_cmd_req *req,
+ 			bool is_phys_adr)
+@@ -4032,6 +4049,30 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
+ 			return ret;
+ 		}
+ 	}
++	{
++		int dn = atomic_inc_return(&pipa_dbg_n);
++
++		if (dn <= 60) {
++			u64 rq_pa, rs_pa;
++			u32 rq_len, rs_len;
++
++			if (qseecom.qsee_version < QSEE_VERSION_40) {
++				rq_pa = send_data_req.req_ptr;
++				rs_pa = send_data_req.rsp_ptr;
++				rq_len = send_data_req.req_len;
++				rs_len = send_data_req.rsp_len;
++			} else {
++				rq_pa = send_data_req_64bit.req_ptr;
++				rs_pa = send_data_req_64bit.rsp_ptr;
++				rq_len = send_data_req_64bit.req_len;
++				rs_len = send_data_req_64bit.rsp_len;
++			}
++			pr_err("pipa-dbg#%d app=%u cmd=%u req=%#llx/%u rsp=%#llx/%u\n",
++				dn, data->client.app_id, *(u32 *)cmd_buf,
++				rq_pa, rq_len, rs_pa, rs_len);
++			pipa_dbg_dump("req", rq_pa, rq_len);
++		}
++	}
+ 
+ 	__qseecom_reentrancy_check_if_this_app_blocked(ptr_app);
+ 
+@@ -4074,6 +4115,21 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
+ 			goto exit;
+ 		}
+ 	}
++	{
++		u64 rs_pa = 0;
++		u32 rs_len = 0;
++
++		if (qseecom.qsee_version < QSEE_VERSION_40) {
++			rs_pa = send_data_req.rsp_ptr;
++			rs_len = send_data_req.rsp_len;
++		} else {
++			rs_pa = send_data_req_64bit.rsp_ptr;
++			rs_len = send_data_req_64bit.rsp_len;
++		}
++		pr_err("pipa-dbg rsp result=%u type=%u data=%u\n",
++			resp.result, resp.resp_type, resp.data);
++		pipa_dbg_dump("rsp", rs_pa, rs_len);
++	}
+ exit:
+ 	return ret;
+ }

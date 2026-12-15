@@ -35,6 +35,10 @@ on:
         description: Size of the vendor_dlkm partition in MiB (empty = boot.img only)
         required: false
         default: ""
+      debug_qseecom_dump:
+        description: Apply the qseecom keymaster request/response dump patch (true/false)
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -56,6 +60,13 @@ jobs:
           git clone --filter=blob:none "https://github.com/${UPSTREAM_REPO}" kernel
           git -C kernel checkout ${{ inputs.upstream_sha }}
           git -C kernel rev-parse HEAD
+
+      - name: Apply qseecom keymaster dump patch
+        if: inputs.debug_qseecom_dump == 'true'
+        run: |
+          set -euo pipefail
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0001-qseecom-km-dump.patch"
+          git -C kernel diff --stat
 
       - name: Normalise executable bits (upstream upload lost them)
         run: |
