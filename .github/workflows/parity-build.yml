@@ -1,0 +1,195 @@
+name: parity-build
+
+# Boot-parity build for pipa on ACK 6.12.
+#
+# Baseline: mengguizzz/xiaomi-pipa-mainline-android_ack6.12.x at a pinned
+# commit, built with his released configuration (extracted from the released
+# Image's IKCONFIG, committed as configs/parity.config) and his toolchain
+# generation (clang/lld 20.1.8). Modules are signed with OUR key from the
+# MODULE_SIG_KEY_B64 secret - his key is never used.
+#
+# Outputs (private workflow artifacts): repacked boot-parity.img (his boot
+# image, kernel replaced only), his unmodified dtbo.img and vendor_boot.img,
+# a rebuilt vendor_dlkm.img, SHA256SUMS and the mkbootimg command used.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_sha:
+        description: Upstream commit to build
+        required: true
+        default: dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0
+      boot_asset_sha256:
+        description: Expected SHA-256 of boot-no_ksu.img (release 14.12.2026-r1)
+        required: true
+        default: 0efd90c0685b1ce688b07b744203622b3a51c0d150dddcaa4e9346feac94265e
+      dtbo_asset_sha256:
+        description: Expected SHA-256 of dtbo.img
+        required: true
+        default: b4eea024e62fca99b1b3868c966b173cbde7e6f3c42b1666f3b82af9cf3e9e82
+      vendor_boot_asset_sha256:
+        description: Expected SHA-256 of vendor_boot.img
+        required: true
+        default: 5e521ac5dd20f65db270f6dd57063981d79ba672c1e63ec85f3f51d9cf88563a
+      vendor_dlkm_size_mb:
+        description: Size of the vendor_dlkm partition in MiB (empty = boot.img only)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      UPSTREAM_REPO: mengguizzz/xiaomi-pipa-mainline-android_ack6.12.x
+      EXTERNAL_REPO: https://github.com/mengguizzz/xiaomi-pipa-external-drivers-ack6.12.x
+      RELEASE_TAG: 14.12.2026-r1
+      MKBOOTIMG_SHA: d2bb0af5ba6d3198a3e99529c97eda1be0b5a093
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch upstream baseline
+        run: |
+          git clone --filter=blob:none "https://github.com/${UPSTREAM_REPO}" kernel
+          git -C kernel checkout ${{ inputs.upstream_sha }}
+          git -C kernel rev-parse HEAD
+
+      - name: Toolchain (clang/lld 20.1.8)
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-sha256-key.asc | sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg
+          echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
+          sudo apt-get update
+          sudo apt-get install -y clang-20 lld-20 llvm-20 bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod
+          echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
+          clang --version | head -1
+
+      - name: Install our module-signing key
+        env:
+          MODULE_SIG_KEY_B64: ${{ secrets.MODULE_SIG_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          test -n "$MODULE_SIG_KEY_B64"
+          mkdir -p kernel/certs
+          printf '%s' "$MODULE_SIG_KEY_B64" | base64 -d > kernel/certs/signing_key.pem
+          chmod 600 kernel/certs/signing_key.pem
+
+      - name: Configure with the author's released IKCONFIG
+        run: |
+          set -euo pipefail
+          cd kernel
+          cp ../configs/parity.config .config
+          scripts/config --set-str MODULE_SIG_KEY "certs/signing_key.pem"
+          scripts/config --set-val MODULE_SIG_FORCE y
+          make LLVM=1 ARCH=arm64 olddefconfig
+
+      - name: Build kernel
+        run: |
+          if [ -n "${{ inputs.vendor_dlkm_size_mb }}" ]; then
+            make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules
+          else
+            make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image
+          fi
+
+      - name: Build external camera drivers against this kernel
+        if: inputs.vendor_dlkm_size_mb != ''
+        run: |
+          set -euo pipefail
+          git clone --depth=1 "$EXTERNAL_REPO" external
+          make -C kernel M="$PWD/external/camera" modules \
+            CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera
+
+      - name: Stage and package vendor_dlkm
+        if: inputs.vendor_dlkm_size_mb != ''
+        run: |
+          set -euo pipefail
+          REL=$(make -s -C kernel kernelrelease)
+          STAGE="$PWD/stage"
+          rm -rf "$STAGE" root vendor_dlkm.img
+          mkdir -p "$STAGE"
+          make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
+          make -C external/camera INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
+            CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
+          depmod -b "$STAGE" "$REL"
+          MODDIR="$STAGE/lib/modules/$REL"
+          rm -f "$MODDIR/build" "$MODDIR/source"
+          python3 - "$MODDIR" <<'PY'
+          import os, sys
+          moddir = sys.argv[1]
+          dep = {}
+          for line in open(os.path.join(moddir, 'modules.dep')):
+              lhs, rhs = line.strip().split(':', 1)
+              dep[os.path.basename(lhs)] = [os.path.basename(x) for x in rhs.split() if x]
+          order, seen = [], set()
+          def visit(n):
+              if n in seen:
+                  return
+              seen.add(n)
+              for x in dep.get(n, []):
+                  visit(x)
+              order.append(n)
+          for n in sorted(dep):
+              visit(n)
+          with open(os.path.join(moddir, 'modules.load'), 'w') as f:
+              for n in order:
+                  f.write(n[:-3] + '\n')
+          print('modules.load:', len(order), 'modules')
+          PY
+          head -20 "$MODDIR/modules.load"
+          mkdir -p root/lib/modules
+          cp -a "$MODDIR" root/lib/modules/
+          truncate -s ${{ inputs.vendor_dlkm_size_mb }}M vendor_dlkm.img
+          mke2fs -q -t ext4 -d root -L vendor_dlkm vendor_dlkm.img
+          echo "vendor_dlkm.img: $(stat -c %s vendor_dlkm.img) bytes"
+
+      - name: Fetch reference release assets
+        run: |
+          set -euo pipefail
+          mkdir -p ref
+          base="https://github.com/${UPSTREAM_REPO}/releases/download/${RELEASE_TAG}"
+          curl -fL --retry 3 -o ref/boot-no_ksu.img "$base/boot-no_ksu.img"
+          curl -fL --retry 3 -o ref/dtbo.img "$base/dtbo.img"
+          curl -fL --retry 3 -o ref/vendor_boot.img "$base/vendor_boot.img"
+          printf '%s  %s\n' "${{ inputs.boot_asset_sha256 }}" ref/boot-no_ksu.img \
+                            "${{ inputs.dtbo_asset_sha256 }}" ref/dtbo.img \
+                            "${{ inputs.vendor_boot_asset_sha256 }}" ref/vendor_boot.img | sha256sum -c -
+
+      - name: Repack boot.img with only the kernel replaced
+        run: |
+          set -euo pipefail
+          git clone -q https://android.googlesource.com/platform/system/tools/mkbootimg mkboot
+          git -C mkboot checkout -q "$MKBOOTIMG_SHA"
+          gzip -n -c kernel/arch/arm64/boot/Image > Image.gz
+          python3 mkboot/unpack_bootimg.py --boot_img ref/boot-no_ksu.img --out unpacked --format mkbootimg > mkboot_cmd.txt
+          sed -e 's#^mkbootimg.py#python3 mkboot/mkbootimg.py#' \
+              -e 's#--kernel [^ ]*#--kernel Image.gz#' mkboot_cmd.txt > mkboot_final.txt
+          echo " --output boot-parity.img" >> mkboot_final.txt
+          cat mkboot_final.txt
+          bash mkboot_final.txt
+          python3 mkboot/unpack_bootimg.py --boot_img ref/boot-no_ksu.img --out ref_unpacked --format info > ref_info.txt
+          python3 mkboot/unpack_bootimg.py --boot_img boot-parity.img --out new_unpacked --format info > new_info.txt
+          diff -u ref_info.txt new_info.txt || true
+          sha256sum ref_unpacked/ramdisk new_unpacked/ramdisk
+          test "$(sha256sum < ref_unpacked/ramdisk)" = "$(sha256sum < new_unpacked/ramdisk)"
+
+      - name: Checksums
+        run: |
+          set -euo pipefail
+          files="boot-parity.img ref/dtbo.img ref/vendor_boot.img"
+          if [ -f vendor_dlkm.img ]; then files="$files vendor_dlkm.img"; fi
+          sha256sum $files > SHA256SUMS
+          cat SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-artifacts
+          path: |
+            boot-parity.img
+            ref/dtbo.img
+            ref/vendor_boot.img
+            vendor_dlkm.img
+            SHA256SUMS
+            mkboot_final.txt
+            kernel/.config
