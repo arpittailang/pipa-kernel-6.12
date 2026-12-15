@@ -1,5 +1,5 @@
 diff --git a/drivers/misc/qseecom/qseecom.c b/drivers/misc/qseecom/qseecom.c
-index 3c23bc2..c613dc3 100644
+index 3c23bc2..ba1ec78 100644
 --- a/drivers/misc/qseecom/qseecom.c
 +++ b/drivers/misc/qseecom/qseecom.c
 @@ -3886,6 +3886,23 @@ static int __qseecom_process_reentrancy(struct qseecom_command_scm_resp *resp,
@@ -9,9 +9,9 @@ index 3c23bc2..c613dc3 100644
 +
 +static atomic_t pipa_dbg_n = ATOMIC_INIT(0);
 +
-+static void pipa_dbg_dump(const char *tag, u64 pa, u32 len)
++static void pipa_dbg_dump(const char *tag, u64 pa, u32 len, u32 max)
 +{
-+	u32 n = min_t(u32, len, 64), i;
++	u32 n = min_t(u32, len, max), i;
 +	const u8 *p;
 +
 +	if (pa < 0x80000000ULL || pa >= 0x100000000ULL)
@@ -26,7 +26,7 @@ index 3c23bc2..c613dc3 100644
  static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
  			struct qseecom_send_cmd_req *req,
  			bool is_phys_adr)
-@@ -4032,6 +4049,30 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
+@@ -4032,6 +4049,31 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
  			return ret;
  		}
  	}
@@ -51,13 +51,14 @@ index 3c23bc2..c613dc3 100644
 +			pr_err("pipa-dbg#%d app=%u cmd=%u req=%#llx/%u rsp=%#llx/%u\n",
 +				dn, data->client.app_id, *(u32 *)cmd_buf,
 +				rq_pa, rq_len, rs_pa, rs_len);
-+			pipa_dbg_dump("req", rq_pa, rq_len);
++			pipa_dbg_dump("req", rq_pa, rq_len,
++				(data->client.app_id == 1 && rq_len >= 100) ? 512 : 64);
 +		}
 +	}
  
  	__qseecom_reentrancy_check_if_this_app_blocked(ptr_app);
  
-@@ -4074,6 +4115,21 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
+@@ -4074,6 +4116,21 @@ static int __qseecom_send_cmd(struct qseecom_dev_handle *data,
  			goto exit;
  		}
  	}
@@ -74,8 +75,19 @@ index 3c23bc2..c613dc3 100644
 +		}
 +		pr_err("pipa-dbg rsp result=%u type=%u data=%u\n",
 +			resp.result, resp.resp_type, resp.data);
-+		pipa_dbg_dump("rsp", rs_pa, rs_len);
++		pipa_dbg_dump("rsp", rs_pa, rs_len, 64);
 +	}
  exit:
  	return ret;
  }
+@@ -7397,6 +7454,10 @@ static int __qseecom_update_qteec_req_buf(struct qseecom_qteec_modfd_req *req,
+ 		}
+ 		sg = sg_ptr->sgl;
+ 		if (sg == NULL) {
++			pr_err("pipa-dbg fd[%d]\n", i);
++			if (atomic_read(&pipa_dbg_n) <= 60)
++				pipa_dbg_dump("fd", (u64)sg_phys(sg_ptr->sgl),
++					sg_ptr->sgl->length, 48);
+ 			pr_err("sg is NULL\n");
+ 			goto err;
+ 		}

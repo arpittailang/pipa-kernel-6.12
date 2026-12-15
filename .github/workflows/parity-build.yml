@@ -177,6 +177,11 @@ jobs:
                             "${{ inputs.dtbo_asset_sha256 }}" ref/dtbo.img \
                             "${{ inputs.vendor_boot_asset_sha256 }}" ref/vendor_boot.img | sha256sum -c -
 
+      - name: Patch vendor_boot fstab (drop vendor_dlkm first-stage mount)
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_vendor_boot_fstab.py ref/vendor_boot.img vendor_boot_patched.img
+
       - name: Repack boot.img with only the kernel replaced
         run: |
           set -euo pipefail
@@ -209,7 +214,7 @@ jobs:
       - name: Checksums
         run: |
           set -euo pipefail
-          files="boot-parity.img ref/dtbo.img ref/vendor_boot.img"
+          files="boot-parity.img ref/dtbo.img ref/vendor_boot.img vendor_boot_patched.img"
           if [ -f vendor_dlkm.img ]; then files="$files vendor_dlkm.img"; fi
           sha256sum $files > SHA256SUMS
           cat SHA256SUMS
@@ -221,6 +226,7 @@ jobs:
             boot-parity.img
             ref/dtbo.img
             ref/vendor_boot.img
+            vendor_boot_patched.img
             vendor_dlkm.img
             SHA256SUMS
             mkboot_final.txt
