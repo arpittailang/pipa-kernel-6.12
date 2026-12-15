@@ -173,11 +173,22 @@ jobs:
           git -C mkboot checkout -q "$MKBOOTIMG_SHA"
           gzip -n -c kernel/arch/arm64/boot/Image > Image.gz
           python3 mkboot/unpack_bootimg.py --boot_img ref/boot-no_ksu.img --out unpacked --format mkbootimg > mkboot_cmd.txt
-          sed -e 's#^mkbootimg.py#python3 mkboot/mkbootimg.py#' \
-              -e 's#--kernel [^ ]*#--kernel Image.gz#' mkboot_cmd.txt > mkboot_final.txt
-          echo " --output boot-parity.img" >> mkboot_final.txt
-          cat mkboot_final.txt
-          bash mkboot_final.txt
+          python3 - <<'PY'
+          import shlex, subprocess, sys
+          args = shlex.split(open('mkboot_cmd.txt').read())
+          if args and args[0].endswith('mkbootimg.py'):
+              args = args[1:]
+          out, i = [], 0
+          while i < len(args):
+              if args[i] == '--kernel':
+                  out += ['--kernel', 'Image.gz']; i += 2
+              else:
+                  out.append(args[i]); i += 1
+          cmd = [sys.executable, 'mkboot/mkbootimg.py'] + out + ['--output', 'boot-parity.img']
+          open('mkboot_final.txt', 'w').write(' '.join(shlex.quote(c) for c in cmd) + '\n')
+          print(' '.join(shlex.quote(c) for c in cmd))
+          subprocess.check_call(cmd)
+          PY
           python3 mkboot/unpack_bootimg.py --boot_img ref/boot-no_ksu.img --out ref_unpacked --format info > ref_info.txt
           python3 mkboot/unpack_bootimg.py --boot_img boot-parity.img --out new_unpacked --format info > new_info.txt
           diff -u ref_info.txt new_info.txt || true
