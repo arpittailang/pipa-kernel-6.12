@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Static check for the debug-only KGSL fault-capture instrumentation.
+# Static check for the debug-only KGSL fault-capture experiment.
 # Confirms the patch targets the A650/A6xx path, is config-guarded, and that
 # the release configuration leaves the option disabled.
 set -euo pipefail
@@ -19,6 +19,11 @@ check 'drivers/gpu/msm/adreno_a6xx\.c' "$patch" 'patch does not instrument the A
 check 'A6XX_CP_PROTECT_CNTL' "$patch" 'CP protection control register not captured in the a6xx path'
 check 'A6XX_RBBM_PERFCTR_SRAM_INIT_STATUS' "$patch" 'perf-counter SRAM init status not captured'
 check 'kgsl-fault-capture: pt ctx=' "$patch" 'pagetable-switch capture missing'
+check 'a6xx_perfctr_sram_init_blocked' "$patch" 'protect-table capability check missing'
+check 'a6xx_protect_range_covers' "$patch" 'protect-span predicate missing'
+check 'a6xx_protect_range_selftest' "$patch" 'source-level self-test missing'
+check 'perfctr SRAM init skipped' "$patch" 'skip log line missing'
+check 'adreno_a6xx_preempt\.c' "$patch" 'preemption postamble site not guarded'
 check 'config QCOM_KGSL_FAULT_CAPTURE' "$patch" 'Kconfig symbol missing from the patch'
 check 'if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)' "$patch" 'instrumentation is not config-guarded'
 check '#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)' "$patch" 'instrumentation is not an #if guard'

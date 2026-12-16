@@ -19,10 +19,87 @@ index 6cc80da..59ffc35 100644
 +
  endif # QCOM_KGSL
 diff --git a/drivers/gpu/msm/adreno_a6xx.c b/drivers/gpu/msm/adreno_a6xx.c
-index ca3cb71..c40cbb5 100644
+index ca3cb71..564767d 100644
 --- a/drivers/gpu/msm/adreno_a6xx.c
 +++ b/drivers/gpu/msm/adreno_a6xx.c
-@@ -1546,6 +1546,25 @@ static void a6xx_cp_hw_err_callback(struct adreno_device *adreno_dev, int bit)
+@@ -240,6 +240,10 @@ static int a6xx_nogmu_init(struct adreno_device *adreno_dev)
+ 	return a6xx_init(adreno_dev);
+ }
+ 
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++static void a6xx_protect_range_selftest(void);
++#endif
++
+ static void a6xx_protect_init(struct adreno_device *adreno_dev)
+ {
+ 	struct kgsl_device *device = KGSL_DEVICE(adreno_dev);
+@@ -269,8 +273,65 @@ static void a6xx_protect_init(struct adreno_device *adreno_dev)
+ 			(regs[i].start & 0x3ffff) | ((count & 0x1fff) << 18) |
+ 			(regs[i].noaccess << 31));
+ 	}
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++	a6xx_protect_range_selftest();
++#endif
++}
++
++/*
++ * a6xx_protect_range_covers() - Check if a protect span covers a register
++ * @regs: protect table of the target
++ * @reg: register dword offset
++ *
++ * Protect spans block CP writes to covered registers (struct
++ * adreno_protected_regs documents noaccess=0 as "can be read but not
++ * written"), so a covered register can never be written by the CP.
++ */
++static bool a6xx_protect_range_covers(const struct adreno_protected_regs *regs,
++		u32 reg)
++{
++	int i;
++
++	for (i = 0; regs[i].reg; i++) {
++		if (reg >= regs[i].start && reg <= regs[i].end)
++			return true;
++	}
++	return false;
+ }
+ 
++bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev)
++{
++	const struct adreno_a6xx_core *a6xx_core = to_a6xx_core(adreno_dev);
++
++	return a6xx_protect_range_covers(a6xx_core->protected_regs,
++			A6XX_RBBM_PERFCTR_SRAM_INIT_CMD);
++}
++
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++/*
++ * Self-test of the write-block predicate on synthetic tables: both branches
++ * are exercised without touching hardware. It cannot prove the CP behavior on
++ * the real target; only a device test can.
++ */
++static void a6xx_protect_range_selftest(void)
++{
++	static const struct adreno_protected_regs blocked[] = {
++		{ 0, 0x500, 0x507, 0 },
++		{ 0, 0x50e, 0x50e, 1 },
++		{ 0 },
++	};
++	static const struct adreno_protected_regs allowed[] = {
++		{ 0, 0x500, 0x50d, 0 },
++		{ 0 },
++	};
++
++	WARN_ON(!a6xx_protect_range_covers(blocked,
++			A6XX_RBBM_PERFCTR_SRAM_INIT_CMD));
++	WARN_ON(a6xx_protect_range_covers(allowed,
++			A6XX_RBBM_PERFCTR_SRAM_INIT_CMD));
++}
++#endif
++
+ static inline unsigned int
+ __get_rbbm_clock_cntl_on(struct adreno_device *adreno_dev)
+ {
+@@ -1546,6 +1607,25 @@ static void a6xx_cp_hw_err_callback(struct adreno_device *adreno_dev, int bit)
  			"CP | Protected mode error | %s | addr=%x | status=%x\n",
  			status2 & (1 << 20) ? "READ" : "WRITE",
  			status2 & 0x3FFFF, status2);
@@ -48,11 +125,80 @@ index ca3cb71..c40cbb5 100644
  	}
  	if (status1 & BIT(A6XX_CP_AHB_ERROR))
  		dev_crit_ratelimited(device->dev,
+diff --git a/drivers/gpu/msm/adreno_a6xx.h b/drivers/gpu/msm/adreno_a6xx.h
+index 90b6941..99c27cc 100644
+--- a/drivers/gpu/msm/adreno_a6xx.h
++++ b/drivers/gpu/msm/adreno_a6xx.h
+@@ -434,6 +434,16 @@ void a6xx_reset_preempt_records(struct adreno_device *adreno_dev);
+  */
+ bool a6xx_irq_pending(struct adreno_device *adreno_dev);
+ 
++/**
++ * a6xx_perfctr_sram_init_blocked - Check if the CP may write RBBM_PERFCTR_SRAM_INIT_CMD
++ * @adreno_dev: Handle to the adreno device
++ *
++ * Return true if the target's protect table blocks CP writes to
++ * A6XX_RBBM_PERFCTR_SRAM_INIT_CMD. A blocked write can never complete, so the
++ * perf-counter SRAM clear-and-wait sequence must not be submitted.
++ */
++bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev);
++
+ #ifdef CONFIG_QCOM_KGSL_CORESIGHT
+ void a6xx_coresight_init(struct adreno_device *device);
+ #else
+diff --git a/drivers/gpu/msm/adreno_a6xx_preempt.c b/drivers/gpu/msm/adreno_a6xx_preempt.c
+index 771f6bd..27c0b15 100644
+--- a/drivers/gpu/msm/adreno_a6xx_preempt.c
++++ b/drivers/gpu/msm/adreno_a6xx_preempt.c
+@@ -733,7 +733,7 @@ int a6xx_preemption_init(struct adreno_device *adreno_dev)
+ 	 * Insert PM4 packets in device scratch buffer to clear perfcounters. This should
+ 	 * be in *device->scratch* so that userspace cannot access it.
+ 	 */
+-	if (!adreno_dev->perfcounter) {
++	if (!adreno_dev->perfcounter && !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 		u32 *postamble = device->scratch->hostptr + SCRATCH_POSTAMBLE_OFFSET;
+ 		u32 count = 0;
+ 
 diff --git a/drivers/gpu/msm/adreno_a6xx_ringbuffer.c b/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
-index ee6bf49..193c157 100644
+index ee6bf49..4f6d35e 100644
 --- a/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
 +++ b/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
-@@ -144,6 +144,26 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
+@@ -85,17 +85,31 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
+ 
+ 	if (adreno_drawctxt_get_pagetable(rb->drawctxt_active) != pagetable) {
+ 
+-		/* Clear performance counters during context switches */
+-		if (!adreno_dev->perfcounter) {
++		/*
++		 * Clear performance counters during context switches. Skip the
++		 * clear-and-wait when the protect table blocks CP writes to the
++		 * init register: the write can never complete and the status
++		 * wait would never be satisfied.
++		 */
++		if (!adreno_dev->perfcounter &&
++		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 			cmds[count++] = cp_type4_packet(A6XX_RBBM_PERFCTR_SRAM_INIT_CMD, 1);
+ 			cmds[count++] = 0x1;
+ 		}
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++		else if (!adreno_dev->perfcounter) {
++			dev_err_ratelimited(device->dev,
++				"kgsl-fault-capture: perfctr SRAM init skipped: %#x blocked by protect table\n",
++				A6XX_RBBM_PERFCTR_SRAM_INIT_CMD);
++		}
++#endif
+ 
+ 		count += a6xx_rb_pagetable_switch(adreno_dev, rb, drawctxt,
+ 			pagetable, &cmds[count]);
+ 
+ 		/* Wait for performance counter clear to finish */
+-		if (!adreno_dev->perfcounter) {
++		if (!adreno_dev->perfcounter &&
++		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 			cmds[count++] = cp_type7_packet(CP_WAIT_REG_MEM, 6);
+ 			cmds[count++] = 0x3;
+ 			cmds[count++] = A6XX_RBBM_PERFCTR_SRAM_INIT_STATUS;
+@@ -144,6 +158,26 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
  				 kgsl_mmu_pagetable_get_ttbr0(pagetable));
  		}
  	}
