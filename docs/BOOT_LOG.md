@@ -171,3 +171,12 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
   - CONFIG_EXTRA_FIRMWARE="" in the running kernel (parity.config embeds novatek touch firmware, ath11k QCA6390 firmware and regulatory.db). Touch/Wi-Fi firmware must therefore come from /vendor/firmware (listing denied to shell; verify as root later).
   - CONFIG_DRM_SIMPLEDRM=y in the running kernel (the workflow disables it for new builds only).
 - netd getsockoptTest decoded from libnetd_updatablx.so (PLT stubs mapped via .rela.plt): socket(AF_INET6, SOCK_DGRAM|SOCK_CLOEXEC, 0), then getsockopt(fd, level=1, optname=0xAD01D01) twice, close, and abort in five failure paths (all call abort@0x10cf0). 0xAD01D01 is a magic optname intercepted by prog_netd_getsockopt_prog, so the test verifies that the cgroup getsockopt BPF hook fires for netd's socket. It does not probe a missing kernel feature outright; the hook exists in 6.12, so the failure is in attach/interception at runtime (UNKNOWN exact cause).
+
+### ATT52 (kernel CI rebuild + boot_b flash) - simpledrm removed, Rust still off
+- Workflow change: parity-build now installs rustup stable + bindgen-cli + libclang-20-dev so CONFIG_RUST (and the Rust ashmem) can survive olddefconfig (commit f4bc1ff).
+- CI run 49780176890: SUCCESS. Artifact parity-artifacts; boot-parity.img 51159040 bytes, SHA-256 93CEEE446F5D29016A5F2E68582407693F5C2AEAD3A46FC2514C73C157BA2621 (verified locally against SHA256SUMS). Saved in out/parity_rust/.
+- Pre-flash boot_b dump: backup/boot_b_att52_base.img (201326592 bytes, SHA-256 35A85A4CA8118332C7EC0DEE9FF3BE755858361DCEC628321F3E2B8C7E861F2D).
+- Flash: dd via root probe to /dev/block/by-name/boot_b, readback of 12490 x 4096 bytes = 93CEEE44... VERIFIED.
+- Result: boots (sys.boot_completed=1, system_server and netd running). CONFIG_DRM_SIMPLEDRM is now OFF: /dev/dri contains only card0 (msm_dpu), So the zz-att40-drm.rc card0->card1 symlink is now redundant and must be removed in the next vendor rebuild. CRTC-0 active 1800x2880@60Hz.
+- CONFIG_RUST was STILL demoted to off (only RUSTC_VERSION set; no CONFIG_RUST=y, no /dev/ashmem). The configure log has no Rust warnings, so a fail-fast `make rustavailable` step plus explicit CONFIG_RUST/ASHMEM asserts were added (commit 1180eab) and the diagnostic CI run 49787440816 was dispatched.
+- KGSL GL faults are unchanged on the new kernel (710 fault lines in dmesg; status 00800005).
