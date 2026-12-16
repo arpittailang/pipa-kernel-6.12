@@ -192,3 +192,9 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
 - Change: removed the appended `on early-init: setprop sys.use_memfd true` from init.rc (the Rust ashmem driver replaces it).
 - Image: 1110683648 bytes, SHA-256 1FE739C228E74AEEEBAD3580D0EB74CF8453DF04385C11BCB563C34432251F7D, flashed via dd, readback VERIFIED.
 - Result: sys.boot_completed=1, sys.use_memfd is unset, /dev/ashmem present. The netd lib patch and the netd.rc zygote-restart removal are still in this system_b (to be undone when netd's getsockopt BPF test is fixed).
+
+### ATT55-ATT56 (vendor: firmware files + vendor_b resize) - boots; early firmware load still fails
+- ATT55 vendor image: added /firmware/ath11k/QCA6390/hw2.0/{amss,m3,board-2}.bin and /firmware/regulatory.db(.p7s) (from linux-firmware / wireless-regdb); removed the now-redundant zz-att40-drm.rc (msm_dpu is card0). Image 600518656 bytes, SHA-256 1901E7981C0E6671F3DB1AA395D2438D457DDC34C480D1B3155342182BF95FDB.
+- ATT56: vendor_b resized 599785472 -> 623222784 via LP metadata only (extent moved 4096 -> 14405632 sectors; patched slots C1EBE7231456E7038258DFA2638FCECFBFDA81AF44DDA853EA25DA8AA7ED5ED9, all four copies written and read back VERIFIED). liblp accepted it: the device boots and `blockdev` reports 623222784 (VERIFIED). The vendor image was written to super at sector 14405632 with readback VERIFIED (1901E798...).
+- Result: sys.boot_completed=1. ath11k still fails: `amss.bin` ENOENT at t=2.0s because the firmware request runs BEFORE /vendor is mounted (the files are present on /vendor with vendor_file labels - VERIFIED - but the probe precedes the mount). Fix in progress: embed the firmware in the kernel via EXTRA_FIRMWARE (CI run 49799319818).
+- Same early-firmware failure for regulatory.db and novatek/nt36532_csot.bin (touch). The novatek firmware is UNKNOWN locally (absent from both C2 and stock pipa vendor trees).
