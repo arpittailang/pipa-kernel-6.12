@@ -1,0 +1,20 @@
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
+index e782958..9509a02 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -1874,6 +1874,15 @@ static int32_t nvt_ts_resume(struct device *dev)
+ #endif
+ 	for (attempt = 0; attempt < 2; attempt++) {
+ 		ret = nvt_update_firmware(ts->fw_name);
++		/*
++		 * The firmware file is only guaranteed to be available from
++		 * the boot ramdisk at probe time. After the first root
++		 * switch, resume may not find it; the controller keeps its
++		 * firmware across suspend, so verify the running firmware
++		 * instead of failing the resume and leaving the IRQ off.
++		 */
++		if (ret == -ENOENT && ts->fw_ver)
++			ret = 0;
+ 		if (!ret) {
+ 			/* The controller needs time to reach the reporting state. */
+ 			msleep(150);
