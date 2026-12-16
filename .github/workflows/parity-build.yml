@@ -43,6 +43,10 @@ on:
         description: Apply the KGSL fault-capture debug patch and enable CONFIG_QCOM_KGSL_FAULT_CAPTURE (true/false)
         required: false
         default: "false"
+      debug_touch_resume:
+        description: Apply the nt36xxx touch-resume firmware fallback patch (true/false)
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -77,6 +81,13 @@ jobs:
         run: |
           set -euo pipefail
           git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0002-kgsl-fault-capture.patch"
+          git -C kernel diff --stat
+
+      - name: Apply touch-resume firmware fallback patch
+        if: inputs.debug_touch_resume == 'true'
+        run: |
+          set -euo pipefail
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0003-nt36xxx-tolerate-missing-firmware-at-resume.patch"
           git -C kernel diff --stat
 
       - name: Normalise executable bits (upstream upload lost them)
