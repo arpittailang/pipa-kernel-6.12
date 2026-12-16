@@ -154,3 +154,13 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
 - GPU: kgsl-3d0 faults for com.android.provision GL contexts (status 00800005, "gpu reset failed"), kgsl = Adreno650v30. HWUI/EGL init succeeds, app GL rendering faults -> windows render black (INFERRED cause of the black screencap and UI).
 - `screencap` output remains an all-zero PNG; the panel/CRTC are active, so the black is a composition/GPU-render issue, not a display-off issue.
 - Note: restarting only the composer service under a live SF causes a crash cascade (composer dies, SF restarts, system_server restarts) - do not use ctl.restart on the composer; reboot instead.
+
+### ATT50 (investigation: KGSL GPU fault) - no write
+- Full fault sequence in dmesg (VERIFIED, logs/dmesg_att50.txt):
+  `pipa-pt-switch: ctx=2 ttbr=0x1483d0000 cb=0 rb=1` -> `pipa-pt-executed: ctx=2 idle=-110 scratch=0x10a59b000 hw=0x10a59b000 expected=0x1483d0000` -> `CP | Protected mode error | WRITE | addr=50e | status=60050e` -> `MISC: GPU hang detected` -> `surfaceflinger[914]: gpu fault ctx 2 ctx_type GL ts 4160 status 00800005 rb 00c0/03d8 ib1 8001FF80008BC198/0000` -> `snapshot: ptbase mismatch hw 10a59b000 sw 1483d0000` -> `gpu reset failed ctx 2 ts 4160`. Same for bootanimation ctx 4 and for com.android.provision.
+- GMU init warning (VERIFIED): `(NULL device *): Failed to attach GMU cx power domain, falling back to cx pd`.
+- devcoredump is disabled; the kgsl snapshot was created at pa fba00000 (needs kgsl snapshot tooling to decode). Firmware present in /vendor/firmware (C2): a650_gmu.bin 41548, a650_sqe.fw 31632, a650_zap.mdt/elf/b00/b01/b02.
+- SMMU (VERIFIED): arm-smmu v2 at 3da0000 (gpu, 6 groups, 5 context banks) and 15000000; CONFIG_ARM_SMMU_QCOM=y, CONFIG_QCOM_SCM=y. parity.config: CONFIG_QCOM_KGSL=y, ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT=y.
+- Source (mengguizzz kernel, fetched to ksrc/): qcom_adreno_smmu_set_ttbr0_cfg at drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c:152 programs cb->ttbr[0] and arm_smmu_write_context_bank(); GPU SID 0 gets context bank 0 (:202-221); split pagetables use TTBR1 for the GPU space (:223-252).
+- GPU display/DRM state is healthy; only GL contexts fault. HWUI is on skiagl (ro.hwui.use_vulkan=true but there is no render node - /dev/dri has only card1 plus our card0 symlink), so the Vulkan path is unavailable.
+- Working hypothesis (INFERRED, not yet tested): the CP's pagetable switch is being rejected in protected/secure mode (status 60050e) and TTBR0 remains the scratch table; candidate causes in the user's priority order: (a) SMMU CB write ordering/split-PT, (b) GPU secure-mode/zap state, (d) GMU cx power-domain fallback. Each test needs a CI kernel build.
