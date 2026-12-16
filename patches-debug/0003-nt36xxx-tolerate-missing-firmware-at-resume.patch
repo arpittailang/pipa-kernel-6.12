@@ -1,20 +1,64 @@
-diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
-index e782958..9509a02 100644
---- a/drivers/input/touchscreen/nt36523/nt36xxx.c
-+++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
-@@ -1874,6 +1874,15 @@ static int32_t nvt_ts_resume(struct device *dev)
- #endif
- 	for (attempt = 0; attempt < 2; attempt++) {
- 		ret = nvt_update_firmware(ts->fw_name);
-+		/*
-+		 * The firmware file is only guaranteed to be available from
-+		 * the boot ramdisk at probe time. After the first root
-+		 * switch, resume may not find it; the controller keeps its
-+		 * firmware across suspend, so verify the running firmware
-+		 * instead of failing the resume and leaving the IRQ off.
-+		 */
-+		if (ret == -ENOENT && ts->fw_ver)
-+			ret = 0;
- 		if (!ret) {
- 			/* The controller needs time to reach the reporting state. */
- 			msleep(150);
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+index 4efa253..0285cf2 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+@@ -30,6 +30,9 @@
+ #define DEFAULT_DEBUG_FW_NAME     "novatek_debug_fw.bin"
+ static ktime_t start, end;
+ const struct firmware *fw_entry = NULL;
++/* Last successfully validated firmware image, kept for post-root-switch loads */
++static u8 *fw_cache;
++static size_t fw_cache_size;
+ static size_t fw_need_write_size = 0;
+ static uint8_t *fwbuf = NULL;
+ 
+@@ -302,7 +305,11 @@ return:
+ static void update_firmware_release(void)
+ {
+ 	if (fw_entry) {
+-		release_firmware(fw_entry);
++		/* The cached image outlives the request that produced it */
++		if (fw_cache && fw_entry->data == fw_cache)
++			kfree((void *)fw_entry);
++		else
++			release_firmware(fw_entry);
+ 	}
+ 
+ 	fw_entry = NULL;
+@@ -328,6 +335,23 @@ static int32_t update_firmware_request(const char *filename)
+ 		NVT_LOG("filename is %s\n", filename);
+ 
+ 		ret = request_firmware(&fw_entry, filename, &ts->client->dev);
++		if (ret) {
++			/*
++			 * The firmware file is only guaranteed to be present at
++			 * probe time (e.g. from the boot ramdisk). After the
++			 * first root switch it may be gone, so fall back to the
++			 * image cached from an earlier successful load instead
++			 * of leaving the controller without firmware on resume.
++			 */
++			if (fw_cache) {
++				fw_entry = kzalloc(sizeof(*fw_entry), GFP_KERNEL);
++				if (fw_entry) {
++					fw_entry->data = fw_cache;
++					fw_entry->size = fw_cache_size;
++					ret = 0;
++				}
++			}
++		}
+ 		if (ret) {
+ 			NVT_ERR("firmware load failed, ret=%d\n", ret);
+ 			goto request_fail;
+@@ -354,6 +378,12 @@ static int32_t update_firmware_request(const char *filename)
+ 			NVT_ERR("bin header parser failed\n");
+ 			goto invalid;
+ 		} else {
++			if (!fw_cache) {
++				fw_cache = kmemdup(fw_entry->data, fw_entry->size,
++						GFP_KERNEL);
++				if (fw_cache)
++					fw_cache_size = fw_entry->size;
++			}
+ 			break;
+ 		}
+ 
