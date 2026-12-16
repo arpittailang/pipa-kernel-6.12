@@ -430,3 +430,9 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - `cmd wifi status`: Wifi is enabled. `svc wifi enable` then a scan: wlan0 UP, `cmd wifi list-scan-results` returned real BSSIDs/SSIDs (e.g. Airtel_ROCKZ 5240 MHz, Airtel_Pal 2457/5745 MHz) - the scan path works (VERIFIED). One shell command (start-scan) reported "request send failed: Permission denied" (shell lacks the permission; the scan ran anyway).
 - Connect/reconnect and BT pairing not tested (no credentials supplied; no BT radio in rfkill).
 - The earlier `cmd wifi status` transaction failure was transient - it succeeded on this retry (VERIFIED).
+
+### ATT83 (combined debug image flashed to boot_b - permanent working state) - boot_b write
+
+- Target: boot_b. Backup: backup/att57/boot_b.img (30CD55CE...). Flashed out/boot_b_att85_full.img (38B25B60..., the exact image that had been running from memory with both fixes) via fastboot (OKAY, rc=0).
+- After reboot (VERIFIED): sys.boot_completed=1, UI interactive (mCurrentFocus com.android.settings), 80 SRAM-init skip lines, ZERO gpu faults/hangs, touch resume ready (REK verified, fw from RAM cache), NVT IRQ 223 events, battery 78 % Charging.
+- Remaining issues: framework wifi service intermittently fails ("Failed transaction" - it worked on retry earlier), battery health HAL blocked by sysfs labeling, SystemUI visuals (status bar pull, flicker, wallpaper, orientation), BT radio absent, video recording, wizard visuals. KGSL/SMMU root cause is mitigated, not fixed; no stability gate has passed.
