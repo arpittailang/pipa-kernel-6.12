@@ -250,7 +250,8 @@ jobs:
       - name: Checksums
         run: |
           set -euo pipefail
-          files="boot-parity.img ref/dtbo.img ref/vendor_boot.img vendor_boot_patched.img"
+          cp kernel/.config pipa.config
+          files="boot-parity.img ref/dtbo.img ref/vendor_boot.img vendor_boot_patched.img pipa.config"
           if [ -f vendor_dlkm.img ]; then files="$files vendor_dlkm.img"; fi
           sha256sum $files > SHA256SUMS
           cat SHA256SUMS
@@ -266,4 +267,5 @@ jobs:
             vendor_dlkm.img
             SHA256SUMS
             mkboot_final.txt
+            pipa.config
             kernel/.config
