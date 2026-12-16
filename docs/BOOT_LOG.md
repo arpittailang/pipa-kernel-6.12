@@ -369,3 +369,9 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Flash: fastboot flash boot_b OKAY (Sending 53568 KB, Writing OKAY). Readback through the root probe at the exact image size (13392 x 4096): 62d6c37d78b1e4f2b8f01c8e2b1d6cf23979d7ed490fa46932f6c5952fcb59c4 = source (VERIFIED).
 - Result (dmesg): panel display maker 0x42 -> csot (nt36xxx.c:1981-1983), `update_firmware_request: filename is novatek/nt36532_csot.bin`, `Update firmware success! <136103 us>`, `fw_ver = 0x12, fw_type = 0x01, x_num=38, y_num=60`, `PID=5975` - the same firmware version and PID his Developer boot reported. Input devices NVTCapacitiveTouchScreen (event2) and NVTCapacitivePen (event3) are registered.
 - Rollback if needed: fastboot flash boot_b backup\att57\boot_b.img (30CD55CE...). The fix is in the boot ramdisk only; kernel unchanged.
+
+### ATT74 (explain black UI after ATT73; prepare combined image locally) - no new device write
+
+- After ATT73 the screen is black (no logo, no UI) though sys.boot_completed=1 and the display is ON: the flashed ATT73 boot carries the NORMAL kernel, and dmesg shows 416 'gpu fault' lines, 'GPU hang detected' and the ptbase mismatch on this boot - the known GPU fault storm (VERIFIED). The UI-visible boot (ATT70) was the debug kernel with the SRAM-init skip; its ramdisk predated the touch firmware.
+- Touch firmware state on the chip is now persistent (fw_ver 0x12, ATT73), independent of the booted ramdisk.
+- Combined image prepared locally (no device action): out/boot_b_att75_combined.img = SRAM-skip kernel (from att67 artifact boot-parity.img) + ATT73 ramdisk (touch firmware), 54853632 B sha256 2f30028eb4c93f4fc75b7d3ae623920a5bfa3a354d1cd5bb67e83fd7c1ea79d2. Local verification: kernel has the capture/skip strings (3/1), ramdisk has 4 nt36532 entries. NOT flashed or booted - awaiting approval.
