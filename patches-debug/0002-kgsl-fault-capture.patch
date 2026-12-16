@@ -1,0 +1,72 @@
+diff --git a/drivers/gpu/msm/Kconfig b/drivers/gpu/msm/Kconfig
+index 6cc80da..38b3879 100644
+--- a/drivers/gpu/msm/Kconfig
++++ b/drivers/gpu/msm/Kconfig
+@@ -123,4 +123,14 @@ config QCOM_KGSL_SYNX
+ 	  between HW fence clients and SYNX clients. If not enabled, then
+ 	  kgsl will use msm_hw_fence APIs for hardware fence feature.
+ 
++config QCOM_KGSL_FAULT_CAPTURE
++	bool "Capture CP protection and SMMU context-bank state on GPU faults"
++	help
++	  When enabled, the KGSL fault paths additionally log the CP
++	  protection control register, the RBBM performance-counter SRAM
++	  init status and the SMMU context-bank SCTLR/ACTLR/FSR next to the
++	  existing fault dumps. Read-only register accesses; no state is
++	  changed. This is a debug option: it adds register reads and log
++	  lines to fault handling, so release kernels should say 'N' here.
++
+ endif # QCOM_KGSL
+diff --git a/drivers/gpu/msm/adreno_gen7.c b/drivers/gpu/msm/adreno_gen7.c
+index 60ddb0a..5828f56 100644
+--- a/drivers/gpu/msm/adreno_gen7.c
++++ b/drivers/gpu/msm/adreno_gen7.c
+@@ -1373,6 +1373,25 @@ static void gen7_cp_hw_err_callback(struct adreno_device *adreno_dev, int bit)
+ 			"CP | Protected mode error | %s | addr=%x | status=%x\n",
+ 			status2 & BIT(20) ? "READ" : "WRITE",
+ 			status2 & 0x3ffff, status2);
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++		{
++			unsigned int protect_cntl, perfctr_status, rbbm_status;
++
++			/*
++			 * Debug capture only: read-only dumps of the state around
++			 * the blocked CP write. Same register-access class as the
++			 * GEN7_CP_PROTECT_STATUS read above (GPU active in the
++			 * error interrupt path).
++			 */
++			kgsl_regread(device, GEN7_CP_PROTECT_CNTL, &protect_cntl);
++			kgsl_regread(device, GEN7_RBBM_PERFCTR_SRAM_INIT_STATUS,
++					&perfctr_status);
++			kgsl_regread(device, GEN7_RBBM_STATUS, &rbbm_status);
++			dev_crit_ratelimited(dev,
++				"kgsl-fault-capture: cp_protect_cntl=%x perfctr_sram_init_status=%x rbbm_status=%x\n",
++				protect_cntl, perfctr_status, rbbm_status);
++		}
++#endif
+ 	}
+ 
+ 	if (status1 & BIT(CP_INT_VSDPARITYERROR))
+diff --git a/drivers/gpu/msm/kgsl_iommu.c b/drivers/gpu/msm/kgsl_iommu.c
+index 8c923ac..0715e71 100644
+--- a/drivers/gpu/msm/kgsl_iommu.c
++++ b/drivers/gpu/msm/kgsl_iommu.c
+@@ -1236,6 +1236,18 @@ static int kgsl_iommu_fault_handler(struct kgsl_mmu *mmu,
+ 				to_iommu_pt(mmu->defaultpagetable)->ttbr0,
+ 				ctx->cb_num, atomic_read(&mmu->iommu.clk_enable_count),
+ 				pm_runtime_active(pt->cfg.iommu_dev));
++#if IS_ENABLED(CONFIG_QCOM_KGSL_FAULT_CAPTURE)
++			/*
++			 * Debug capture only: context-bank control registers next to
++			 * the existing TTBR0 read above, same access class.
++			 */
++			dev_err(device->dev,
++				"kgsl-fault-capture: cb=%d sctlr=%#x actlr=%#x fsr=%#x\n",
++				ctx->cb_num,
++				KGSL_IOMMU_GET_CTX_REG(ctx, KGSL_IOMMU_CTX_SCTLR),
++				KGSL_IOMMU_GET_CTX_REG(ctx, KGSL_IOMMU_CTX_ACTLR),
++				fsr);
++#endif
+ 		}
+ 	}
+ 

@@ -39,6 +39,10 @@ on:
         description: Apply the qseecom keymaster request/response dump patch (true/false)
         required: false
         default: "false"
+      debug_kgsl_capture:
+        description: Apply the KGSL fault-capture debug patch and enable CONFIG_QCOM_KGSL_FAULT_CAPTURE (true/false)
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -66,6 +70,13 @@ jobs:
         run: |
           set -euo pipefail
           git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0001-qseecom-km-dump.patch"
+          git -C kernel diff --stat
+
+      - name: Apply KGSL fault-capture patch
+        if: inputs.debug_kgsl_capture == 'true'
+        run: |
+          set -euo pipefail
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0002-kgsl-fault-capture.patch"
           git -C kernel diff --stat
 
       - name: Normalise executable bits (upstream upload lost them)
@@ -119,6 +130,9 @@ jobs:
           # msm_dpu registers, leaving msm on card1, which the vendor display
           # HAL and its SELinux labels do not expect.
           scripts/config --disable DRM_SIMPLEDRM
+          if [ "${{ inputs.debug_kgsl_capture }}" = "true" ]; then
+            scripts/config --set-val QCOM_KGSL_FAULT_CAPTURE y
+          fi
           make LLVM=1 ARCH=arm64 olddefconfig
 
       - name: Rust availability probe (fail fast if CONFIG_RUST was dropped)
