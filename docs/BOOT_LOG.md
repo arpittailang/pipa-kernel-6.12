@@ -424,3 +424,9 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Services present: audio (IAudioService + HalAdapterVendorExtension), sensorservice, cameraservice (ICameraService). BT: rfkill listing empty (no BT radio exposed) - UNKNOWN.
 - Battery: kernel OK (78 %, charging), health HAL blocked by sysfs labeling (ATT80). sys.usb.state empty.
 - Nothing was written; the boot remains the in-memory combined debug image.
+
+### ATT82 (Wi-Fi verified on the combined debug boot) - no write
+
+- `cmd wifi status`: Wifi is enabled. `svc wifi enable` then a scan: wlan0 UP, `cmd wifi list-scan-results` returned real BSSIDs/SSIDs (e.g. Airtel_ROCKZ 5240 MHz, Airtel_Pal 2457/5745 MHz) - the scan path works (VERIFIED). One shell command (start-scan) reported "request send failed: Permission denied" (shell lacks the permission; the scan ran anyway).
+- Connect/reconnect and BT pairing not tested (no credentials supplied; no BT radio in rfkill).
+- The earlier `cmd wifi status` transaction failure was transient - it succeeded on this retry (VERIFIED).
