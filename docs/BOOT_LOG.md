@@ -417,3 +417,10 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Framework shows 0 %/not present because the health HAL is blocked (VERIFIED): `avc: denied { read } for comm="android.hardwar" name="type" dev="sysfs" scontext=u:r:hal_health_default:s0 tcontext=u:object_r:sysfs:s0` - the mainline fuel-gauge nodes (c440000.spmi:pmic@2:fuel-gauge@4000) are labeled generic sysfs, so no genfscon rule maps them to sysfs_batteryinfo. vendor.lineage.health-service.default additionally gets EACCES on battery_charging_enabled.
 - Proposed fix (NOT applied): add a genfscon rule for the mainline fuel-gauge sysfs path -> u:object_r:sysfs_batteryinfo:s0 in vendor policy, validate with on-device secilc, ship in the vendor image. Requires the vendor-image rebuild path (which failed twice for unrelated reasons - root label, then an undiagnosed second-stage failure).
 - Other launcher complaints (no status-bar pull, flicker, no background, orientation, charging UI) are SystemUI/display-stack issues of the port, not investigated yet.
+
+### ATT81 (adb smoke test on the combined debug boot) - no write
+
+- Wi-Fi kernel side WORKS (VERIFIED): wlan0 exists and is UP, ath11k_pci probed qca6390 hw2.0, fw_version 0x10121492 (firmware loaded from the embedded EXTRA_FIRMWARE), wpa_wlan0 socket created. The framework side fails: `cmd wifi status` -> Failed transaction (service crash) - UNKNOWN cause.
+- Services present: audio (IAudioService + HalAdapterVendorExtension), sensorservice, cameraservice (ICameraService). BT: rfkill listing empty (no BT radio exposed) - UNKNOWN.
+- Battery: kernel OK (78 %, charging), health HAL blocked by sysfs labeling (ATT80). sys.usb.state empty.
+- Nothing was written; the boot remains the in-memory combined debug image.
