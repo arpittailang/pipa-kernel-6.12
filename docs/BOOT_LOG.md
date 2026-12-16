@@ -404,3 +404,9 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Patch: patches-debug/0003-nt36xxx-tolerate-missing-firmware-at-resume.patch, SHA-256 031C14DC4F69D8E26118F6035E5F916A5A28AF12DDEC6203F3FA38DBE61B432C (34 insertions): caches the validated firmware in RAM and reuses it when request_firmware fails after root switch. Workflow input debug_touch_resume.
 - A first version of the patch failed to compile (const-qualified fw_entry, run 49888737733) and was fixed before rebuilding - no result was claimed from the failed run.
 - Next: combined build (debug_kgsl_capture + debug_touch_resume, run 49897508772) to test UI + touch together; the wizard freeze (mCurrentFocus=null on the normal boot) is still unexplained.
+
+### ATT79 (combined UI+touch boot; provisioning bypassed to reach launcher) - settings write only
+
+- Booted out/boot_b_att85_full.img (38b25b60..., kernel from run 49897508772 artifact cb8769e0... + ATT73 firmware ramdisk) via fastboot boot (non-writing). Result: 48 SRAM-init skip lines, ZERO gpu faults/hangs, touch resume ready (REK verified) with IRQ 231 firing (582+ events, real MotionEvents in InputDispatcher).
+- The setup wizard (com.android.provision, HOME activity) showed a focused window but flapped focus and its Start morphing_button (present in the view hierarchy at [788,2051][1012,2275], content-desc "Start") was not usable; a synthetic tap reached the app but the wizard did not settle. Its watchdog service pipa-provision-onetrack-guard runs for ~124 s.
+- To reach a usable UI, device_provisioned=1 and user_setup_complete=1 were set in settings (reversible), then com.miui.home/.launcher.Launcher was started: it became mCurrentFocus and renders real content (screencap: ~40% non-black pixels, logs/att87_screencap.png). Boot remains the in-memory debug image; a reboot returns to the flashed boot. The wizard-visual defects (invisible button, focus flapping) are not fixed, only bypassed.
