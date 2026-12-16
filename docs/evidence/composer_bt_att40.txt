@@ -1,0 +1,61 @@
+
+
+----- pid 821 at 1970-01-21 09:10:30.296635633+0530 -----
+Cmd line: /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+ABI: 'arm64'
+Ppid: 1
+
+"vendor.qti.hard" sysTid=821
+    #00 pc 00000000000a60a0  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #01 pc 000000000007e8d8  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex_owner(void volatile*, bool, int, bool, timespec const*, int)+208) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #02 pc 0000000000090294  /apex/com.android.runtime/lib64/bionic/libc.so (NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*) (.__uniq.8908157144215114713334022205380908012)+400) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #03 pc 000000000005c714  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (sdm::HWCSession::DestroyNonPluggableDisplay(sdm::HWCSession::DisplayMapInfo*)+52) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #04 pc 000000000005109c  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (sdm::HWCSession::Deinit()+44) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #05 pc 0000000000050a68  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (sdm::HWCSession::Init()+1736) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #06 pc 000000000001f390  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (vendor::qti::hardware::display::composer::V3_0::implementation::QtiComposer::initialize()+16) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #07 pc 0000000000063d18  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (main+168) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #08 pc 000000000006ef44  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+124) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+
+"HWC_UeventThrea" sysTid=839
+    #00 pc 00000000000e2888  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+8) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #01 pc 000000000008c21c  /apex/com.android.runtime/lib64/bionic/libc.so (poll+96) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #02 pc 0000000000005ee8  /vendor/lib64/libhardware_legacy.so (uevent_next_event+84) (BuildId: 3b785fb70a904d38eb68792cc71c411b)
+    #03 pc 000000000004ff18  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (sdm::HWCUEvent::UEventThread(sdm::HWCUEvent*)+216) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #04 pc 000000000005d978  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (*)(sdm::HWCUEvent*), sdm::HWCUEvent*>>(void*)+40) (BuildId: 736bff763066e8e3f93cac94a67bbeb4)
+    #05 pc 000000000008e8b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #06 pc 000000000007fba4  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+
+"vndbinder:821_1" sysTid=840
+    #00 pc 00000000000e060c  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+12) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #01 pc 000000000008948c  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+156) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #02 pc 00000000000591b4  /vendor/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+212) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #03 pc 000000000008df3c  /vendor/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+140) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #04 pc 000000000008de98  /vendor/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #05 pc 0000000000017364  /vendor/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #06 pc 0000000000019854  /vendor/lib64/libutils.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+20) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #07 pc 000000000008e8b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #08 pc 000000000007fba4  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+
+"vndbinder:821_2" sysTid=841
+    #00 pc 00000000000e060c  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+12) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #01 pc 000000000008948c  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+156) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #02 pc 00000000000591b4  /vendor/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+212) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #03 pc 000000000008df3c  /vendor/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+140) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #04 pc 000000000008de98  /vendor/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #05 pc 0000000000017364  /vendor/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #06 pc 0000000000019854  /vendor/lib64/libutils.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+20) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #07 pc 000000000008e8b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #08 pc 000000000007fba4  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+
+"vndbinder:821_3" sysTid=23071
+    #00 pc 00000000000e060c  /apex/com.android.runtime/lib64/bionic/libc.so (__ioctl+12) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #01 pc 000000000008948c  /apex/com.android.runtime/lib64/bionic/libc.so (ioctl+156) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #02 pc 00000000000591b4  /vendor/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+212) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #03 pc 000000000008df3c  /vendor/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+140) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #04 pc 000000000008de98  /vendor/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: 7baf01e406a6c31db3d8a542a439c250)
+    #05 pc 0000000000017364  /vendor/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #06 pc 0000000000019854  /vendor/lib64/libutils.so (libutil_thread_trampoline(void*) (.__uniq.226528677032898775202282855395389835431)+20) (BuildId: d671a060e8a085c5f8025f3b8eeae431)
+    #07 pc 000000000008e8b0  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+184) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+    #08 pc 000000000007fba4  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+68) (BuildId: c3d8f18830046ff0b84bdc19b49d465c)
+
+----- end 821 -----
