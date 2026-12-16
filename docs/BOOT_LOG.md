@@ -146,3 +146,11 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
 - ATT48 (system_b B42791D547C64F84AB3F76E5B5FFE76CBFD87CACC6D48CAEC54D96F0B8188B49): NOP the single `bl getsockoptTest` call site in BpfHandler::init (0x7ea4; getsockoptTest is void). SUCCESS: sys.boot_completed=1, dev.bootcomplete=1, netd/zygote/system_server/SystemUI all running.
 - ATT48 display: composer3 AIDL (drm_hwcomposer from mengguizzz vendor) registered; SurfaceFlinger + SurfaceFlingerAIDL registered; HWC device composition active; kernel pipa-dfps logs show real flips (144<->60 Hz); panel state ON, mode 1800x2880 negotiated.
 - ATT48 open items: `screencap` still returns an all-black PNG (raw bytes all zero) - possibly because DEVICE composition bypasses SF's capture path (UNVERIFIED); Wi-Fi disabled and no wlan0; battery service `present: false`; touch device NVTCapacitiveTouchScreen present but unverified; suspend only s2idle.
+
+### ATT49 (no write: post-boot verification)
+- Clean reboot on ATT48: sys.boot_completed=1 again, netd+zygote+system_server stable, composer3 AIDL registered, SF bound.
+- DRM state (root): crtc-0 enable=1 active=1 mode 1800x2880@60Hz, panel-nt36532 enabled at boot (ret=0); only a 1800x82 plane (status bar) has an fb at the sampled moment.
+- mCurrentFocus = com.android.provision DefaultActivity window, so the setup UI owns focus.
+- GPU: kgsl-3d0 faults for com.android.provision GL contexts (status 00800005, "gpu reset failed"), kgsl = Adreno650v30. HWUI/EGL init succeeds, app GL rendering faults -> windows render black (INFERRED cause of the black screencap and UI).
+- `screencap` output remains an all-zero PNG; the panel/CRTC are active, so the black is a composition/GPU-render issue, not a display-off issue.
+- Note: restarting only the composer service under a live SF causes a crash cascade (composer dies, SF restarts, system_server restarts) - do not use ctl.restart on the composer; reboot instead.
