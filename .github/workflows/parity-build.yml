@@ -119,6 +119,13 @@ jobs:
           scripts/config --disable DRM_SIMPLEDRM
           make LLVM=1 ARCH=arm64 olddefconfig
 
+      - name: Rust availability probe (fail fast if CONFIG_RUST was dropped)
+        run: |
+          cd kernel
+          make LLVM=1 ARCH=arm64 rustavailable
+          grep '^CONFIG_RUST=y' .config
+          grep '^CONFIG_ASHMEM=y' .config
+
       - name: Build kernel
         run: |
           if [ -n "${{ inputs.vendor_dlkm_size_mb }}" ]; then
