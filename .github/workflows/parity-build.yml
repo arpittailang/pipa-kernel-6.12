@@ -78,9 +78,18 @@ jobs:
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
-          sudo apt-get install -y clang-20 lld-20 llvm-20 bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod
+          sudo apt-get install -y clang-20 lld-20 llvm-20 libclang-20-dev bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod
           echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
           clang --version | head -1
+
+      - name: Rust toolchain and bindgen (CONFIG_RUST, Rust ashmem)
+        run: |
+          set -euo pipefail
+          rustup default stable
+          rustc --version
+          cargo install --locked bindgen-cli
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/bindgen" --version
 
       - name: Install our module-signing key
         env:
