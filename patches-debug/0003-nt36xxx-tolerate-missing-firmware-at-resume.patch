@@ -1,5 +1,5 @@
 diff --git a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
-index 4efa253..0285cf2 100644
+index 4efa253..5a95dbf 100644
 --- a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
 +++ b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
 @@ -30,6 +30,9 @@
@@ -25,7 +25,7 @@ index 4efa253..0285cf2 100644
  	}
  
  	fw_entry = NULL;
-@@ -328,6 +335,23 @@ static int32_t update_firmware_request(const char *filename)
+@@ -328,6 +335,26 @@ static int32_t update_firmware_request(const char *filename)
  		NVT_LOG("filename is %s\n", filename);
  
  		ret = request_firmware(&fw_entry, filename, &ts->client->dev);
@@ -38,10 +38,13 @@ index 4efa253..0285cf2 100644
 +			 * of leaving the controller without firmware on resume.
 +			 */
 +			if (fw_cache) {
-+				fw_entry = kzalloc(sizeof(*fw_entry), GFP_KERNEL);
-+				if (fw_entry) {
-+					fw_entry->data = fw_cache;
-+					fw_entry->size = fw_cache_size;
++				struct firmware *cached;
++
++				cached = kzalloc(sizeof(*cached), GFP_KERNEL);
++				if (cached) {
++					cached->data = fw_cache;
++					cached->size = fw_cache_size;
++					fw_entry = cached;
 +					ret = 0;
 +				}
 +			}
@@ -49,7 +52,7 @@ index 4efa253..0285cf2 100644
  		if (ret) {
  			NVT_ERR("firmware load failed, ret=%d\n", ret);
  			goto request_fail;
-@@ -354,6 +378,12 @@ static int32_t update_firmware_request(const char *filename)
+@@ -354,6 +381,12 @@ static int32_t update_firmware_request(const char *filename)
  			NVT_ERR("bin header parser failed\n");
  			goto invalid;
  		} else {
