@@ -180,3 +180,10 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
 - Result: boots (sys.boot_completed=1, system_server and netd running). CONFIG_DRM_SIMPLEDRM is now OFF: /dev/dri contains only card0 (msm_dpu), So the zz-att40-drm.rc card0->card1 symlink is now redundant and must be removed in the next vendor rebuild. CRTC-0 active 1800x2880@60Hz.
 - CONFIG_RUST was STILL demoted to off (only RUSTC_VERSION set; no CONFIG_RUST=y, no /dev/ashmem). The configure log has no Rust warnings, so a fail-fast `make rustavailable` step plus explicit CONFIG_RUST/ASHMEM asserts were added (commit 1180eab) and the diagnostic CI run 49787440816 was dispatched.
 - KGSL GL faults are unchanged on the new kernel (710 fault lines in dmesg; status 00800005).
+
+### ATT53 (kernel CI rebuild with CONFIG_RUST/ASHMEM) - ashmem is back
+- Toolchain: rustc 1.83.0 + bindgen 0.69.4 (commit 5db4492). rustc 1.100 (latest stable) fails 6.12's rust/Makefile with "unknown unstable option: debug-info-for-profiling"; rust-src is required by rustavailable.
+- CI run 49790202854: SUCCESS. boot-parity.img 51417088 bytes, SHA-256 0FCA9466129A076F024517CF7EF0EFFD71F45FD1E2055499D3E83477BB448C6D (verified against SHA256SUMS; saved in out/parity_rust2/).
+- Pre-flash boot_b dump: backup/boot_b_att53_base.img (201326592 bytes, SHA-256 A8738E80F892238356B14C215B65F31DFB34E7396718AB53FF6EE66F4A3B7E3F).
+- Flash: dd via root probe to /dev/block/by-name/boot_b, readback of 12553 x 4096 bytes = 0FCA9466... VERIFIED.
+- Result (VERIFIED): CONFIG_RUST=y (rustc 1.83.0), CONFIG_ASHMEM=y, /dev/ashmem exists (char 10:262), CONFIG_DRM_SIMPLEDRM off (card0 = msm_dpu), sys.boot_completed=1, system_server and netd running.
