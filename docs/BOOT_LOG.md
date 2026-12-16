@@ -187,3 +187,8 @@ Pre-flash backup: backup/system_b_att44.img (device dump, SHA-256 D6981B036DCBDF
 - Pre-flash boot_b dump: backup/boot_b_att53_base.img (201326592 bytes, SHA-256 A8738E80F892238356B14C215B65F31DFB34E7396718AB53FF6EE66F4A3B7E3F).
 - Flash: dd via root probe to /dev/block/by-name/boot_b, readback of 12553 x 4096 bytes = 0FCA9466... VERIFIED.
 - Result (VERIFIED): CONFIG_RUST=y (rustc 1.83.0), CONFIG_ASHMEM=y, /dev/ashmem exists (char 10:262), CONFIG_DRM_SIMPLEDRM off (card0 = msm_dpu), sys.boot_completed=1, system_server and netd running.
+
+### ATT54 (system_b rebuild: drop sys.use_memfd) - VERIFIED
+- Change: removed the appended `on early-init: setprop sys.use_memfd true` from init.rc (the Rust ashmem driver replaces it).
+- Image: 1110683648 bytes, SHA-256 1FE739C228E74AEEEBAD3580D0EB74CF8453DF04385C11BCB563C34432251F7D, flashed via dd, readback VERIFIED.
+- Result: sys.boot_completed=1, sys.use_memfd is unset, /dev/ashmem present. The netd lib patch and the netd.rc zygote-restart removal are still in this system_b (to be undone when netd's getsockopt BPF test is fixed).
