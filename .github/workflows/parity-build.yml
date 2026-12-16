@@ -85,10 +85,11 @@ jobs:
       - name: Rust toolchain and bindgen (CONFIG_RUST, Rust ashmem)
         run: |
           set -euo pipefail
-          rustup default stable
+          rustup toolchain install 1.83.0 --profile minimal
+          rustup default 1.83.0
           rustup component add rust-src
           rustc --version
-          cargo install --locked bindgen-cli
+          cargo install --locked bindgen-cli --version 0.69.4
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           "$HOME/.cargo/bin/bindgen" --version
 
