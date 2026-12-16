@@ -1,0 +1,1835 @@
+Shutdown#1 Part1
+<6>[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+<5>[    0.000000][    T0] Linux version 6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k (kleaf@build-host) (Ubuntu clang version 20.1.8 (++20250804090239+87f0227cb601-1~exp1~20250804210352.139), Ubuntu LLD 20.1.8) #1 SMP PREEMPT Tue Dec 15 07:46:31 UTC 2026
+<6>[    0.000000][    T0] KASLR enabled
+<5>[    0.000000][    T0] random: crng init done
+<6>[    0.000000][    T0] Machine model: Qualcomm Technologies, Inc. xiaomi pipa
+<4>[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+<6>[    0.000000][    T0] Enabling dynamic shadow call stack
+<6>[    0.000000][    T0] efi: UEFI not found.
+<4>[    0.000000][    T0] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+<6>[    0.000000][    T0] Reserved mEmmry: created CMA memory pool at 0x00000000fec00000, size 16 MiB
+<6>[    0.000000][    T0] OF: reserved mem: initialized node user-contig-region, compatible id shared-dma-pool
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000fec00000..0x00000000ffbfffff (16384 KiB) map reusable user-contig-region
+<6>[    0.000000][    T0] Reserved memory: created CMA memory pool at 0x00000000fd800000, size 20 MiB
+<6>[    0.000000][    T0] OF: reserved mem: initialized node qseecom-region, compatible id shared-dma-pool
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000fd800000..0x00000000febfffff (20480 KiB) map reusable qseecom-region
+<6>[    0.000000][    T0] Reserved memory: created CMA memory pool at 0x00000000fc800000, size 16 MiB
+<6>[    0.000000][    T0] OF: reserved mem: initialized node qseecom-ta-region, compatible id shared-dma-pool
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000fc800000..0x00000000fd7fffff (16384 KiB) map reusable qseecom-ta-region
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000080000000..0x00000000805fffff (6144 KiB) nomap non-reusable memory@80000000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000080860000..0x000000008087ffff (128 KiB) nomap non-reusable memory@80860000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000080900000..0x0000000080afffff (2048 KiB) nomap non-reusable memory@80900000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000080b00000..0x0000000085dfffff (84992 KiB) nomap non-reusable memory@80b00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086200000..0x00000000866fffff (5120 KiB) nomap non-reusable memory@86200000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086700000..0x00000000867fffff (1024 KiB) nomap non-reusable memory@86700000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086800000..0x000000008680ffff (64 KiB) nomap non-reusable memory@86800000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086810000..0x0000000086819fff (40 KiB) nomap non-reusable memory@86810000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000008681a000..0x000000008681bfff (8 KiB) nomap non-reusable memory@8681a000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086900000..0x0000000086dfffff (5120 KiB) nomap non-reusable memory@86900000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000086e00000..0x00000000872fffff (5120 KiB) nomap non-reusable memory@86e00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000087300000..0x00000000877fffff (5120 KiB) nomap non-reusable memory@87300000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000087800000..0x0000000088bfffff (20480 KiB) nomap non-reusable memory@87800000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000080600000..0x000000008085ffff (2432 KiB) nomap non-reusable xbl-aop@80700000
+<6>[    0.000000][    T0] OF: reserved mem: 0x0000000088c00000..0x000000008bafffff (48128 KiB) nomap non-reusable slpi@88c00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000008bb00000..0x000000008dffffff (37888 KiB) nomap non-reusable adsp@8bb00000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000008e000000..0x000000008e0fffff (1024 KiB) nomap non-reusable spss@8e000000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000008e100000..0x00000000926fffff (71680 KiB) nomap non-reusable cdsp-secure-heap@8e100000
+<6>[    0.000000][    T0] OF: reserved mem: 0x000000009c000000..0x000000009e2fffff (35840 KiB) nomap non-reusable cont-splash@9c000000
+<6>[    0.000000][    T0] OF: reserved mem: 0x00000000b0000000..0x00000000b03fffff (4096 KiB) nomap non-reusable ramoops@b0000000
+<6>[    0.000000][    T0] Zone ranges:
+<6>[    0.000000][    T0]   DMA32    [mem 0x0000000080000000-0x00000000ffffffff]
+<6>[    0.000000][    T0]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+<6>[    0.000000][    T0] Movable zone start for each node
+<6>[    0.000000][    T0] Early memory node ranges
+<6>[    0.000000][    T0]   îode   0: {mem 0x0000000080000000-0x000000008087ffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000080880000-0x00000000808fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000080900000-0x0000000085dfffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000085e00000-0x00000000861fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000086200000-0x000000008681bfff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000008681c000-0x00000000868fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000086900000-0x00000000926fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x0000000092700000-0x000000009bffffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x000000009c000000-0x000000009e2fvfff]
+<6?[    0.000000][    T!]   node   0: [meM 0x000000009e300000-0x00000000afffffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000b0000000-0x00000000b03fffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000b0400000-0x00000000bbafffff]
+<6>[    0.000000][    T0]   node   0: [mem 0x00000000c0000000-0x000000027fffffff]
+<6>[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000080000000-0x000000027fffffff]
+<6>[    0.000000][    T0] On node 0, zone DMA32: 17664 pages in unavailable ranges
+<6>[    0.000000][    T0] cma: Reserved 16 MiB at 0x00000000fb000000 on node -1
+86>[    0.000000][    T0] psci: probing for conduit method from DT.
+<6>[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+<6>[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+<6>[    0.000000][    T0] psci: MIGRATE_INFO_TYPE not supported.
+<6>[    0.000000][    T0] psci: SMC Calling Convention v1.1
+<6>[    0.000000][    T0] psci: OSI mode supported.
+<6>[    0.000000][    T0] psci: [Firmware Bug]: failed to set PC mode: -3
+<3>[    0.000000][    T0] 'bootconfig' found on command line, but no bootconfig found
+<6>[    0.000000][    T0] percpu: Embedded 84 pages/cpu s180696 r131072 d32296 u344064
+<7>[    0.000000][    T0] pcpu-alloc: s180696 r131072 d32296 u344064 alloc=84*4096
+<7>[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+<6>[    0.000000][    T0] Detected VIPT I-cache on CPU0
+<6>[    0.000000][    T0] CPU features: detected: GIC system register CPU interface
+<6>[    0.000000][    T0] CPU features: kernel page table isolation forced ON by KASLR
+<6>[    0.000000][    T0] CPU features: detected: Kernel page table isolation (KPTI)
+<6>[    0.000000][    T0] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+<6>[    0.000000][    T0] alternatives: applying boot alternatives
+<5>[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig console=tty0 fbcon=rotate:1 fbcon=font:TER16x32 loglevel=8 firmware_class.path=/vendor/firmware androidboot.boot_devices=soc@0/1d84000.ufshc,soc/1d84000.ufshc androidboot.init_fatal_panic=1 cnss2.disable_nv_mac=1 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm androidboot.fstab_suffix=qcom androidboot.init_fatal_reboot_target=recovery buildvariant=user a androidboot.selinu`=permissive printk.devkmsg=on  androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=fdf27f27 androidboot.secureboot=1 androidboot.hwversion=4.29.0 androidboot.cpuid=0x826e820d androidboot.hwc=INDIA \
+<5>[    0.000000][    T0] Kernel command line: androidboot.hwlevel=MP androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_m82_42_02_0b_dual_dphy_video: androidboot.ori=01 androidboot.oled_wp=78847e androidboot.slot_suffix=_b rootwait ro init=/init androidboot.dtbo_idx=9 androidboot.dtb_idx=0 androidboot.force_.ormal_boot=1 andrïidboot.ramdump=disable block2mtd.block2mtd=/dev/block/sda15,2097152 mtdoops.mtddev=0 mtdoops.record_size=2097152 mtdoops.dump_oops=0 printk.always_kmsg_dump=1 androidboot.batt_verified_result=1111 androidboot.dp=0x0
+<6>[    0.000000][    T0] cgroup: Disabling pressure control group feature
+<5>[    0.000000][    T0] Unknown kernel command line parameters "buildvariant=user", will be passed to user space.
+<6>[    0.000000][    T0] printk: log buffer data + meta data: 4194304 + 14680064 = 18874368 bytes
+<6>[    0.000000][    T0] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+<6>[    0.000000][    T0] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+<6>[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 2079488
+<6>[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+<6>[    0.000000][    T0] stackdepot: disabled
+<6>[    0.000000][    T0] software IO TLB: area num 8.
+<6>[    0.000000][    T0] software IO TLB: mapped [mem 0x00000000fb400000-0x00000000fb800000] (4MB)
+<6>[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+<6>[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+<6>[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+<6>[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=8.
+<6>[    0.000000][    T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+<6>[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+<6>[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+<6>[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+<6>[    0.000000][    T0] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+<6>[    0.000000][    T0] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+<6>[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+<6>[    0.000000][    T0] GICv3: 928 SPIs implemented
+<6>[    0.000000][    T0] GICv3: 0 Extended SPIs implemented
+<6>[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+<6>[    0.000000][    T0] GICv3: GICv3 features: 16 PPIs
+<6>[    0.000000][    T0] GICv3: GICD_CTRL.DS=0, SCR_EL3.FIQ=1
+<6>[    0.000000][    T0] GICv3: CPU0: found redistributor 0 region 0:0x0000000017a60000
+<4>[    0.000000][    T0] ITS: No ITS available, not enabling LPIs
+<6>[    0.000000][    T0] rcu: 	Offload RCU callbacks from CPUs: 0-7.
+<6>[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+<6>[    0.000000][    T0] clocksource: jiffies: mask: 0xffffffff max_cy"les: 0xffffffff, max_idle_ns: 6370867519511994 ns
+<6>[    0.000000][    T0] arch_timer: cp15 and mmio timer(s) running at 19.20MHz (virt/virt).
+<6>[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+<6>[    0.000000][    T0] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+<6>[    0.003280][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+<6>[    0.003475][    T0] Console: colour dummy device 80x25
+<6>[    0.003488][    T0] printk: legacy console [tty0] enabled
+<6>[    0.004662][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.00 BogoMIPS (lpj=64000)
+<6>[    0.004685][    T0] pid_map: default: 32768 miîimum: 301
+<6>[    0.004824][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+<6>[    0.005136][    T0] landlock: Up and running.
+<6>[    0.005168][    T0] SELinux:  Initializing.
+<6>[    0.007156][    T0] LSM support for eBPF active
+<5>[    0.007252][    T0] VFS: Disk quotas dquot_6.6.0
+<6>[    0.007278][    T0] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+<6>[    0.007339][    T0] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    0.007370][    T0] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    0.009920][    T1] rcu: Hierarchical SRCU implementation.
+<6>[    0.009938][    T1] rcu: 	Max phase no-delay instances is 1000.
+<6>[    0.010417][    T1] Timer migration: 1 hieraRchy levels; 8 children per group; 1 crossnode level
+<6>[    0.010969][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+<6>[    0.021016][    T1] EFI services will not be available.
+<6>[    0.021542][    T1] smp: Bringing up secondary CPUs ...
+<6>[    0.022676][    T0] Detected VIPT I-cache on CPU1
+<6>[    0.022750][    T0] GICv3: CPU1: found redistributor 100 region 0:0x0000000017a80000
+<6>[    0.022793][    T0] CPU1: Booted secondary processor 0x0000000100 [0x51df805e]
+<6>[    0.023763][    T0] Detected VIPT I-cache on CPU2
+<6>[    0.023811][    T0] GICv3: CPU2: found redistributor 200 region 0:0x0000000017aa0000
+<6>[    0.023839][    T0] CPU2: Booted secondary processor 0x0000000200 [0x51df805e]
+<6>[    0.024856][    T0] Detected VIPT I-cache on CPU3
+<6>[    0.024900][    T0] GICv3: CPU3: found redistributor 300 region 0:0x0000000017ac0000
+<6>[    0.024926][    T0] CPU3: Booted secondary processor 0x0000000300 [0x51df805e]
+<6>[    0.026279][    T0] CPU features: detected: Spectre-v4
+<6>[    0.026292][    T0] CPU features: detected: Spectre-BHB
+<6>[    0.026301][    T0] CPU features: detected: ARM erratum 1508412 (kernel portion)
+<6>[    0.026313][    T0] CPU features: detected: Broken broadcast TLBI completion
+<6>[    0.026320][    T0] CPU features: detected: SSBS not fully self-3ynchronIzing
+<6>[    0.026330][    T0] Detected PIPT I-cache on CPU4
+<6>[    0.026445][    T0] GICv3: CPU4: found redistributor 400 region 0:0x0000000017ae0000
+<6>[    0.026493][    T0] CPU4: Booted secondary processor 0x0000000400 [0x411fd0d0]
+<6>[    0.027702][    T0] Detected PIPT I-cache on CPU5
+<6>[    0.027827][    T0] GICv3: CPU5: found redistributor 500 region 0:0x0000000017b00000
+<6>[    0.027877][    T0] CPU5: Booted secondary processor 0x0000000500 [0x411fd0d0]
+<6>[    0.029273][    T0] Detected PIPT I-cache on CPU6
+<6>[    0.029398][    T0] GICv3: CPU6: found redistributor 600 region 0:0x0000000017b20000
+<6>[    0.029446][    T0] CPU6: Booted secondary processor 0x0000000600 [0x411fd0d0]
+<6>[    0.030764][    T0] Detected PIPT I-cache on CPU7
+<6>[    0.030821][    T0] GICv3: CPU7: found redistributor 700 region 0:0x0000000017b40000
+<6>[    0.030845][    T0] CPU7: Booted secondary processor 0x0000000700 [0x411fd0d0]
+<6>[    0.030930][    T1] smp: Brought up 1 node, 8 CPUs
+<6>[    0.031166][    T1] SMP: Total of 8 processors activated.
+<6>[    0.031178][    T1] CPU: All CPU(s) started at EL1
+<6>[    0.031208][    T1] CPU features: detected: 32-bit EL0 Support
+<6>[    0.031220][    T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+<6>[    0.031235][    T1] CPU features: detected: Common not Private translations
+<6>[    0.031246][    T1] CPU features: detected: CRC32 instructions
+<6>[    0.031256][    T1] CPU features: detected: Data cache clean to Point of Persistence
+<6>[    0.031273][    T1] CPU features: detected: RCpc load-acquire (LDAPR)
+<6>[    0.031284][    T1] CPU features: detected: LSE atomic instructions
+<6>[    0.031295][    T1] CPU features: detected: Privileged Access Never
+<6>[    0.031306][    T1] CPU features: detected: RAS Extension Support
+<6>[    0.031319][    T1] CPU features2 `etected: Speculative Store Bypassing Safe (SSBS)
+<6>[    0.031396][    T1] alternatives: applying system-wide alternatives
+<6>[    0.060144][    T1] CPU features: detected: Hardware dirty bit management on CPU4-7
+<6>[    0.060567][    T1] Memory: 7639108K/8317952K available (23744K kernel code, 17258K rwdata, 10204K rodata, 6144K init, 4664K bss, 601868K reserved, 69632K cma-reserved)
+<6>[    0.111887][    T1] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+<6>[    0.112687][    T1] 17200 pages in range for non-PLT usage
+<6>[    0.112693][    T1] 508720 pages in range for PLT usage
+<6>[    0.112859][    T1] pinctrl core: initialized pinctrl subsystem
+<6>[    0.119879][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+<6>[    0.121275][    T1] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+<6>[    0.121512][    T1] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+<6>[    0.121578][    T1] audit: initializing netlink subsys (disabled)
+<5>Q    0.121774][   T79] audit: type=2000 audit(0.089:1): state=initialized audit_enabled=0 res=1
+<6>[    0.122119][    T1] thermal_sys: Registered thermal governor 'bang_bang'
+<6>[    0.122125][    T1] thermal_sys: Registered thermal governor 'step_wise'
+<6>[    0.122139][    T1] thermal_sys: Registered thermal governor 'user_space'
+<6>[    0.122151][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+<6>[    0.122198][    T1] cpuidle: using governor teo
+<6>[    0.122268][    T1] NET: Registered PF_QIPCRTR protocol family
+<6>[    0.122885][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+<6>[    0.123034][    T1] ASID allocator initialised with 32768 entries
+<6>[    0.125484][    T1] Serial: AMBA PL011 UART driver
+<6>[    0.126879][    T1] printk: legacy console [ramoops-1] enabled
+<6>[    0.127382][    T1] 0store; Registered ramoops as persistent store backend
+<6>[    0.127391][    T1] ramoops: using 0x400000@0xb0000000, ecc: 0
+<6>[    0.129812][    T1] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+<6>[    0.139924][    T1] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+<6>[    0.139953][    T1] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+<6>[    0.140049][    T1] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.140066][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@684c000
+<6>[    0.140081][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.140113][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+<6>[    0.140134][    T1] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.140166][    T1] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.140182][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@6002000
+<6>[    0.140200][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+<6:[    0.14230][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.140255][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.140281][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.140308][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+<6>[    0.140327][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.140344][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+<6>[    0.140384][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<6>[    0.140397][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+<6>[    0.140437][    T1] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+<6>[    0.140476][    T1] /soc@0/tpdm@684c000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.140511][    T1] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.140527][    T1] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+<6>[    0.140563][    T1] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+<6>[    0.140577][    T1] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<6>[    0.140615][    T1] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+<6>[    0.140628][    T1] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/replicatorB6046000
+<6>[   "0.140668][    T1] /soc@0/tpdm@6c08000: Fixed dependency cycle(s) with /soc@0/funnel@6c0b000
+<6>[    0.140683][    T1] /soc@0/funnel@6c0b000: Fixed dependency cycle(s) with /soc@0/tpdm@6c08000
+<6>[    0.140718][    T1] /soc@0/funnel@6c0b000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.140735][    T1] /soc@0/funnel@6c2d000: Fixed dependency cycle(s) with /soc@0/funnel@6c0b000
+<6>[    0.140770][    T1] /soc@0/funnel@6c2d000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.140810][    T1] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.140849][    T1] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.140887][    T1] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.140926][    T1] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.140964][    T1] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.141003][    T1] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.141042][    T1] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.141080][    T1] /sos@0/utm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.141095][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000
+<6>[    0.141108][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000
+<6>[    0.141120][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000
+<6>[    0.141132][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000
+<6>[    0.141145][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000
+<6>[    0.141157][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000
+<6>[    0.141169][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000
+<6>[    0.141181][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000
+<6>[    0.141209][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.141237][    T1] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.141264][    T1] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+<6>[    0.141298][    T1] /soc@0/phy@88e8000: Fixed dependencq cycle(s) wit( /soc@0/usb@a6f8800/usb@a600000
+<6>[    0.141336][    T1] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/spmi@c440000/pmic@2/typec@1500/connector
+<6>[    0.141356][    T1] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+<6>[    0.141542][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    0.141635][    D1] /sc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    0.141745][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    0.141825][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<6>[    0.141977][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    0.142089][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    0.142126][    T1] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.142207][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    0.142287][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<6>[    0.142353][    T1] /soc@0/display-subsystem@ae00000/phy@ae96400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.142376][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae96400
+<6>[    0.142392][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+<6>[    0.142437][    T1] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<6>[    0.142556][    T1] /soc@0/interrupt-controller@17a00000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@17a00000
+<6>[    0.143603][    T1] qcom-ipcc 408000.mailbox: registered mailbox controller on IRQ 15
+<6>[    0.145384][    T1] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+<6>[    0.145472][    T1] /soc@0/ufshc@1d84000: Fixed dependency cycle(s) with /soc@0/phy@1d87000
+<6>[    0.145511][    T1] /soc@0/phy@1d87000: Fixed dependency cycle(s) with /soc@0/ufshc@1d84000
+<6>[    0.146976][    T1] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.147032][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@684c000
+<6>[    0.147048][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.147076][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+<6>[    0.147142][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+<6>[    0.147185][    T1] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.147232][    T1] /soc@0/fujndl@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.147297][    T1] /soc@0/funnel@6005000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.147350][    T1] /soc@0/stm@6002000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.147381][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/stm@002000
+<6>[    0.147416][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6005000
+<6>[    0.147461][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.147517][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.147541][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.147600][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.147647][    T1] /soc@0/funnel@6041000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.147691][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6042000
+<6>[    0.147728][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6041000
+<6>[    0.147764][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+<6>[    0.147832][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<6>[    0.147846][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+<6>[    0.147890][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/etr@6048000
+<6>[    0.147943][    T1] /soc@0/etr@6048000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+<6>[    0.148008][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/tpdm@684c000
+<6>[    0.148059][    T1] /soc@0/tpdm@684c000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.148133][    T1] /soc@0/funnel@6045000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+<6>[    0.148184][    T1] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/funnel@6045000
+<6>[    0.148217][    T1] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+<6>[    0.148267][    T1] /soc@0/funnel@6b04000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+<6>[    0.148316][    T1] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/funnel@6b04000
+<6>[    0.148352][    T1] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<¶>{    0.148405][    T1] /soc@0/etf@6b05000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<6>[    0.148457][    T1] /soc@0/replicator@6046000: Fixed dependency cycle(s) with /soc@0/replicator@6b06000
+<6>[    0.148507][    T1] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/etf@6b05000
+<6>[    0.148540][    T1] /soc@0/replicator@6b06000: Fixed dependency cycle(s) with /soc@0/replicator@6046000
+<6>[    0.148626][    T1] /soc@0/tpdm@6c08000: Fixed dependency cycle(s) with /soc@0/funnel@6c0b000
+<6>[    0.148693][    T1] /soc@0/tpdm@6c08000: Fixed dependency cycle(s) with /soc@0/funnel@6c0b000
+<6>[    0.148726][    T1] /soc@0/funnel@6c0b000: Fixed dependency cycle(s) with /soc@0/tpdm@6c08000
+<6>[    0.148775][    T1] /soc@0/funnel@6c0b000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.148841][    T1] /soc@0/funnel@6c0b000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.148875][    T1] /soc@0/tpda@6004000: Fixed dependency cycle(s) with /soc@0/funnel@6c2d000
+<6>[    0.148908][    T3] /soc@0/funnel@6c2d000: Fixed dependency cycle(s) with /soc@0/funnel@6c0b000
+<6>[    0.148955][    T1] /soc@0/funnel@6c2d000: Fixed dependency cycle(s) with /soc@0/tpda@6004000
+<6>[    0.149040][    T1] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149106][    T1] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149176][    T1] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149240][    T1] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149314][    T1] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149380][    T1] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149444][    T1] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149510][    T1] /soc@0/etm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149580][    T1] /soc@0/etm@7740000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149632][    T1] /soc@0/etm@7640000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149684][    T1] /soc@0/etm@7540000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149734][    T1] /soc@0/etm@7440000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149786][    T1] /soc@0/etm@7340000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149836][    T1] /soc@0/etm@7240000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149887][    T1] /soc@0/etm@7140000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149938][    T1] /soc@0/etm@7040000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.149969][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7740000
+<6>[    0.150005][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7640000
+<6>[    0.150042][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7540000
+<6>[    0.150074][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7440000
+<6>[    0.150105][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7340000
+<6>[    0.150135][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7240000
+<6>[    0.150167][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7140000
+<6>[    0.150198]S    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/etm@7040000
+<6> `  0.150245][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.150310][    T1] /soc@0/funnel@7800000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.150351][    T1] /soc@0/funnel@6042000: Fixed dependency cycle(s) with /soc@0/funnel@7810000
+<6>[    0.150390][    T1] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0/funnel@7800000
+<6>[    0.150435][    T1] /soc@0/funnel@7810000: Fixed dependency cycle(s) with /soc@0¯f}nnel@6042000
+<6>[    0.150692][    T1] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/4sb@a6f8800/usb@a600000
+<6>[    0.151312][    T1] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/spmi@c440000/pmic@2/typec@1500/connector
+<6>[    0.151334][    T1] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/phy@88e8000
+<6>[    0.152178][    T1] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.152391][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    0.152562][    T1] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    0.152748][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    0.152894][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<6>[    0.153148][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    0.153342][    T1] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    0.153382][    T1] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.153526][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    0.153670][    T1] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<6>[    0.153758][    T1] /soc@0/display-subsystem@ae00000/phy@ae96400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.153839][    T1] /soc@0/display-subsystem@ae00000/phy@ae96400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.153901][    T1] /soc@0/display-subsystem@ae00000/phy@ae94400: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.153960][    T1] /soc@0/display-subsystem@ae00000: Fixed dependency cycle(s) with /soc@0/clock-controller@af00000
+<6>[    0.154009][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae96400
+<6>[    0.154026][    T1] /soc@0/clock-controller@af00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/phy@ae94400
+<6>[    0.155097][    T1] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<6>[    0.159174][    T1] /soc@0/rsc@18200000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps5
+<6>[    0.159195][    T1] /soc@0/rsc@18200000/regulators-0: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps6
+<6>[    0.159278][    T1] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-1/bob
+<6>[    0.159303][    T1] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-1/smps8
+<6>[    0.159321][    T1] /soc@0/rsc@18200000/regulators-1: Fixed dependency cycle(s) with /soc@0/rsc@18200000/regulators-0/smps4
+<6>[    0.168206][    T1] iommu: Default domain type: Translated
+<6>[    0.168226][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+<5>[    0.170739][    T1] SCSI subsystem initialized
+<6>[    0.170831][    T1] usbcore: registered new interface driver usbfs
+<6>[    0.170858][    T1] usbcore: registered new interface driver hub
+<6>[    0.170887][    T1] usbcore: registered new device driver usb
+<6>[    0.170984][    T1] mc: Linux media interface: v0.10
+<6>[    0.171016][    T1] videodev: Linux video capture interface: v2.00
+<6>[    0.171081][    T1] EDAC MC: Ver: 3.0.0
+<6>[    0.171256][    T1] scmi_core: SCMI protocol bus registered
+<6>[    0.171339][    T1] qcom_scm: convention: smc arm 64
+<6>[    0.171875][    T1] shared_memory_bridge soc@0:tee-shared-memory-bridge: pipa-qseecom: QTEE shmbridge probe start
+<3>[    0.171896][    T1] qtee shmbridge registered default bridge with size 4194304 bytes
+<6>[    0.172561][    T1] pipa-qseecom: QTEE default bridge dma=0x0000000092800000 cpu_pa=0x0000000092800000 size=4194304
+<4>[    0.174455][    T1] shmbridge is enabled
+<6>[    0.174706][    T1] shared_memory_bridge soc@0:tee-shared-memory-bridge: pipa-qseecom: QTEE shmbridge ready, enabled=1
+<6>[    0.174968][    T1] Advanced Linux Sound Architecture Driver Initialized.
+<6>[    0.176282][    T1] clocksource: Switched to clocksource arch_sys_counter
+<6>[    0.218902][    T1] NET: Registered PF_INET protocol family
+<6>[    0.219071][    T1] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+<6>[    0.223655][    T1] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+<6>[    0.223741][    T1] Table-perturb hash table entries: 65536  order: 6, 262144 "ytes, linear)
+<6>[    0.223816][    T1] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+<6>[    0.224166][    T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+<6>[    0.224669][    T1] TCP: Hash tables configured (Established 65%36 bind 6536)
+<6>[    0.224756][    T1] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+<6>[    0.224825][    T1] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+<6>[    0.224946][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    0.225340][    T1] NET: Registered PF_XDP protocol family
+<6>[    0.225357][    T1] PCI: CLS 0 bytes, default 64
+<6>[    0.225727][   T15] Trying to unpack rootfs image as initramfs...
+<6>[    0.229788][    T1] kvm [1]: HYP mode not available
+<5>[    0.230681][    T1] Initialise system trusted keyrings
+<6>[    0.230786][    T1] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+<6>[    0.231248][    T1] fuse: init (API version 7.41)
+<5>[    0.260563][    T1] Key type asymmetric registered
+<5>[    0.260578][    T1] Asymmetric key parser 'x509' registered
+<6>[    0.260628][    T1] Block layer SBSI generi# (bsg) driver version 0.4 loaded (major 240)
+<6>[    0.260746][    T1] io scheduler mq-deadline registered
+<6>[    0.260764][    T1] io scheduler kyber registered
+<6>[    0.260791][    T1] io scheduler bfq registered
+<6>[    0.273470][    T1] qcom-ice 1d90000.crypto: FouNd QC Inline Crypto Engine (ICE) v3.1.81
+<6>[    0.275523][   T89] vreg_bob: Setting 3352000-3960000uV
+<6>[    0.275832][   T89] vreg_s7c_0p35: Setting 348000-1000000uV
+<6>[    0.276141][   T89] vreg_s8c_1p35: Setting 1200000-1400000uV
+<6>[    0.276435][   T89] vreg_l1c_1p8: Setting 1800000-1800000uV
+<6>[    0.276688][   T89] vreg_l5c_1p8: Setting 1800000-2800000uV
+<6>[    0.276979][   T89] vreg_l6c_2p9: Setting 1800000-2960000uV
+<6>[    0.277145][    T1] printk: legacy console [ttynull0] enabled
+<6>[    0.277252][   T89] vreg_l7c_2p85: Setting 2704000-3304000uV
+<6>[    0.277516][   T89] vreg_l8c_1p8: Setting 1800000-1800000uV
+<5>[    0.277735][    T1] arm-smmu 3da0000.iommu: probing hardware configuration...
+<5>[    0.277751][    T1] arm-smmu 3da0000.iommu: SMMUv2 with:
+<6>[    0.277776][   T89] vreg_l9c_2p9: Setting 2704000-2960000uV
+<5>[    0.277778][    T1] arm-smmu 3da0000.iommu: 	stage 1 translation
+<5>[    0.277795][    T1] arm-smmu 3da0000.iommu: 	coherent table walk
+<5>[    0.277806][    T1] arm-smmu 3da0000.iommu: 	stream matching with 6 register groups
+<5>[    0.277826][    T1] arm-smmu 3da0000.iommu: 	5 context banks (0 stage-2 only)
+<5>[    0.277846][    T1] arm-smmu 3da0000.iommu: 	Supported page sizes: 0x61311000
+<5>[    0.277857][    T1] arm-smmu 3da0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+<5>[    0.278012][    T1] arm-smmu 3da0000.iommu: 	preserved 0 boot mappings
+<6>[    0.278017][   T89] vreg_l10c_3p3: Setting 3000000-3312000uV
+<6>[    0.278248][   T89] vreg_l11c_3p0: Setting 3104000-3304000uV
+<6>[    0.278503][   T89] vreg_l2c_camera: Setting 1200000-1304000uV
+<6>[    0.278790][   T89] vreg_l3c_camera: Setting 800000-1200000uV
+<5>[    0.280483][    T1] arm-smmu 15000000.iommu: probing hardware configuration...
+<5>[    0.280497][    T1] arm-smmu 15000000.iommu: SMMUv2 with:
+<5>[    0.280514][    T1] arm-smmu 15000000.iommu: 	stage 1 translation
+<5>[    0.280523][    T1] arm-smmu 15000000.iommu: 	coherent table walk
+<5>[    0.280533][    T1] arm-smmu 15000000.iommu: 	stream matching with 87 register groups
+<5>[    0.280550][    T1] arm-smmu 15000000.iommu: 	74 context banks (0 stage-2 only)
+<5>[    0.280899][    T1] arm-smmu 15000000.iommu: 	Supported page sizes: 0x61311000
+<5>[    0.280911][    T1] arm-smmu 15000000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+<5>[    0.281046][    T1] arm-smmu 15000000.iommu: 	preserved 0 boot mappings
+<6>[    0.283984][    T1] [drm] Initialized simpledrm 1.0.0 for 9c000000.framebuffer on minor 0
+<6>[    0.314414][    T1] Console: switching to colour frame buffer device 360x112
+<6>[    0.369957][    T1] simple-framebuffer 9c000000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+<6>[    0.370330][    T1] boot_kpi: M - DRIVER KGSL Init
+<6>[    0.371503][    T1] boot_kpi: M - DRIVER KGSL Ready
+<6>[    0.372632][    T1] kgsl-iommu 3da0000.kgsl-iommu:gfx3d_user: Adding to iommu group 0
+<6>[    0.373342\[    T1] ad2eno-a6xx-gmu 3d6a000.gmu: Adding to iommu group 1
+<6>[    0.377727][    T1] brd: module loaded
+<6>[    0.383465][    T1] loop: module loaded
+<6>[    0.383733][    T1] zram: Added device: zram0
+<6>[    0.384185][    T1] q3eecom 824 0000.qseecom: pipa-qseecom: legacy QSEECom probe start
+<6>[    0.384843][    T1] qseecom 82400000.qseecom: pipa-qseecom: heap shmbridge stage ready, enabled=1
+<6>[    0.384985][    T1] QSEECOM: qseecom_init_control: qseecom.qsee_version = 0x1402000
+<6>[    0.385095][    T1] qseecom 82400000.qseecom: pipa-qseecom: secure-world control ready, version=0x1402000
+<6>[    0.385199][    T1] qseecom 82400000.qseecom: assigned reserved memory node qseecom-region
+<6>[    0.385276][    T1] qseecom 82400000.qseecom: pipa-qseecom: cdev and reserved-memory association ready, major=510
+<4>[    0.385363][    T1] QSEECOM: qseecom_retrieve_ce_data: Device does not support PFE
+<6>[    0.385716][    T1] qseecom 82400000.qseecom: pipa-qseecom: /dev/qseecom registered and driver ready
+<6>[    0.386600][    T1] pipa-ion: CMA-backed fd ABI registration ret=0
+<6>[    0.387361][    T1] spmi_pmic_arb c440000.spmi: PMIC arbiter version v5 (0x50010000)
+<6>[    0.392353][    T1] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<6>[    0.393150][    T1] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<3>[    0.398711][    T1] spmi spmi-0: pmic_arb_wait_for_done: 0xa 0x104: transactéon failed (0x3) reg: 0x9708
+<4>[    0.398825][    T1] ------------[ cut here ]------------
+<4>[    0.398867][    T1] WARNING: CPU: 5 PID: 1 at drivers/spmi/spmi-pmic-arb.c:321 pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.398950][    T1] Modules linked in:
+<4>[    0.398984][    T1] CPU: 5 UID: 0 PID: 1 Comm: swapper/0 Not tainted 6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    0.399100][    T1] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    0.399151][    T1] pstate: 600000c5 (nZCv daIF -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    0.399204][    T1] pc : pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.399247][    T1] lr : pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.399288][    T1] sp : ffffffc08005b290
+<4>[    0.399318][    T1] x29: ffffffc08005b290 x28: ffffff8081c22c80 x27: 0000000008000040
+<4>[    0.399380][    T1] x26: 00000000fffffc1a x25: ffffff8086003bb8 x24: ffffffc082b00000
+<4>[    0.399436][    T1] x23: 0000000000009708 x22: 0000000000000003 x21: 000000000000000a
+<4>[    0.399493][    T1] x20: 0000000000000104 x19: ffffff8086003800 x18: ffffffc08005d148
+<4>[    0.399550][    T1] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000000000003
+<4>[    0.399607][    T1] x14: 0000000000000003 x13: ffffffe339712238 x12: 0000000000000003
+<4>[    0.399663][    T1] x11: 00000000fffdffff x10: c0000000fffdffff x9 : ece39eb5f7c97e00
+<4>[    0.399719][    T1] x8 : ece39eb5f7c97e00 x7 : 205b5d3131373839 x6 : 332e30202020205b
+<4>[    0.399775][    T1] x5 : ffffffe33a8c1f17 x4 : ffffffc08005ad9f x3 : 0000000000000000
+<4>[    0.399830][    T1] x2 : 0000000000000000 x1 : ffffffc08005aff0 x0 : 0000000000000054
+<4>[    0.399888][    T1] Call trace:
+<4>[    0.399914][    T1]  pmic_arbwqit_for_done+0x150/0x194
+<4>[    0.399957][    T1]  pmic_arb_read_cmd+0x14c/0x240
+<4>[    0.399996][    T1]  spmi_read_cmd+0x9c/0x274
+<4>[    0.400036][    T1]  spmi_ext_register_readl+0x40/0x50
+<4>[    0.400075][    T1]  regmap_spmi_ext_read.llvm.9390700287462546300+0xa0/0xe0
+<4>[    0.400130][    T1]  _regmap_raw_read+0x220/0x404
+<4>[    0.400168][    T1]  _regmap_bus_read+0x40/0xa0
+<4>[    0.400208][    T1]  _regmap_read;0x1ac?0x294
+<4>[    0.400242][    T1]  regmap_read+0x70/0xac
+<4>[    0.400275][    T1]  pmic_spmi_probe+0x11c/0x2f0
+<4>[    0.400313][    T1]  spmi_drv_probe.llvm.8767524617919902157+0x60/0x110
+<4>[    0.400362][    T1]  really_probe+0x180/0x370
+<4>[    0.400400][    T1]  __driver_probe_device+0x98/0xd4
+<4>[    0.400441][    T1]  driver_probe_device+0x40/0x240
+<4>[    0.400481][    T1]  __device_attach_driver+0x15c/0x1a0
+<4>[    0.400529][    T1]  bus_for_each_drv+0x114/0x180
+<4>[    0.400566][    T1]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    0.400614][    T1]  bus_probe_device+0xa8/0x140
+<4>[    0.400649][    T1]  device_add+0x238/0x47c
+<4>[    0.400679][    T1]  spmi_controller_add+0x190/0x260
+<4>[    0.400716][    T1]  devm_spmi_controller_add+0x4c/0xa0
+<4>[    0.400755][    T1]  spmi_pmic_arb_bus_init+0x218/0x274
+<4>[    0.400796][    T1]  spmi_pmic_arb_register_buses+0x74/0xf4
+<4>[    0.400838][    T1]  spmi_pmic_arb_probe+0x1e0/0x250
+<4>[    0.400876][    T1]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    0.400924][    T1]  really_probe+0x180/0x370
+<4>[    0.400962][    T1]  __driver_probe_device+0x98/0xd4
+<4>[    0.401002][    T1]  driver_probe_device+0x40/0x240
+<4>[    0.401043][    T1]  __driver_attach.llvm.6938444300933303255+0x114/0x210
+<4>[    0.401098][    T1]  bus_for_each_dev+0x110/0x180
+<4>[    0.401136][    T1]  driver_attach+0x24/0x40
+<4>[    0.401172][    T1]  bus_add_driver+0x14c/0x2c0
+<4>[    0.401209][    T1]  driver_register+0x68/0x110
+<4>[    0.401248][    T1]  __platform_driver_register+0x20/0x30
+<4>[    0.401293][    T1]  __initstub__kmod_spmi_pmic_arb__673_1890_spmi_pmic_arb_driver_init6+0x1c/0x2c
+<4>[    0.401363][    T1]  do_one_initcall+0x90/0x3a0
+<4>[    0.401403][    T1]  do_initcall_level+0x98/0x154
+<4>[    0.401444][    T1]  do_initcalls+0x74/0xf0
+<4>[    0.401481][    T1]  do_basic_setup+0x1c/0x28
+<4>[    0.401518][    T1]  kernel_init_freeable+0xd8/0x160
+<4>[    0.401559][    T1]  kernel_init+0x20/0x15c
+<4>[    0.401598][    T1]  ret_from_fork+0x10/0x20
+<4>[    0.401636][    T1] ---[ end trace 0000000000000000 ]---
+<3>[    0.402988][    T1] pmic-spmi 0-0a: probe with driver pmic-spmi failed with error -5
+<3>[    0.403351][    T1] spmi spmi-0: pmic_arb_wait_for_done: 0xb 0x104: transaction failed (0x3) reg: 0xa688
+<4>[    0.403519][    T1] ------------[ cut here ]------------
+<4>[    0.408764][    T1] WARNING: CPU: 0 PID: 1 at drivers/spmi/spmi-pmic-arb.c:321 pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.414013][    T1] Mo$uleq linked in:
+<4>[    0.419232][    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W          6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    0.424661][    T1] Tainted: [W]=WARN
+<4>[    0.430061][    T1] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    0.435523][    T1] pstate: 604000c5 (nZCv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    0.441017][    T1] pc : pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.446582][    T1] lr : pmic_arb_wait_for_done+0x150/0x194
+<4>[    0.452062][    T1] sp : ffffffc08005b290
+<4>[    0.457492][    T1] x29: ffffffc08005b290 x28: ffffff8081c22c80 x27: 0000000008000040
+<4>[    0.462960][    T1] x26: 00000000fffffc1a x25: ffffff8086003bb8 x24: ffffffc082b00000
+<4>[    0.468441][    T1] x23: 000000000000a688 x22: 0000000000000003 x21: 000000000000000b
+<4>[    0.473944][    T1] x20: 0000000000000104 x19: ffffff8086003800 x18: ffffffc08005d148
+<4>[    0.479458][    T1] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000000000003
+<4>[    0.484965][    T1] x14: 0000 00000000003 x03: ffffffe339712238 x12: 0000000000000003
+<4>[    0.490437][    T1] x11: 00000000fffdffff x10: c0000000fffdffff x9 : ece39eb5f7c97e00
+<4>[    0.495906][    T1] x8 : ece39eb5f7c97e00 x7 : 205b5d3135333330 x6 : 342e30202020205b
+<4>[    0.501344][    T1] x5 : ffffffe33a8c1f17 x4 : ffffffc08005ad9f x3 : 0000000000000000
+<4>[    0.506763][    T1] x2 : 0000000000000000 x1 : ffffffc08005aff0 x0 : 0000000000000054
+<4>[    0.512168][    T1] Call trace:
+<4>[    0.517501][    T1]  pmic_arb_wamt_for_done+0x550/0x194
+<4>[    0.522875][    T1]  pmic_arb_read_cmd+0x14c/0x240
+<4>[    0.528195][    T1]  spmi_read_cmd+0x9c/0x274
+<4>[    0.533468][    T1]  spmi_ext_register_readl+0x40/0x50
+<4>[    0.538734][    T1]  regmap_spmi_ext_read.llvm.9390700287462546300+0xa0/0xe0
+<4>[    0.543995][    T1]  _regmap_raw_read+0x220/0x404
+<4>[    0.549203][    T1]  _regmap_bus_read+0x40/0xa0
+<4>[    0.554435][    T1]  _regmap_read+0x1ac/0x294
+<4>[    0.559615][    T1]  regmap_read+0x70/0xac
+<4>[    0.564756][    T1]  pmic_spmi_probe+0x11c/0x2f0
+<4>[    0.569906][    T1]  spmi_drv_probe.llvm.8767524617919902157+0x60/0x110
+<4>[    0.575083][    T1]  really_probe+0x180/0x370
+<4>[    0.580275][    T1]  __driver_probe_device+0x98/0xd4
+<4>[    0.585429][    T1]  driver_probe_device+0x40/0x240
+<4>[    0.590563][    T1]  __device_attach_driver+0x15c/0x1a0
+<4>[    0.595724][    T1]  bus_for_each_drv+0x114/0x180
+<4>[    0.600824][    T1]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    0.605925][    T1]  bus_probe_device+0xa8/0x140
+<4>[    0.611047][    T1]  device_add+0x238/0x47c
+<4>[    0.616064][    T1]  spmi_controller_add+0x190/0x260
+<4>[    0.621050][    T1]  devm_spmi_controller_add+0x4c/0xa0
+<4>[    0.626014][    T1]  spmi_pmic_arb_bus_init+0x218/0x274
+<4>[    0.630981][    T1]  spmi_pmic_arb_register_buses+0x74/0xf4
+<4>[    0.635880][    T1]  spmi_pmic_arb_probe+0x1e0/0x250
+<4>[    0.640767][    T1]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    0.645607][    T1]  really_probe+0x180/0x370
+<4>[    0.650412][    T1]  __driver_probe_device+0x98/0xd4
+<4>[    0.65%176][    T1]  driver_prïbe_device+0x40/0x240
+<4>[    0.659929][    T1]  __driver_attach.llvm.6938444300933303255+0x114/0x210
+<4>[    0.664588][    T1]  bus_for_each_dev+0x110/0x180
+<4>[    0.669161][    T1]  driver_attach+0x24/0x40
+<4>[    0.673690][    T1]  bus_add_driver+0x14c/0x2c0
+<4>[    0.678201][    T1]  driver_register+0x68/0x110
+<4>[    0.682721][    T1]  __platform_driver_register+0x20/0x30
+<4>[    0.687271][    T1]  __initstub__kmod_spmi_pmic_arb__673_1890_spmi_pmic_arb_driver_init6+0x1c/0x2c
+<4>[    0.691879][    T1]  do_one_initcall+0x90/0x3a0
+<4>[    0.6964?8][    P1]  do_initcall_leveD+0x98/0x154
+<4>[    0.701058][    T1]  do_initcalls+0x74/xf0
+<4>[    0.705600][    T1]  do_basic_setup+0x1c/0x28
+<4>[    0.710125][    T1]  kernel_init_freeable+0xd8/0x160
+<4>[    0.714670][    T1]  kernel_init+0x20/0x15c
+<4>[    0.719194][    T1]  ret_from_fork+0x10/0x20
+<4>[    0.723685][    T1] ---[ end trace 0000000000000000 ]---
+<3>[    0.728301][    T1] pmic-spmi 0-0b: probe with driver pmic-spmi failed with error -5
+<6>[    0.731505][    T1] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+<6>[    0.733978][    T1] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeìd <Jason@zx2c5.com>. All Rights Reserved.
+<6>[    0.737206][    T1] tun: Universal TUN/TAP device driver, 1.6
+<6>[    0.739971][    T1] VFIO - User Level meta-driver version: 0.3
+<6>[    0.743502][    T1] usbcore: registered new interface driver uas
+<6>[    0.746054][    T1] usbcore: registered new interface driver usb-storage
+<6>[    0.748867][    T1] usbcore: registered new interface driver xpad
+<4>[    0.751355][    T1] SPI driver NVT-ts has no spi_device_id for novatek,NVT-ts-spi
+<6>[    0.760985][    T1] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: registered as rtc0
+<6>[    0.763694][    T1] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: setting system clock to 1970-01-21T03:01:34 UTC (1738894)
+<6>[    0.766521][    T1] gspca_main: v2.14.0 registered
+<6>[    0.769104][    T1] usbcore: registered new interface driver uvcvideo
+<6>[    0.772761][    T1] input: pm8941_pwrkey as /devices/platform/soc/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:pwrkey/input/input0
+<6>[    0.776245][    T1] input: pm8941_resin as /devices/platform/soc/c440000.spmi/spmi-0/0-00/c440000.spmi:pmic@0:pon@800/c440000.spmi:pmic@0:pon@800:resin/input/input1
+<6>[    0.787971][    T1] device-mapper: uevent: version 1.0.3
+<6>[    0.791042][    T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+<6>[    0.795396][    T1] sdhci: Secure Digital Host Controller Interface driver
+<6>[    0.798151][    T1] sdhci: Copyright(c) Pierre Ossman
+<6>[    0.800865][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+<6>[    0.804582][    T1] hid: raw HID events driver (C) Jiri Kosina
+<6>[    0.808187][    T1] usbcore: registered new interface driver usbhid
+<6>[    0.810917][    T1] usbhid: USB HID core driver
+<6>[    0.819190][    T1] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+<6>[    0.838974][    T1] usbcore: registered new interface driver snd-usb-audio
+<6>[    0.843608][    T1] GACT probability on
+<6>[    0.846384][    T1] Mirror/redirect action on
+<6>[    0.849094][    T1] netem: version 1.3
+<6>[    0.851811][    T1] u32 classifier
+<6>[    0.854498][    T1]     input device check on
+<6>[    0.857194][    T1]     Actions configured
+<6>[    0.860803][    T1] xt_time: kernel timezone is -0000
+<6>[    0.863634][    T1] ipip: IPv4 and MPLS over IPv4 tunneling driver
+<6>[    0.866691][    T1] gre: GRE over IPv4 demultiplexor driver
+<6>[    0.869414][    T1] ip_gre: GRE over IPv4 tunneling driver
+<6>[    0.872690][    T1] IPv4 over IPsec tunneling driver
+<6>[    0.875637][    T1] Initializing XFRM netlink socket
+<6>[    0.878349][    T1] IPsec XFRM device driver
+<6>[    0.881081][    T1] NET: Registered PF_INET6 protocol family
+<6>[    0.885668][    T1] Segment Routing with IPv6
+<6>[    0.888452][    T1] In-situ OAM (IOAM) with IPv6
+<6>[    0.891276][    T1] mip6: Mobile IPv6
+<6>[    0.894369][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+<6>[    0.897558][    T1] ip6_gre: GRE over IPv6 tunneling driver
+<6>[    0.900562][    T1] NET: Registered PF_PACKET protocol family
+<6>[    0.903324][    T1] NET: Registered PF_KEY protocol family
+<6>[    0.906110][    T1] NET: Registered PF_VSOCK protocol family
+<6>[    0.916363][    T1] sched_proxy_exec: disabled
+<6>[    0.919407][    T1] registered taskstats version 1
+<5>[    0.922208][    T1] Loading compiled-in X.509 certificates
+<5>[    0.927833][    T1] Loaded X.509 cert 'Build time autogenerated kernel key: 258932f3b583e07cc26c3e86fd4b0bad3831679a'
+<3>[    0.930601][    T1] Problem parsing in-kernel X.509 certificate list
+<6>[    0.940948][    T1] page_owner is disabled
+<5>[    0.943750][    T1] Key type .fscrypt registered
+<5>[    0.946331][    T1] Key type fscrypt-provisioning registered
+<6>[    0.963016][   T13] cpu cpu0: pipa-epss: domain=0 xo=19200000 alternate=300000000
+<6>[    0.968062][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=0 freq=0x0004000f volt=0x00000238
+<6>[    0.973300][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=1 freq=0x40040015 volt=0x00010238
+<6>[    0.978529][   T13] cpu bpu0: piqa-epss-lut: domain=0 row=2 freq=0x4004001b volt=0x00020238
+<6>[    0.983725][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=3 freq=0x40040020 volt=0x00030238
+<6>[    0.988904][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=4 freq=0x40040024 volt=0x00040238
+<6>[    0.994307][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=5 freq=0x40040029 volt=0x0005024c
+<6>[    0.996900][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=6 freq=0x4004002e volt=0x00060254
+<6>[    0.999418][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=7 freq=0x40040033 volt=0x00070260
+<6>[    1.001915][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=8 freq=0x40040038 volt=0x00080270
+<6>[    1.004387][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=9 freq=0x4004003d volt=0x0009027c
+<6>[    1.006842][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=10 freq=0x40040041 volt=0x000a0288
+<6>[    1.009296][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=11 freq=0x40040046 volt=0x000b0294
+<6>[    1.011717][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=12 freq=0x4004004a volt=0x000c02a0
+<6>[    1.014128][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=13 freq=0x4004004f volt=0x000d02b0
+<6>[    1.016525][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=14 freq=0x40040054 volt=0x000e02c8
+<6>[    1.018911][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=15 freq=0x40040059 volt=0x000f02e0
+<6>[    1.021310][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=16 freq=0x4004005e volt=0x001002f8
+<6>[    1.023694][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=17 freq=0x4004005e volt=0x001002f8
+<6>[    1.026020][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=18 freq=0x4004005e volt=0x001002f8
+<6>[    1.028344][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=19 freq=0x4004005e volt=0x001002f8
+<6>[    1.030664][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=20 freq=0x4004005e volt=0x001002f8
+<6>[    1.032991][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=21 freq=0x4004005e volt=0x001002f8
+<6>[    1.035296][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=22 freq=0x4004005e volt=0x001002f8
+<6>[    1.037589][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=23 freq=0x4004005e volt=0x001002f8
+<6>[    1.039857][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=24 freq=0x4004005e volt=0x001002f8
+<6>[    1.042107][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=25 freq=0x4004005e volt=0x001002f8
+<6>[    1.044363][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=26 freq=0x4004005e volt=0x001002f8
+<6>[    1.046606][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=27 freq=0x4004005e volt=0x001002f8
+<6>[    1.048829][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=28 freq=0x4004005e volt=0x001002f8
+<6>[    1.051028][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=29 freq=0x4004005e volt=0x001002f8
+<6>[    1.053239][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=30 freq=0x4004005e volt=0x001002f8
+<6>[    1.055413][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=31 freq=0x4004005e volt=0x001002f8
+<6>[    1.057571][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=32 freq=0x4004005e volt=0x001002f8
+<6>[    1.059712][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=33 freq=0x4004005e volt=0x001002f8
+<6>[    1.061845][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=34 freq=0x4004005e volt=0x001002f8
+<6>[    1.063966][   T13] cpu ãpu0: pipa-epss-lut: domain=0 row=35 freq=0x4004005e volt=0x001002f8
+<6>[    1.066063][   T13] cpu cpu0: pipa-epss-lut: doeain0 row=36 freq=0x4004005e volt=0x001002f8
+<6>[    1.068175][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=37 freq=0x4004005e volt=0x001002f8
+<6>[    1.070255][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=38 freq=0x4004005e volt=0x001002f8
+<6>[    1.072331][   T13] cpu cpu0: pipa-epss-lut: domain=0 row=39 freq=0x4004005e volt=0x001002f8
+<6>[    1.077034][   T13] cpu cpu0: EM: created perf domain
+<6>[    1.088693][   T13] cpu cpu4: pipa-epss: domain=1 xo=19200000 alternate=300000000
+<6>[    1.090878][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=0 freq=0x40040025 volt=0x0000024c
+<6>[    1.092965][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=1 freq=0x4004002b volt=0x00010264
+<6>[    1.095019][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=2 freq=0x40040031 volt=0x00020278
+<6>[    1.097089][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=3 freq=0x40040037 volt=0x0003028c
+<6>[    1.099128][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=4 freq=0x4004003d volt=0x000402a0
+<6>[    1.101151][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=5 freq=0x40040043 volt=0x000502b4
+<6>[    1.103149][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=6 freq=0x40040048 volt=0x000602c4
+<6>[    1.105125][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=7 freq=0x4004004d volt=0x000702d8
+<6>[    1.107168][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=8 freq=0x40040052 volt=0x000802ec
+<6>[    1.109141][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=9 freq=0x40040057 volt=0x00090300
+<6>[    1.111117][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=10 freq=0x4004005c volt=0x000a0314
+<6>[    1.113102][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=11 freq=0x40040061 volt=0x000b0328
+<6>[    1.115067][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=12 freq=0x40040066 volt=0x000c0340
+<6>[    1.117042][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=13 freq=0x4004006b volt=0x000d0358
+<6>[    1.118971][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=14 freq=0x40040070 volt=0x000e036c
+<6>[    1.120881][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=15 freq=0x40040075 volt=0x000f0388
+<6>[    1.122753][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=16 freq=0x4004007a volt=0x0010039c
+<6>[    1.124599][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=17 freq=0x4004007e volt=0x001103b0
+<6>[    1.126463][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=18 freq=0x4004007e volt=0x001103b0
+<6>[    1.128301][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=19 freq=0x4004007e volt=0x001103b0
+<6>[    1.130115][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=20 freq=0x4004007e volt=0x001103b0
+<6>[    1.131934][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=21 freq=0x4004007e volt=0x001103b0
+<6>[    1.03723][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=22 freq=0x4004007e volt=0x001103b0
+<6>[    1.135476][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=23 freq=0x4004007e volt=0x001103b0
+<6>[    1.137233][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=24 freq=0x4004007e volt=0x001103b0
+<6>[    1.138934][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=25 freq=0x4004007e volt=0x001103b0
+<6>[    1.140617][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=26 freq=0x4004007e volt=0x001103b0
+<6>[    1.142242][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=27 freq=0x4004007e volt=0x001103b0
+<6>[    1.143830][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=28 freq=0x4004007e volt=0x001103b0
+<6>[    1.145330][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=29 freq=0x4004007e volt=0x001103b0
+<6>[    1.146829]   T13] cpu cpu4: pipa-%pss-lut: domain=1 row=30 freq=0x4004007e volt=0x001103b0
+<6>[    1.148271][   T13] #p5 cpu4: pipa-epss-lut: domain=1 row=31 freq=0x4004007e volt=0x001103b0
+<6>[    1.149721][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=32 freq=0x4004007e volt=0x001103b0
+<6>[    1.151126][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=33 freq=0x4004007e volt=0x001103b0
+<6>[    1.152560][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=34 freq=0x4004007e volt=0x001103b0
+<6>[    1.153979][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=35 freq=0x4004007e volt=0x001103b0
+<6>[    1.155334][   T13] apu cpe4: pipa-epss-lut: domain=1 row=36 freq=0x4004007e volt=0x001103b0
+<6>[    1.156682][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=37 freq=0x4004007e volt=0x001103b0
+<6>[    1.157970][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=38 freq=0x4004007e volt=0x001103b0
+<6>[    1.159234][   T13] cpu cpu4: pipa-epss-lut: domain=1 row=39 freq=0x4004007e volt=0x001103b0
+<6>[    1.162848][   T13] cpu cpu4: EM: created perf domain
+<6>[    1.167716][   T13] cpu cpu7: pipa-epss: domain=2 xo=19200000 alternate=300000000
+<6>[    1.168229][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=0 freq=0x4004002c volt=0x00000240
+<6>[    1.168652][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=1 freq=0x40040032 volt=0x00010254
+<6>[    1.169063][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=2 freq=0x40040038 volt=0x00020260
+<6>[    1.169471][   T13] cpu 3pu7: pipa-e ss-lut: domain=2 row=3 freq=0x4004003e volt=0x00030270
+<6>[    1.169900][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=4 freq=0x40040044 volt=0x0004027c
+<6>[    1.170300][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=5 freq=0x40040049 volt=0x0005028c
+<6>[    1.170698][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=6 freq=0x4004004f volt=0x0006029c
+<6>[    1.171089][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=7 freq=0x40040055 volt=0x000702ac
+<6>[    1.171472][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=8 freq=0x4004005b volt=0x000802c0
+<6>[    1.171858][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=9 freq=0x40040061 volt=0x000902d0
+<6>[    1.172237][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=10 freq=0x40040067 volt=0x000a02e4
+<6>[    1.172617][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=11 freq=0x4004006c volt=0x000b02f4
+<6>[    1.172998][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=12 freq=0x40040071 volt=0x000c0320
+<6>[    1.173384][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=13 freq=0x40040076 volt=0x000d032c
+<6>[    1.173756][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=14 freq=0x4004007b volt=0x000e0348
+<6>[    1.174116][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=15 freq=0x40040080 volt=0x000f0364
+<6>[    1.174475][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=16 freq=0x40040085 volt=0x00100380
+<6>[    1.174831][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=17 freq=0x4004008a volt=0x0011039c
+<6>[    1.175181][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=18 freq=0x4004008f volt=0x001203b8
+<6>[    1.175531][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=19 freq=0x40040094 volt=0x001303d4
+<6>[    1.175878][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=20 freq=0x400300a6 volt=0x00140440
+<6>[    1.176221][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=21 freq=0x400400a6 volt½0h00150440
+<6>[    1.176578][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=22 freq=0x400400a6 volt=0x00150440
+<6>[    1.176906][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=23 freq=0x400400a6 volt=0x00150440
+<6>[    1.177221][   T13] cpu cpu7: pipa-epss-lut: domaiî=" row=24 freq=0x400400a6 volt=0x00150440
+<6>[    1.177539][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=25 freq=0x400400a6 volt=0x00150440
+<6>[    1.177847][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=26 freq=0x400400a6 volt=0x00150440
+<6>[    1.178148][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=27 freq=0x400400a6 volt=0x00150440
+<6>[    1.178441][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=28 freq=0x400400a6 volt=0x00150440
+<6>[    1.178736][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=29 freq=0x400400a6 volt=0x00150440
+<6>[    1.179026][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=30 freq=0x400400a6 volt=0x00150440
+<6>[    1.179317][   T13] cpu cpu7: pip!-epss,lut: domain=2 row=31 freq=0x400400a6 volt=0x00150440
+<6>[    1.179605][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=32 freq=0x400400a6 volt=0x00150440
+<6>[    1.179905][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=33 freq=0x400400a6 volt=0x00150440
+<6>[    1.180194][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=34 freq=0x400400a6 volt=0x00150440
+<6>[    1.180478][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=35 freq=0x400400a6 volt=0x00150440
+<6>[    1.180761][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=36 freq=0x400400a6 volt=0r00150440
+<6*[    1.181043][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=37 freq=0x400400a6 volt=0x00150440
+<6>[    1.181320][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=38 freq=0x400400a6 volt=0x00150440
+<6>[    1.181596][   T13] cpu cpu7: pipa-epss-lut: domain=2 row=39 freq=0x400400a6 volt=0x00150440
+<6>[    1.184255][   T13] cpu cpu7: EM: created perf domain
+<6>[    1.188084][   T13] gpi 800000.dma-controller: Adding to iommu group 2
+<6>[    1.188878][   T13] gpi 900000.dma-controller: Adding to iommu group 3
+<6>[    1.189592][   T13] gpi a00000.dma-controller: Adding to iommu group 4
+<6>[    1.190949][   T13] geni_se_qup 8c0000.geniqup: Adding to iommu group 5
+<6>[    1.191663][   T13] geni_se_qup 9c0000.geniqup: Adding to iommu group 6
+<6>[    1.196429][   T13] aw88261 1-0036: chip id = 2113
+<6>[    1.200464][   T13] aw88261 1-0037: chip id = 2113
+<6>[    1.205181][   T13] aw88261 3-0034: chip id = 2113
+<6>[    1.209461][   T13] aw88261 3-0035: chip id = 2113
+<6>[    1.211030][   T15] Freeing initrd memory: 32840K
+<6>[    1.212707][   T13] 998000.serial: ttyHS0 at MMIO 0x998000 (irq = 172, base_baud = 0) is a MSM
+<6>[    1.213475][   T13] geni_se_qup ac0000.geniqup: Adding to iommu group 7
+<6>[    1.215032][   T13] nu1665-pipa-hall 8-0041: magnetic input ready; automatic sessions capped at 30min; full check enabled
+<6>[    1.217817][   T13] ktz8866 11-0011: pipa-backlight: requested=307 enable=0x5f brightness=1328 power=0 state=0x0
+<6>[    1.218421][   T13] ktz8866 11-0011: pipa-backlight: reg=0x1 value=0x21
+<6>[    1.218901][   T13] ktz8866 11-0011: pipa-backlight: reg=0x2 value=0xb3
+<6>[    1.219387][   T13] ktz8866 11-0011: pipa-backlight: reg=0x3 value=0xbd
+<6>[    1.219911][   T13] ktz8866 11-0011: pipa-backlight: reg=0x9 value=0x9æ
+=6>[    1.220399][   T13] ktz8866 11-0011: pipa-backlight: reg=0xa value=0x11
+<6>[    1.220905][   T13] ktz8866 11-0011: pipa-backlight: reg=0xb value=0x0
+<6>[    1.221395][   T13] ktz8866 11-0011: pipa-backlight: reg=0xc value=0x28
+<6>[    1.221863][   T13] ktz8866 11-0011: pipa-backlight: reg=0xd value=0x24
+<6>[    1.222352][   T13] ktz8866 11-0011: pipa-backlight: reg=0xe value=0x24
+<6>[    1.222833][   T13] ktz8866 11-0011: pipa-backlight: reg=0xf value=0x0
+<6>[    1.225137][   T15] vreg_s4a_1p8: Setting 1800000-1920000uV
+<6>[    1.225236][   T13] msm-mdss ae00000.display-subsystem: Adding to iommu group 8
+<6>[    1.225788][   T15] vreg_s5a_1p9: Setting 1904000-2040000uV
+<6>[    1.226740][   T13] boot_kpi: M - DRIVER GPU Init
+<6>[    1.226762][   T15] vreg_s6a_0p95: Setting 600000-1128000uV
+<3>[    1.226997][   T13] (NULL device *): Failed to attach GMU cx power domain, falling back to cx pd
+<6>[    1.227269][   T15] vreg_l2a_3p1: RettIng 3072000-3072000uV
+<6>[    1.227918][   T13] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3d6a000.gmu (ops a6xx_gmu_component_ops)
+<6>[    1.228040][   T15] vreg_l3a_0p9: Setting 928000-928000uV
+<6>[    1.228597][   T13] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.kgsl-iommu (ops kgsl_mmu_component_ops)
+<6>[    1.228807][   T15] vreg_l5a_0p88: Setting 880000-880000uV
+<6>[    1.229068][   T13] kgsl-3d 3d00000.qcom,kgsl-3d0: bound 3da0000.kgsl-iommu:gfx3d_user (ops kgsl_mmu_cb_component_ops)
+<6>[    1.229598][   T15] vreg_l6a_1p2: Setting 1200000-1200000uV
+<6>[    1.231198][   T15] vreg_l9a_1p2: Setting 1200000-1200000uV
+<6>[    1.232018][   T15] vreg_l12a_1p8: Setting 1800000-1800000uV
+<6>[    1.232600][   T15] vreg_l14a_1p88: Setting 1880000-1880000uV
+<6>[    1.233155][   T15] vreg_l16a_3p0: Setting 3024000-3304000uV
+<6>[    1.233682][   T15] vreg_l17a_3p0: Setting 2496000-3008000uV
+<6>[    1.234177][   T15] vreg_l18a_0p9: Setting 800000-920000uV
+<6>[    1.244969][   T13] boot_kpi: M - DRIVER GPU Ready
+<6>[ !  1.247073][   T12] /soc@0/spmi@c440000/pmic@2/typec@1500/connector: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<6>[    1.248049][   T13] /soc@0/phy@88e8000: Fixed dependency cycle(s) with /soc@0/usb@a6f8800/usb@a600000
+<6>[    1.248443][   T13] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) with /soc@0/spmi@c440000/pmic@2/typec@1500/connector
+<6>[    1.248825][   T13] /soc@0/usb@a6f8800/usb@a600000: Fixed dependency cycle(s) wi4h /soa@0/phy@88e8000
+<6>[    1.250599][   T13] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Pipa PD input window/FSW/500mA baseline verified
+<6>[    1.258895][  T179] [xiaomi-keyboard] keyboard IRQ status=1
+<6>[    1.276286][   T13] [xiaomi-keyboard] keyboard power enabled
+<6>[    1.276873][   T13] [xiaomi-keyboard] pipa pogopin keyboard driver ready
+<6>[    1.278291][   T13] thermal_sys: No trip points found for cpu-board-thermal-sensor id=0
+<6>[    1.280422][   T13] thermal_sys: No trip points found for quiet-board-thermal-sensor id=0
+<6>[    1.284385][   T13] thermal_sys: No trip points found for wifi-board-thermal-sensor id=0
+<6>[    1.286148][   T13] thermal_sys: No trip points found for charger-board-thermal-sensor id=0
+<6>[    1.287772][   T13] bt_power_populate_dt_pinfo: wl-reset-gpio not provided in devicetree
+<6>[    1.288256][   T13] bt_dt_parse_vreg_info: qca,bt-vdd-core: is not provided in device tree
+<6>[    1.288741][   T13] bt_dt_parse_vreg_info: qca,bt-vdd-io: is not provided in device tree
+<6>[    1.289219][   T13] bt_dt_parse_vreg_info: qca,bt-vdd-xtal: is not provided in device tree
+<6>[    1.289708][   T13] bt_dt_parse_vreg_info: qca,bt-vdd-pa: is not provided in device tree
+<6>[    1.290160][   T13] bt_dt_parse_vreg_info: qca,bt-vdd-ldo: is not provided in device tree
+<6>[    1.290594][   T13] bt_dt_parse_vreg_info: qca,bt-chip-pwd: is not provided in device tree
+<6>[    1.291091][   T13] bt_dt_parse_clk_info: clocks is not provided in device tree
+<6>[    1.291791][   T13] ufshcd-qcom 1d84000.ufshc: Adding to iommu group 9
+<6>[    1.292989][   T13] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+<6>[    1.293470][   T13] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+<6>[    1.369759][   T13] remoteproc remoteprïc0: sìpi is available
+<6>[    1.373332][   T13] remoteproc remoteproc1: cdsp is available
+<4>[    1.375906][  T145] remoteproc remoteproc0: Direct firmware load for slpi.mdt failed with error -2
+<4>[    1.376380][   T53] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+<6>[    1.376584][  T145] remoteproc remoteproc0: powering up slpi
+<6>[    1.377793][   T53] remoteproc remoteproc1: powering up cdsp
+<4>[    1.378303][  T145] remoteproc remoteproc0: Direct firmware load for slpi.mdt failed with error -2
+<4>[    1.379286][   T53] remoteproc remoteproc1: Direct firmware load for cdsp.mdt failed with error -2
+<3>[    1.379708][  T145] remoteproc remoteproc0: request_firmware failed: -2
+<3>[    1.382278][   T53] remoteproc remoteproc1: request_firmware failed: -2
+<6>[    1.383384][   T13] remoteproc remoteproc2: adsp is available
+<4>[    1.384977][  T114] remoteproc remoteproc2: Direct firmware load for adsp.mdt failed with error -2
+<3>[    1.385081][   T13] wcd938x_codec audio-codec: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+<6>[    1.385931][  T114] remoteproc remoteproc2: powering up adsp
+<3>[    1.387526][   T13] aux_bridge.aux_bridge aux_bridge.aux_bridge.0: error -ENODEV: failed to acquire drm_bridge
+<4>[    1.387561][  T114] remoteproc remoteproc2: Direct firmware load for adsp.mdt failed with error -2
+<3>[    1.389677][  T114] remoteproc remoteproc2: request_firmware failed: -2
+<3>[    1.392222][   T15] qcom-rpmh-regulator 18200000.rsc:regulators-2: smps1: could not find RPMh address for resource smpf1
+<6>[    1.392321][   T13] /soc@0/display-subsystem@ae00000/disqlay-contrgller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    1.398546][   T13] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<4>[    1.399782][   T88] qcom-pcie 1c00000.pcie: supply vdda not found, using dummy regulator
+<6>[    1.400549][   T13] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    1.406465][   T13] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    1.407641][   T13] /soc@0/display-subsystem@ae00000/dsi@ae94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<4>[    1.407662][   T88] qcom-pcie 1c00000.pcie: supply vddpe-3v3 not found, using dummy regulator
+<6>[    1.408859][   T13] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    1.414847][   T13] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000
+<6>[    1.414969][   T88] qcom-pcie 1c00000.pcie: host bridge /soc@0/pcie@1c00000 ranges:
+<6>[    1.419980][   T88] qcom-pcie 1c00000.pcie:       IO 0x0060200000..0x00602fffff -> 0x0000000000
+<3>[    1.422476][   T13] DSI PLL(0) lock failed, status=0x00000000
+<6>[    1.424212][   T88] qcom-pcie 1c00000.pcie:      MEM 0x0060300000..0x0063ffffff -> 0x0060300000
+<3>[    1.425477][   T13] PLL(0) lock failed
+<4>[    1.425482][   T13] ------------[ cut here ]------------
+<4>[    1.432139][   T13] dsi0_phy_pll_out_dsiclk already disabled
+<4>[    1.433330][   T13] WARNING: CPU: 6 PID: 13 at drivers/clk/clk.c:1185 clk_core_disable+0xa8/0x230
+<4>[    1.434537][   T13] Modules linked in:
+<4>[    1.435694][   T13] CPU: 6 UID: 0 PID: 13 Comm: kworker/u32:0 Tainted: G        W          6.12.119-andrid16-6-'3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    1.436920][   T13] Tainted: [W]=WARN
+<4>[    1.438171][   T13] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    1.439460][   T13] Workqueue: events_unbound deferred_probe_work_func
+<4>[    1.440654][   T13] pstate: 604000c5 (nZCv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    1.441919][   T13] pc : clk_core_disable+0xa8/0x230
+<4>[    1.443247][   T13] lr : clk_core_disable+0xa8/0x230
+<4>[    1.444564][   T13] sp : ffffffc0800bb630
+<4>[    1.445818][   T13] x29: ffffffc0800bb630 x28: 0000000000000000 x27: 0000000000000000
+<4>[    1.447096][   T13] x26: ffffff808617eac8 x25: ffffffe33a909000 x24: ffffff8080284600
+<4>[    1.448442][   T13] x23: ffffffe33a909000 x22: ffffffe33a909000 x21: ffffff808959c600
+<4>[    1.449753][   T13] x20: 0000000000000000 x19: ffffff808959c600 x18: ffffffc0800bd0f8
+<4>[    1.451036][   T13] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000000000003
+<4>[    1.452335][   T13] x14: 0000000000000003 x13: ffffffe339712238 x12: 0000000000000003
+<4>[    1.453670][   T13] x11: 00000000fffdffff x10: c0000000fffdffff x9 : 92f6d10b5c812d00
+<4>[    1.454962][   T13] x8 : 92f6d10b5c812d00 x7 : 205b5d3933313233 x6 : 342e31202020205b
+<4>[    1.456253][   T13] x5 : ffffffe33a8c1f17 x4 : ffffffc0800bb1bf x3 : 0000000000000000
+<4>[    1.457600][   T13] x2 : 0000000000000000 x1 : ffffffc0800bb410 x0 : 0000000000000028
+<4>[    1.458973][   T13] Call trace:
+<4>[    1.460251][   T13]  clk_core_disable+0xa8/0x230
+<4>[    1.461538][   T13]  clk_core_disable_unprepare+0x28/0x160
+<4>[    1.462847][   T13]  clk_core_reparent_orphans_nolock+0xe4/0x140
+<4>[    1.464115][   T13]  of_clk_add_hw_provider+0xf0/0x290
+<4>[    1.465374][   T13]  devm_of_clk_add_hw_provider+0xb0/0x100
+<4>[    1.466642][   T13]  dsi_phy_driver_probe+0x358/0x390
+<4>[    1.467940][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.469208][   T13]  really_probe+0x180/0x370
+<4>[    1.470489][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.471803][   T13]  driver_probe_`evi#e+0x40/0x240
+<4>[    1.473154][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.474444][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.475746][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.477084][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.478432][   T13]  device_add+0x238/0x47c
+<4>[    1.479724][   T13]  of_platform_device_create_pdata.llvm.678879309085760067+0xb8/0x164
+<4>[    1.481051][   T13]  of_platform_bus_create+0x27c/0x424
+<4>[    1.482417][   T13]  of_platform_populate+0x74/0xf0
+<4>[    1.483708][   T13]  mdss_probe+0x310/0x400
+<4>[    1.484987][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.486308][   T13]  really_probe+0x180/0x370
+<4>[    1.487670][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.488945][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.490202][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.491508][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.492805][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.494038][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.495288][   T13]  deferred_probe_work_func+0xdc/0x110
+<4>[    1.496603][   T13]  process_scheduled_works+0x1fc/0x510
+<4>[    1.497889][   T13]  worker_thread+0x25c/0x33c
+<4>[    1.499128][   T13]  kthread+0x120/0x170
+<4>[    1.500347][   T13]  ret_from_fork+0x10/0x20
+<4>[    1.501661][   T13] ---[ end trace 0000000000000000 ]---
+<4>[    1.502931][   T13] ------------[ cut here ]------------
+<4>[    1.504171][   T13] dsi0_phy_pll_out_dsiclk already unprepared
+<4>[    1.505447][   T13] WARNING: CPU: 6 PID: 13 at drivers/clk/clk.c:1045 clk_core_unprepare+0xd8/0x260
+<4>[    1.506748][   T13] Modules linked in:
+<4>[    1.507977][   T13] CPU: 6 UID: 0 PID: 13 Comm: kworker/u32:0 Tainted: G        W          6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    1.509251][   T13] Tainted: [W]=WARN
+<4>[    1.510537][   T13] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    1.511849][   T13] Workqueue: events_unbound deferred_probe_work_func
+<4>[    1.513103][   T13] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    1.514358][   T13] pc : clk_core_unprepare+0xd8/0x260
+<4>[    1.515673][   T13] lr : clk_core_unprepare+0xd8/0x260
+<4>[    1.516977][   T1s] sp : gfffffc0800bb630
+<4>[    1.518213][   T13] x29: ffffffc0800bb630 x28: 0000000000000000 x27: 0000000000000000
+<4>[    1.519469][   T13] x26: ffffff808617eac8 x25: ffffffe33a909000 x24: ffffff8080284600
+<4>[    1.520813][   T13] x23: ffffffe33a909000 x22: ffffffe33a909000 x21: ffffff8080284600
+<4>[    1.522100][   T13] x20: ffffffe33a909000 x19: ffffff808959c600 x18: ffffffc0800bd0f8
+<4>[    1.523352][   T13] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000000000003
+<4>[    1.524635][   T13] x14: 0000000000000003 x13: ffffffe339712238 x12: 0000000000000003
+<4>[    1.525984][   T13] x11: 00000000fffdffff x10: c0000000fffdffff x9 : 92f6d10b5c812d00
+<4>[    1.527271][   T13] x8 : 92f6d10b5c812d00 x7 : 205b5d3137313430 x6 : 352e31202020205b
+<4>[    1.528540][   T13] x5 : ffffffe33a8c1f17 x4 : ffffffc0800bb1bf x3 : 0000000000000000
+<4>[    1.529861][   T13] x2 : 0000000000000000 x1 : ffffffc0800bb410 x0 : 000000000000002a
+<4>[    1.531194][   T13] Call trace:
+<4>[    1.532394][   T13]  clk_core_unprepare+0xd8/0x260
+<4>[    1.533625][   T13]  clk_core_disable_unprepare+0xbc/0x160
+<4>[    1.534932][   T13]  clk_core_reparent_orphans_nolock+0xe4/0x140
+<4>[    1.536227][   T13]  of_clk_add_hw_provider+0xf0/0x290
+<4>[    1.537464][   T13]  devm_of_clk_add_hw_provider+0xb0/0x100
+<4>[    1.538694][   T13]  dsi_phy_Driver_probe+0x358/0X390
+<4>[    1.539995][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.541265][   T13]  really_probe+0x180/0x370
+<4>[    1.542502][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.543743][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.545052][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.546318][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.547554][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.548800][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.550081][   T13]  device_add+0x238/0x47c
+<4>[    1.551311][   T13]  of_platform_device_create_pdata.llvm.678879309085760067+0xb8/0x164
+<4>[    1.552528][   T13]  of_platform_bus_create+0x27c/0x424
+<4>[    1.553790][   T13]  of_platform_populate+0x74/0xf0
+<4>[    1.555017][   T13]  mdss_probe+0x310/0x400
+<4>[    1.556198][   T13]  platdorm_probe.llv}.8626284366024992496+0xa0/0xe0
+<4>[    1.557373][   T13]  really_probe+0x180/0x370
+<4>[    1.558572][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.559747][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.560872][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.561997][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.563114][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.564243][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.565348][   T13]  deferred_probe_work_func+0xdc/0x110
+<4>[    1.566426][   T13]  process_scheduled_works+0x1fc/0x510
+<4>[    1.567503][   T13]  worker_thread+0x25c/0x33c
+<4>[    1.568596][   T13]  kthread+0x120/0x170
+<4>[    1.569642][   T13]  ret_from_fork+0x10/0x20
+<4>[    1.570683][   T13] ---[ end trace 0000000000000000 ]---
+<3>[    1.576870][   T13] DSI PLL(0) lock failed, status=0x00000000
+<3>[    1.578104][   T13] PLL(0) lock failed
+<4>[    1.579209][   T13] ---------m--[ cut here ]-)----------
+<4>[    1.580280][   T13] dsi0_phy_pll_out_dsiclk already disabled
+<4>[    1.581334][   T13] WARNING: CPU: 6 PID: 13 at drivers/clk/clk.c:1185 clk_core_disable+0xa8/0x230
+<4>[    1.582350][   T13] Modules linked in:
+<4>[    1.583347][   T13] CPU: 6 UID: 0 PID: 13 Comm: kworker/u32:0 Tainted: G        W          6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    1.584398][   T13] Tainted: [W]=WARN
+<4>[    1.585468][   T13] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    1.586523][   T13] Workqueue: events_unbound deferred_probe_work_func
+<4>[    1.587592][   T13] pstate: 604000c5 (nZCv daIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    1.588658][   T13] pc : clk_core_disable+0xa8/0x230
+<4>[    1.589727][   T13] lr : clk_core_disable+0xa8/0x230
+<4>[    1.590762][   T13] sp : ffffffc0800bb630
+<4>[    1.591793][   T13] x29: ffffffc0800bb630 x28: 0000000000000000 x27: 0000000000000000
+<4>[    1.592851][   T13] x26: ffffff80861756c8 x25: ffffffe33a909000 x24: ffffff8080284600
+<4>[    1.593919][   T13] x23: ffffffe33a909000 x22: ffffffe33a909000 x21: ffffff808959c600
+<4>[    1.594973][   T13] x20: 0000000000000000 x19: ffffff808959c600 x18: ffffffc0800bd0f8
+<4>[    1.596018][   T13] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000p00000002
+<4>[    1.597065][   T13] x14: 0000000000000003 x13: ffffffe339712238 x12: 0000000000000003
+<4>[    1.598118][   T13] x11: 00000000fffdffff x10: c0004000fffdffff$x9 : 92f6d10b5c812d00
+<4>[    1.599158][   T13] x8 : 92f6d10b5c812d00 x7 : 205b5d3038323038 x6 : 352e31202020205b
+<4>[    1.600201][   T13] x5 : ffffffe33a8c1f17 x4 : ffffffc0800bb1bf x3 : 0000000000000000
+<4>[    1.601251][   T13] x2 : 0000000000000000 x1 : ffffffc0800bb410 x0 : 0000000000000028
+<4>[    1.602301][   T13] Call trace:
+<4>[    1.603331][   T13]  clk_core_disable+0xa8/0x230
+<4>[    1.604366][   T13]  clk_core_disable_unprepare+0x28/0x160
+<4>[    1.605402][   T13]  clk_core_reparent_orphans_nolock+0xe4/0x140
+<4>[    1.606446][   T13]  of_clk_add_hw_provider+0xf0/0x290
+<4>[    1.607484][   T13]  devm_of_clk_add_hw_provider+0xb0/0x100
+<4>[    1.608514][   T13]  dsi_phy_driver_probe+0x358/0x390
+<4>[    1.609550][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.610592][   T13]  really_probe+0x180/0x370
+<4>[    1.611637][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.612672][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.613719][   T13]  __device_attach_driver+0x15c/0x1a
+4>[    1.614755][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.615808][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.616825][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.617836][   T13]  device_add+0x238/0x47c
+<4>[    1.618874][   T13]  of_platform_device_create_pdata.llvm.678879309085760067+0xb8/0x164
+<4>[    1.619948][   T13]  of_platform_bus_create+0x27c/0x424
+<4>[    1.620995][   T13]  of_platform_populate+0x74/0xf0
+<4>[    1.622029][   T13]  mdss_probe+0x310/0x400
+<4>[    1.623068][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.624115][   T13]  really_probe+0x180/0x370
+<4>[    1.625162][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.626194][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.627229][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.628273][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.629303][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.630339][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.631371][   T13]  deferred_probe_work_func+0xdc/0x110
+<4>[    1.632413][   T13]  process_scheduled_works+0x1fc/0x510
+<4>[    1.633460][   T13]  worker_threal+0x25c/0x33c
+<4>[  ( 1.634494][   T13]  kthread+0x120/0x170
+<4>[    1.635522][   T13]  ret_from_fork+0x10/0x20
+<4>[    1.636557][   T13] ---[ end trace 0000000000000000 ]---
+<4>[    1.637608][   T13] --/---------[ sut here ]------------
+<4>[    1.638643][   T13 dsy0Wphypll_out_dsiclk already unprepared
+<4>[    1.639652][   T13] WARNING: CPU: 6 PID: 13 at drivers/clk/clk.c:1045 clk_core_unprepare+0xd8/0x260
+<4>[    1.640646][   T13] Modules linked in:
+<4>[    1.641639][   T13] CPU: 6 UID: 0 PID: 13 Comm: kworker/u32:0 Tainted: G        W          6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k #1 dc29567c22d9e2308ccda739fb9bc81a8855401d
+<4>[    1.642670][   T13] Tainted: [W]=WARN
+<4>[    1.643679][   T13] Hardware name: Qualcomm Technologies, Inc. xiaomi pipa (DT)
+<4>[    1.644700][   T13] Workqueue: events_unbound deferred_probe_work_func
+<4>[    1.645755][   T13] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[    1.646798][   T13] pc : clk_core_unprepare+0xd8/0x260
+<4>[    1.647835][   T13] lr : clk_core_unprepare+0xd8/0x260
+<4>[    1.648864][   T13] sp : ffffffc0800bb630
+<4>[    1.649901][   T13] x29: ffffffc0800bb630 x28: 0000000000000000 x27: 0000000000000000
+<4>[    1.650957][   T13] x26: ffffff80871756c8 x2%: ffffffe33a909000 x24: ffffff8080284600
+<4>[    1.651986][   T13] x23: ffffffe33a909000 x22: ffffffe33a909000 x21: ffffff8080284600
+<4>[    1.653013][   T13] x20: ffffffe33a909000 x19: ffffff808959c600 x18: ffffffc0800bd0f8
+<4>[    1.654047][   T13] x17: 00000000fed73151 x16: 00000000fed73151 x15: 0000000000000003
+<4>[    1.655102][   T13] x14: 0000000000000003 x13: ffffffe339712238 x12: 0000000000000003
+<4>[    1.656152][   T13] x11: 00000000fffdffff x10: c0000000fffdffff x9 : 92f6d10b5c812d00
+<4>[    1.657186][   T13] x8 : 92f6d10b5c812d00 x7 : 205b5d3334363833 x6 : 362e31202020205b
+<4>[    1.658218][   T13] x5 : ffffffe33a8c1f17 x4 : ffffffc0800bb1bf x3 : 0000000000000000
+<4>[    1.659264][   T13] x2 : 0000000000000000 x1 : ffffffc0800bb410 x0 : 000000000000002a
+<4>[    1.660299][   T13] Call trace:
+<4>[    1.661349][   T13]  clk_core_unprepare+0xd8/0x260
+<4>[    1.662386][   T13]  clk_core_disable_unprepare+0xbc/0x160
+<4>[    1.663426][   T13]  clk_core_reparent_orrhans_nolosk+0xe4/0x140
+<4>[    1.664466][   T13]  of_clk_add_hw_provider+0xf0/0x290
+<4>[    1.665501][   T13]  devm_of_clk_add_hw_provider+0xb0/0x100
+<4>[    1.666536][   T13]  dsi_phy_driver_probe+0x358/0x390
+<4>[    1.667568][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.668615][   T13]  really_probe+0x180/0x370
+<4>[    1.669650][   T13]  __driver_probe_device+0x98/0xd4
+<4>[    1.670677][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.671721][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.672768][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.673800][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.674826][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.675865][   T13]  device_add+0x238/0x47c
+<4>[    1.676915][   T13]  of_platform_device_create_pdata.llvm.678879309085760067+0xb8/0x164
+<4>[    1.677962][   T13]  of_platform_bus_create+0x27c/0x424
+<4>[    1.678978][   T13]  of_platform_populate+0x74/0xf0
+<4>[    1.680005][   T13]  mdss_probe+0x310/0x400
+<4>[    1.681045][   T13]  platform_probe.llvm.8626284366024992496+0xa0/0xe0
+<4>[    1.682095][   T3]  reanly_probe+0x180/0x370
+<4>[    1.683133][   T13]  __dòirer_probe_device+0x98/0xd4
+<4>[    1.684170][   T13]  driver_probe_device+0x40/0x240
+<4>[    1.685211][   T13]  __device_attach_driver+0x15c/0x1a0
+<4>[    1.686253][   T13]  bus_for_each_drv+0x114/0x180
+<4>[    1.687281][   T13]  __device_attach.llvm.6938444300933303255+0xf8/0x194
+<4>[    1.688326][   T13]  bus_probe_device+0xa8/0x140
+<4>[    1.689371][   T13]  deferred_probe_work_func+0xdc/0x110
+<4>[    1.690424][   T13]  process_scheduled_works+0x1fc/0x510
+<4>[    1.691468][   T13]  worker_thread+0x25c/0x33c
+<4>[    1.692514][   T13]  kthread+0x120/0x170
+<4>[    1.693552][   T13]  ret_from_fork+0x10/0x20
+<4>[    1.694618][   T13] ---[ e.d tpace 0000000000000000 ]---
+<6>[    1.695893][   T13] /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    1.697305][   T13] /soc@0/display-subsystem@ae00000/display-controller@ae01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae96000
+<6>[    1.698304][   T13] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/dsi@ae94000/panel@0
+<6>[    1.699200][   T13] /soc@0/display-subsystem@ae00000/dsi@ae96000: Fixed dependency cycle(s) with /soc@0/display-subsystem@ae00000/display-controller@ae01000
+<6>[    1.701271][   T13] dwc3 a600000.usb: Adding to iommu group 10
+<6>[    1.756783][   T13] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Pipa PD input window/FSW/500mA baseline verified
+<6>[    1.763454][   T13] pipa-fg-monitor c440000.spmi:pmic@2:fuel-gauge@4000: TCPM owns port; legacy DCP/QC policy disabled
+<6>[    1.776401][   T13] pipa-fg-monitor c440000.spmi:pmic@2:fuel-gauge@4000: Fuel gauge and conservative auto DCP policy registered
+<6>[    1.778586][   T13] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+<6>[    1.779552][   T13] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+<6>[    1.781339][   T13 ufshcd)qcom 1d84000.ufshc: pipa-ice: legacy wrapped-key profile enabled
+<6>[    1.782875][   T13] scsi host0: ufshcd
+<5>[    1.792883][   T13] panel-nt36532 ae94000.dsi.0: Using Dual-DSI with OF node `dsi`
+<6>[    1.796368][   T13] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops.llvm.4005382466664694849)
+<6>[    1.797399][   T13] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops.llvm.4005382466664694849)
+<6>[    1.800965][  T144] dwc3-qcom a6f8800.usb: pipa physical VBUS attached
+<6>[    1.801739][   T13] Console: switching to colour dummy device 80x25
+<4>[    1.804469][   T88] qcom-pcie 1c00000.pcie: iommu-map has 1-cell entries with #iommu-cells=2, using 1-cell
+<6>[    1.804617][   T13] [drm:dpu_kms_hw_init:1248] dpu hardware reviSion:0x68000000
+<6>[    1.804830][   T88] qcom-pcie 1c00000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 1024G
+<6>[    1.805570][   T13] [drm] Initialized msm_drm 1.12.0 for ae01000.display-controller on minor 1
+<6>[    1.805626][   T13] msm_dpu ae01000.display-controller: [drm] pipa-fb: surface=1800x2880 visible=1800x2880 bpp=32 pitch=7296
+<6>[    1.810171][  T189] dwc3 a600000.usb: pipa-usb: UDC name a600000.dwc3
+<6>[    1.814987][   T13] msm_dsi_phy ae94400.phy: pipa-phy-audit: phy0 timing=00 22 08 09 19 17 09 09 09 02 04 00 1c 0e
+<6>[    1.815157][   T13] msm_dsi_phy ae96400.phy: pipa-phy-audit: phy1 timing=00 22 08 09 19 17 09 09 09 02 04 00 1c 0e
+<6>[    1.816049][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    1.816187][   T13] msm_dsi ae94000.dsi: pipa-dsi-audit: host0 rate=120 clock=785246 bonded=1 wide=0 h=448 active=48..348 sync=2 v=3122 active=216..3096 sync=2 pixel=167838720 byte=125879040
+<6>[    1.816191][   T13] msm_dsi ae94000.dsi: pipa-dsi-audit: host0 dsc ctrl=03840b01 slices=2 spp=2 chunk=450 pic=1800x2880
+<6>[    1.816199][   T13] pipa-timing: host=0 bonded=1 mode=1800x2880 active=300 total=448x3122 dsc_picture=1800 slices=2
+<6>[    1.839889][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    1.839901][   T13] msm_dsi ae96000.dsi: pipa-dsi-audit: host1 rate=120 clock=785246 bonde$=1 wide=0 h-448 active=48..348 sync=2 v=3122 active=216..3096 sync=2 pixel=167838720 byte=125879040
+<6>[    1.839904][   T13] msm_dsi ae96000.dsi: pipa-dsi-audit: host1 dsc ctrl=03840b01 slices=2 spp=2 chunk=450 pic=1800x2880
+<6>[    1.839912][   T13] pipa-timing: host=1 bonded=1 mode=1800x2880 active=300 total=448x3122 dsc_picture=1800 slices=2
+<3>[    1.862967][   T13] panel-nt36532 ae94000.dsi.0: pipa-display: panel prepare begin
+<3>[    1.863472][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: regulator-enable ret=0
+<5>[    1.864669][  T138] scsi 0:0:0:49488: Well-known LUN    SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.866711][  T138] ufs_device_wlun 0:0:0:49488: Attached scsi generic sg0 type 30
+<5>[    1.867075][  T138] scsi 0:0:0:49476: Well-known LUN    SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.868258][  T138] scsi 0:0:0:49476: Attached scsi generic sg1 type 30
+<5>[    1.868579][  T138] scsi 0:0:0:49456: Well-known LUN    SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.869923][  T138] scsi 0:0:0:49456: Attached scsi generic sg2 type 30
+<5>[    1.870604][  T138] scsi 0:0:0:0: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.872110][  T138] sc3i 080:0:1: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.873618][  T138] scsi 0:0:0:2: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.874852][  T138] scsi 0:0:0:3: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.876345][  T138] scsi 0:0:0:4: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANSI: 6
+<5>[    1.877768][  T138] scsi 0:0:0:5: Direct-Access     SKhynix  HN8T15DEHKX075   A003 PQ: 0 ANS	: 6
+<5>[ "  1.879202][  T138] sd 0:0:0:0: Attached scsi generic sg3 type 0
+<5>[    1.879496][  T137] sd 0:0:0:0: [sda] 61880320 4096-byte logical blocks: (253 GB/236 GiB)
+<5>[    1.879545][  T138] scsi 0:0:0:1: Attached scsi generic sg4 type 0
+<5>[    1.879573][  T137] sd 0:0:0:0: [sda] Write Protect is off
+<7>[    1.879582][  T137] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+<5>[    1.879917][  T137] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    1.879989][  T137] sd 0:0:0:0: [sda] Preferred minimum I/O size 4096 bytes
+<5>[    1.879994][  T138] sd 0:0:0:2: Attached scsi generic sg5 type 0
+<6>[    1.879998][  T137] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+<5>[    1.880232][   T87] sd 0:0:0:1: [sdb] 4096 4096-byte logical blocks: (16.8 MB/16.0 MiB)
+<5>[    1.880524][  T138] sd 0:0:0:3: Attached scsi generic sg6 type 0
+<5>[    1.880662][   T89] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+<5>[    1.880705][   T89] sd 0:0:0:3: [sdd] Write Protect is off
+<7>[    1.880708][   T89] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+<5>[    1.880759][   T87] sd 0:0:0:1: [sdb] Write Protect is off
+<7>[    1.880774][   T87] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+<5>[    1.880805][   T89] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    1.880853][   T89] sd 0:0:0:3: [sdd] Preferred minimum I/O size 4096 bytes
+<6>[    1.880855][   T89] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+<5>[    1.880859][  T139] sd 0:0:0:2: [sdc] 4096 4096-byte logical blocks: (16.8 MB/16.0 MiB)
+<5>[    1.880999][   T87] sd 0:0:0:1: [sdb] Write cache: disabled, read cache: enabled, supports DPO and FUA
+<5>[    1.881057][  T139] sd 0:0:0:2: [sdc] Write Protect is off
+<7>[    1.881071][  T139] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+<6>[    1.881108][   T87] sd 0:0:0:12 [sdbM Preferred minimum I/O size 4096 bytes
+<6>[    1.881122][   T87] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+<5>[    1.881515][  T139] sd 0:0:0:2: [sdc] Write cache: disabled, read cache: enabled, supports DPO and FUA
+<5>[    1.881663][  T138] sd 0:0:0:4: Attached scsi generic sg7 type 0
+<5>[    1.881674][   T15] sd 0:0:0:4: [sde] 557056 4096-byte logical blocks: (2.28 GB/2.13 GiB)
+<6>[    1.881707][  T139] sd 0:0:0:2: [sdc] Preferred minimum I/O size 4096 bytes
+<6>[    1.881715][  T139] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+<5>[    1.881795][   T15] sd 0:0:0:4: [sde] Write Protect is off
+<7>[    1.881802][   T15] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+<5>[    1.882410][  T138] sd 0:0:0:5: Attached scsi generic sg8 type 0
+<5>[    1.882672][  T227] sd 0:0:0:5: [sdf] 16384 4096-byte logical blocks: (67.1 MB/64.0 MiB)
+<5>[    1.882761][  T227] sd 0:0:0:5: [sdf] Write Protect is off
+<7>[    1.882769][  T227] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+<5>[    1.882870][   T15] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<5>[    1.882997][  T227] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+<6>[    1.883014][   T15] sd 0:0:0:4: [sde] Preferred minimum I/O size 4096 bytes
+<6>[    1.883022][   T15] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+<6>[    1.883077][  T227] sd 0:0:0:5: [sdf] Preferred minimum I/O size 4096 bytes
+<6>[    1.883085][  T227] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+<6>[    1.911582][   T89]  sdd: sdd1 sdd2 sdd3 sdd4
+<5>[    1.912061][   T89] sd 0:0:0:3: [sdd] Attached SCSI disk
+<6>[    1.932621][   T87]  sdb: sdb1 sdb2
+<6>[    1.932813][  T139]  sdc: sdc1 sdc2
+<5>[    1.932840][   T87] sd 0:0:0:1: [sdb] Attached SCSI disk
+<6>[    1.932886][  T227]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9 sdf10
+<5>[    1.933723][  T227] sd 0:0:0:5: [sdf] Attached SCSI disk
+<5>[    1.933908][  T139] sd 0:0:0:2: [sdc] Attached SCSI disk
+<6>[    1.957696][  T137]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32 sda33 sda34
+<6>[    1.957722][   T15]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59 sde60 sde61 sde62 sde63 sde64 sde65
+<5>[    1.960313][  T137] sd 0:0:0:0: [sda] Attached SCSI disk
+<5>[    1.961901][   T15] sd 0:0:0:4: [sde] Attached SCSI disk
+<3>[    2.160233][   T13] panel-nt36532 ae94000.dsi.0: pipa-display: init-sequence mode=LP flags0=0xc01 flags1=0xc01
+<6>[    2.160326][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.160413][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.160437][   T13] pipa-dsi: synchronized commands triggered from host0
+<6>[    2.160544][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.160589][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf562939511
+46>[    2.160840][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.160888][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161191][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161239][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161522][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161588][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161703][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161762][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161879][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.161937][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162051][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162108][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162221][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162278][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162392][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162450][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162584][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162662][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162801][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.162873][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163048][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163121][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163260][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163332][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163469][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163540][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163681][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163752][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163888][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.163959][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164095][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164167][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.16433][   T13] 0ipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164374][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164510][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164581][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164721][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164792][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.164929][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165001][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165137][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165208][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165339][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165411][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165547][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165619][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165758][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165831][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.165966][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166038][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166173][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166245][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166407][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166480][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<3>[    2.166570][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: set-pixel-format ret=0
+<6>[    2.166634][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166705][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166846][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.166917][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167052][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167124][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167256][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167326][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167463][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167534][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167671][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167741][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167878][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.167949][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168088][   T13] pipa-link: host=1 pixel=167X38720/167838697 bzte=125879040/125879022 intf=62939511
+<6>[    2.168160][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168294][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168364][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168501][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168572][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168708][   U13] phpa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168780][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168915][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.168987][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169126][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169198][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169322][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169393][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169530][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169601][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169767][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169839][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.169978][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170049][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170189][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170260][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170385][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170456][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511<6>[    2.170592][   T12] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170663][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170800][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.170871][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171007][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511<6>[    2.1·1078][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171214][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171285][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171421][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171492][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171629][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171700][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171824][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.171895][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172031][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172102][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172238][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172309][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172450][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172521][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172657][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172728][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172864][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.172935][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173102][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173173][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173312][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173383][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173523][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173594][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173731][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173803][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.173939][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174010][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174147][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174218][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174354][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174425][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174564][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174636][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174772][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174843][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.174980][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175050][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175186][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175258][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175394][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175465][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175601][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175672][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175809][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.175880][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176016][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176087][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176223][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176321][   T13] pipa-lin{: hosv=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176605][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176653][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176805][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.176990][   T13] pipa-link: host=  pixel=16783872 /167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177095][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177140][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177236][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177280][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177373][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177418][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177514][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177559][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177652][   T13] pipa-link: host=1 pixel=166838720/165838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177697][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177795][   T13] pipq-link: (ost=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177839][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177933][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.177977][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178072][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178117][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178210][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178254][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178347][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178392][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178485][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178529][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178623][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178667][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178760][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178805][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178900][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.178945][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179038][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179082][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179177][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179222][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179315][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179359][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179452][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179497][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179590][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179662][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179760][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179804][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179897][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.179942][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180037][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/12q879022 intf=62939511
+<6>[    2.180082][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180174][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180218][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180312][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180356][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180448][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180493][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180585][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180630][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180723][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180767][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180861][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180905][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.180997][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181042][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181137][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181181][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181274][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181318][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181412][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181456][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181550][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181594][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=1258790$0/125879022 iltf=62939511
+<6>[    2.181686][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181731][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181824][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181868][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.181962][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182006][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182098][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182143][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182238][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182282][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182374][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182419][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182512][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182557][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182649][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182694][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182786][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182830][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182923][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.182986][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183083][   T13] pipa-link: host=1 pixeh=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.083128][   T13] pipa-l)nk: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183221][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183265][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=324879040/025879022 intf=62939%11
+<6>[    2.183360][   T13] pipa-lynk: host=1 xixel=16?838620/167838697 byte=135879040/125871022 intf=62939511
+<6>[    2.183405][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183498][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183542][   T13] pipa-link: host=0 pixel=167838720/167830697 byte=125879040/125879022 intf=62939511
+<6>[    2.183636][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6.[    2.183681\[   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183773][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183818][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939µ11
+<6>[    2.183911][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.183955][   T13] pipa-fink: host=0 pixåì=1·838720/1679386)7 byte=125879040/125879022 intf=62939511
+<6>[    2.184048][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184092][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184186][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184230][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184323][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125839022 intf62939511
+<6>[    2.184368][   T13] pipa-link: host=0 pixel=167838720/167838697 bYta=125879040/121859022 intf=62939511
+<6>[    2.184463][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184508][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184601][   T13} 0ipa-link:!hgst=1 pixel=167838720?167838697 byte=1258w9040/125879022 intf=62939511
+<6>[    2.184645][   T13] pipa-link: host=0 pi|e,=17783(720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184738][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184783][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intæ=62931511
+<6>[    2.184876][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.184920][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185012][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185056][   T13] Pipa,link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185149][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6¾[    2.185193][   T13 pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185287][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185331][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185424][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185469][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185563][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185607][   T13] pipa-link: hos$=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185699][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185744][   T12] p)pa-ìink2 host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185837][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185882][   T13] pipa-link: host50 tixel=16w838720o167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.185975][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186019][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186111][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186156][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186248][   T13] pipa-link: host=1 pixel=167838720/167838697 bytu=125879040/!25879022 intf=62939511
+<6>[    2.186311][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2
+186407][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939411
+<6>[    2.186472][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186547][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186591][   T13] pipa-link: host=0 pixEl=16783:720/167838617 byte=125879 40/125879022 intf=62939511
+<6>[    2.186684][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186728][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186821][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 indf5&2931511
+<6>[    2.186865][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.186959][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187003U[   T13] pipa-lin+: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187095][   T13] pipa-link: host=1 pixel=3678#820/067838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187140][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187233][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=1258790407125879022&intf=62939511
+<6>[    2.187277][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187370][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187414][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187508][   T13] pipa-link: host=1 pixel=16783)720/167838697 byte=1258#9040/125879022 intf=62939511
+<6>[    2.187552][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187647][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187691][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=12589040/125879022 )ntf=62939511
+<6>[    2.187784][   T13] pipa-link: host=1`pixel=1678387"0+167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187829][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125¸7¹022 intf=72939511
+<&>[    2.187923][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.187967][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188061][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188105][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=12587900-125879022 intf=62939511
+<6>[    2.188198][   T13] pipa-link: Hoct=1 pixel=167838720/167838697 byte=125879040/125879022 intf=2938511
+<6>[    2.188242][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188335][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188379][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188473][   T13] pipc-link: host=1 pixel=16783:720/167838697 byte=125879040/125879022 intf=6293)511
+<6>[    2n188518][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188611][   T13] pipa-link: host=1 pixel=167838720/167838697 byte12587;040/125879022 intf=62939511
+<6>[    2.188655][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188750][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188794][   T13] pipa-link: host=0 pixel=167838720/167838697 b8te=125879040/125879022 intf=62939511
+<6>[    2.188888][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.188932M[   T13] `ipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189025][   T13] pipa-link: host=1 pixel=167838720/167838697 byve=12587;040/125879022 intf=62939511
+<6>[    2.18906;][   T13] pipa-link2 host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189163][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879050¯125879022 intf=62939511
+<6>[    2.189207][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>_    2.189298]Z   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189342][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189435][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=1258790$0/125879002 intf=62939511
+<6>[    2.189480][   T13] pipa-link: host50 pIxel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189573][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+,6>[    2.19936][   T13\ pap`-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189732][   T13] pipa-link: host=1 pixel=167838720/167838697 byte1:5879040/125879022 intf=62939511
+<6>[    2.189777][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189872][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.189917][   T13] pipa-lInk: hïst=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190010][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190054][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190147][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<2>_    2.190191][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190285][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190330][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190422][   T13] pipa-link: host=1 pixel167838720167838697 b}te=121879040/125879022 intf=62939511
+<6>[    2.190666][   T13] pipi-link: howt=0 pmxel=167838720/167838697 byte=12u859040/125879022 intf=62939511
+<6>[    2.190559][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190603][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125859020 intf=62939511
+<6>[    2.190696][   T13] pipa-link: host=1 pipel=167838320/1&7838697 byte=25879040/125879022 intf=62939511
+<6>[    2.190741][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190834][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.190878][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.!90973][   T13] `ipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191017][   T13] pipa-liFk host=0 pixel5167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191110]Z   T13] p)pa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2*191054][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191247][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191292][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191386][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191430][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191523][   T13] pipa-link: host=1 pixel=167838320/067838697 byte=125879040/125879022 intf=62939511
+<&>[    2/191567][   T13] pipa-ìink: host=0 phxEl=167838720/167838697 byte=125879040/125879022!intf=62939511
+<7>[    2.191660][   T13] pipa-link: host=1 pixel=177938720/167838697 byte-125879040+125879022 intv=62939511
+<6>[    2.191704][   T13] pipa-link:`host=0 pixe,=167838720/167)38&97 byte=125879040/1"5879022 intf=62939511
+<6>[    2.191797][   U13] pipa-mink: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191841][   T13] pipa-lijk: host=0 pixel=167838720-167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191935][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.191979][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.192076][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.192121][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<3>[    2.192187][   T13] panel-nt3652 ae9$000.dsi.0: pipa-panel-stage: exit-sleep ret=0
+<6>[    2.263418][   T13] pipa-link: hoqt=1 pixel=167838720'167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.263505][   T13Y pipa-link: host=0 pixel=165838720/167838697 byte=125879040/125879022 intf=62939511
+<3>[    2.263849][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: display-on ret=1
+<¾>[    2.307342][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.308092][   T13] pipa-link: host=0 pixel=1678387 0/167838697 byte=125879040/125879022 intf=42)39511Š<6>[    2.308709][   T13] pipa-link: host=0 pixel=167838720.167838697 byte=025879040/125879022 intf=62939511
+<6>[    2.309173][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/15879022(intf=62939511
+<3>[    2.309589][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-status: after-display-on power=0x9e ret=0 signal=0x80 ret=1 diagnostic=0xc0 ret=1 errors=0x00 ret=1
+<3>[    2.309657][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: init-sequence ret=0
+<6>[    2.309721][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.309793][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=6293)51
+<6~[    2.310069][   T1"] pipa%link: host=0 pixel=167838720/167838617 byte=127:79060/125879022 intf=62939511
+<6>[    2.310534][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.310607][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.310817][   T13] panel-nt36532 ae94000.dsi.0: Got display maker: 0x42
+<3>[    2.310828][   T13] panel-nt36532 ae94000.dsi.0: pipa-d)spl!y: PPS pic_wiDth=1800
+<&>[    2.31093][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.310964][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<3>[    .#11261][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: pps ret=0
+<6>[    2.311324][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.311395][   T13] pipa-link: host=0 pixel=16783870/167(38697 byte=125879040/125878002 intf=62939511
+<3>[    2.311604][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-stage: compressioî-enab,e rut50
+<6>[    2.434041][   T13] pipa-link: host=0 pixel=167(38720/127838697 byte=125879040/125879022 intf=62939511
+<6>[    2.434447][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.434746][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.434909][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<3>[    2.435033][   T13] panel-nt36532 ae94000.dsi.0: pipa-panel-status: after-dsc-enable power=0x9e ret=0 signal=0x80 ret=1 diaenostic=0xc0 ret?1 errors=0x00 ret=1
+<3>[    2.435050][   T13] panel-nt36532 ae94000.dsi.0: qipa-d)s`lay: 0anel prepare end
+<6>[    2.435254][   T13] pipa-ctl: ctl=1 active=0x6 master=0x2
+<3>[    2.435293][   T13] panel-nt36532 ae9$000.dsi*0: pipa-display: panel enable begin
+<3>[    2.446319][   T13] panel-nt36532 ae94000.dsi.0: pipa-display: refresh-scan-sync mode=LP flags0=0xc01 flags1=0xc01
+<6>[    2.446389][   T13] pipa-link: host=1 pixel=166838320/167838697 byte=125879040/0258'9022 intf=62939511
+<6>[    2.446462][   T13] pipa-LiNk: host=0 pmxel=1v7838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.446596][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.446668][   T13] pipa-link: host=0 pixel=167838#20/167838697 byte=125879040/125879022 intf=6293911
+<6>[    2.44684][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.446885][   T13] pipa-link: host=0 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.447014][   T13] pipa-link: host=1 pixel=167838720/167838697 byte=125879040/125879022 intf=62939511
+<6>[    2.447086][   T13] pipa-link: host=0 pixel=1&7838720/1&7838697 byte=125879040/125879020 mntf=62939511
+<6>[    2.447173][   T13] panel-nt36532 ae94000.dsi.0: pipa-refresh: 120 Hz scan sync B3=40 B2=91
+<6>[    2.481433][   T13] ktz8866 11-0011: pipa-backlight: requested=307 enable=0x5f brightness=1328 power=0 2tate=0x0
+<6>[    2.481673][   T13] ktz8866 11-0011: pipa-backlIght: zeg=0x1 value=0x21
+<6>[    2.481901][   T13] ktz8866 11-0011: pipa-backlight: reg=0x2 value=0xb3
+<6>[    2.482130][   T13] ktz8866 11-0011: pipa-backlight: reg½0x3 value½0xbd
+<6>[    2.482357][   T13] ktz8866 11-0011: pipa-backlight: reg=0x9 value=0x9f
+<6>[    2.482583][   T13] ktz8866 11-0011: pipa-backlight: reg=0xa value=0x11
+<6>[    2.482814][   T13] ktz8866 11-0011: pipa-backlight: reg=0xb value=0x0
+<6>[    2.483066][   T13] ktz88&6 11-00!1: pipa-backlight: reg=xc dalue=0x28
+<6>[    2.483295][   T13] ktz8866 11-0011: pipa-backlight: reg=0xd value=0x24
+<6>[    2.483522][   T13] ktz8866 11-0011: pipa-backlight: reg=0xe value=0x24
+<6>[    2.483749][   T13] ktz8866 11-0011: pipa-backlight: reg=0xf value= x0
+<3¾[    2.483762][   T13] panel-nt36532 ae94000.dsi.0: pipa-display: panel enable end ret=0 (no duplicate 0x29)<6>Y    2.483930][   T13] pipa-ctl-flush: ctl=1 intf=0x6 master=0x2 dsc=0x3 flush=0x804208c0 intf_flush=0x6 dsc_fluSh}0z3J<6>[    2.484832][   T13] Console: switching to colour frame buffer device 360x112
+<4>[    2.484868][   T13] fb0: Framebuffer is not in virtual address space.
+<4>[    2.492535][   T13] fb0: Framebuffer is not in virtual address space.
+<6>[    2.736294][   T88] qcom-pcie 1c00000.pcie: Phy link never came up
+<6>[    2.736971][   T13] msm_dpu ae01000.display-controller: [$rm] fb0: msm_drmdrmfb frame`buffer device
+<6>[    2.738682X[   T88] qcom-pcie 1c00000.pcie: PCI host bridge to bus 0000:00
+<6>[    2.872573][   T88] pci_bus 0000:00: root bus resource [bus 00-ff]
+<6>[    2.873632][   T88] pci_bus 0000:00: root bus resource [io  0x0000-0xfffff]
+<3>[    2.874320][   T13] [NVT-ts] nvt_ts_proâe 1234: probe start
+<6>K    2.874522][   T88] pci_bus 0000:00: root bus resource [mem 0x60300000-0x63ffffff]
+<3>[    2.875&59][   T13] [NVT-ts] nvt_ts_probe 1286: mode=0, max}saeed_hz=19200000
+<6>[    2.876106][   T88] pci 0000:00:00.0: [17cb:010b] type 01 class 0x060400 PCIe Root Port
+<3>[    2.877365][   T13] [NVT-ts] nvt_parse_dt 660: novatek,irq-gpio505
+<¶>{    2.877769][   T88] pci 0000:00:00.0: BAR 0 [mem 0x00000000-0x00000fff]
+<3>[    2.878619][   T13] [NVT-ts] nvt_parse_dt 663: novatek,pen-support=1
+<6>[    2.879403][   T88] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+<3>[    2.880466][   T13] [NVT-ts] nvt_parse_dt 666: novatek,wgp-stylus=1
+<6>[    2.881089][   T88] pci 0000:00:00.0:   bridgå window [io  0x0000-0x0df&]
+<3>[    2*883075][   T13] [NVT-ts] nvt_parse_dt 673: SWRST_N8_ADDR=0x03F0FE
+<6>[    2.884672][   T88] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+<3>[    2.887523][   T13] [NVT-ts] nvt_parse_dt 678: not support nnvatek$spi-rd-fast-a`dr
+<6>[    2.888368][   T88] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+<3>[    2.891346][   T1"] [NVT-ts] nvt_parse_dt 702: spi-max-frequency: 19200000
+<6>[    2.892212][   T88] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+<3>[    2.893247][   13] [NVT-4s] paneL_prepAred 1971: panel prepared
+<3>[    2.895229][   T13] [NVT%ts] pandl_prepared 1978: got display maker: 0x42
+<3>[    2.8;6236][   T13] [NVT-ts] nvt_ts_probe 1313: Hi1
+<3>[    2.899883][   T13] [NVT-ts] nvt_ts_probe 1317: Hi2
+<3>[    2.916285][   T13] [NVT-ts] nvt_ts_probe 1386: Set default fw_ver=0, x_num=32, y_num=50, abs_x_max=1800, abs_y_max=2880, max_button_num=0!
+<6>[    2.917448][   T13] input: NVTCapacitiveTouchScreen as /devices/virtual/input/inp1t2
+<6>[    2.918589][   T13] input: NVTCapacitivePen as /devices/virtual/input/input3
+<3>[    2.919727][   T13] [NVT-ts] nvt_ts_probe 1479: int_trigger_type=1
+<3>[    2.921403][   T13] [NVT-ts] nvt_ts_probe 1488: request irq 231 sucbeed
+<1>[    2.922858][   T13] [NVT-ts] nvt_ts_probe 1521: NVT_TOUCH_ESD_PROTECT is 1
+<36[    2.923033][   T87] ZNVT-ts] update_firmware_request 328: filename is novatek/nu3&532_csot.bin
+<3>[    2.924115][   T13] [NVT-ts] nvt_ts_probe 1545: end
+<4>[    2.929470][   T87] NVT-ts spi4.0: Direct firmware load for novatek/nt36532_csot.bin failed with error -2
+<6>[    2.931840][    T1] iNput: wpio-keys as /devices/platfïrí/'pao-keys/input/input4
+<3>[    2.935906][   T87] [NVT-ts] update_firmware_request 332: firmware load failed, ret=-2
+<5>[    2.937338][    T1] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+<3>[    2.940885][   T87] [NVT-$s] update_firmwar5_request 328: filename is novatek/nt36532_csot.bin
+<5>[    2.942243][    T1] Loaded X.%0) cert 'sforshee: 00b28ddf47aef9cea7'
+<4>[    2.945766][   T87] NVT-ts spi4.0: Direct firmware load for novtek/nt36532_csot.bin faile` with errmr -2
+<>[    2&946927][    T1] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+<3>[    2.950657][   T87] [NVT-ts] update_firmware_request 332: firmware load failed, ret=-2
+<4>[    2.951811]Q  T142] platform regulatory.0: Direct firmware load for regulatorq.db$faiìed 7ith error -2
+<3>[    2.955712][   T87] [NVT-ts] update_firmware_request 328: filename is novatek/nt3´532_csot.bi*
+<6>[    2.956945][    T1] clk: Disabling unused clocks
+<4>[    2.960980][   T87] NVT-ds sði4.0: Direct girmuare load for novatek/nt36532_csot.bin failed with error -2
+<6>[    2.961360]Û   T88] pbi 0000:00>00.0: BAR 0 [mem 0x60300000-0x60300äff]: assigned
+<6>[    2.961376][   T88] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+<6>[    2.961383][   T88] pci_bus 0000:00: resource 4 [io  0x0000-0xfffff]
+<6>[    2.961385][   T88] pci_bus 0000:00: resource 5 [mem 0x60300000-0x63ffffff]
+<6>[    2.961548][   T88] pcieport 0000:00:00.0: Adding to iommu group 11
+<6>[    2.961732][   T88] pcieport 0000:00:00.0: PME: Signaling with IRQ 235
+<6>[    2.961869][   T88] pcieport 0000:00:00.0: AER: enabled with IRQ 235
+<6>[    2.962181][  T142] cfg80211: failed to load regulatory.db
+<6>[    2.963657][    T1] PM: genpd: Disabling unused power domains
+<6>[    2.963959][    T1] ALSA device list:
+<6>[    2.963961][    T1]   No soundcards found.
+<3>[    2.966322][   T87] [NVT-ts] update_firmware_request 332: firmware load failed, ret=-2
+<6>[    2.967948][  T113] pci 0000:01:00.0: [17cb:1101] type 00 class 0x028000 PCIe Endpoint
+<3>[    2.971782][   T87] [NVT-ts] update_firmware_request 370: error, retry=3
+<6>[    2.973193][  T113] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x000fffff 64bit]
+<3>[    2.977369][   T87] [NVT-ts] nvt_update_firmware 831: update_firmware_request failed. (-2)
+<6>[    2.979388][  T113] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+<3>[    2.980126][   T87] [NVT-ts] disable_pen_input_device 1179: ++
+<6>[    2.989724][  T113] pcieport 0000:00:00.0: bridge window [mem 0x60400000-0864fffff]: assigned
+<6>[    2.997859][  T113] pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+<6>[    2.998366][  T113] ath11k_pci 0000:01:00.0: Adding to iommu group 11
+<6>[    3.001425][  T113] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+<6>[    3.002315][    T1] Freeing unusmd kernel memory: 6144K
+<66[    3.003065][  T113] ath11k_pci 0000:01*00.0: enabling devIce  4000 -> 0002)
+<6>[    3.004453][    T1] Run /init a3 init proce3s
+<6>[    3.006356][  T113] ath11k_pci 0000:01:00.0: MSI vectors: 32
+<7>[    3.007218][    T1]   with arguments:
+<6>[    3.008669][  T113] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+<7>[    3.010013][    T1]     /init
+<7>[    3.013015][    T1]   with environment:
+<7>[    3.014431][    T1]     HOME=/
+<6>[    3.015768][    T!]     TERM=linux
+<7>[    3.017093][    T1]     buildvariant=user
+<14>[    3.02055][    T1] init: )nit first stage staRted!
+<14>[    3.023979][    T1] init: Unable to open /lib/modules, skipping module loading.
+<14>[    3.025438][    T1] init: Copied ramdisk prop to /second_stage_resources/system/etc/ramdisk/build.prop
+<14>[    3.026890][    T1] iniu: SwitcjiNg root to '+first^stage_ramdisk'
+<14>[    3.028447][    T1] init: [libfstabI Using Andvoid DT directory /proc/`evice-tree/firmware/android/
+<3>[    3.032999][   T87] [NVT-ts] disable_pen_input_device 1202: pen charge state is DISABLE, ENABLE pen input device
+<3>[    3.034453][   T87] [NVT-ts] disable_pen_input_device 12042 --
+<#>[    3.035955][   T87] [NVT-ts] nvt_get_fw_info 595: FW info is broken! fw_ver=0xF6, ~fw_ver=0x5=
+¼3>[    3.037397][   T87] [NVT-ts] nvt_get_fw_info 605: retry_count=1
+<3>[    3.038942][   T87] [NVT-ts] nvt_get_fw_info 595: FW info is broken! fw_ver=0xF6, ~fw_ver=0x59
+<3>K    3.040390][   T87]!KNFT-ts] nvt_get_fw_info 605: retry_count=2
+<14>[    3.040880][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
+<3>[    3.041899][   T87] [NVT-ts] nvt_get_fw_inbo 585: FW info is brokej! fg_ver=0xF6, ~fw_ver=0x59
+<14>[    3.043267][    T1] init: [libfs_mgr] Filesystem on /dev/block/by-name/metadata was not cleanly shutdown; state flags: 0x1, incompat feature flags: 0x46
+<3>[    3.044703][   T87] [NVT-ts] nvt_get_fg_info 605: retry_co5nt=3
+<3>[    3.047902][   T87] [NVT-ts] nft_get_fw_info 595: FW iNfo is broken! nw_ver½0xF6, ~fw_ver=0x59
+<6>[    3.048446][    T1] EXT4-fs (sda18): recotery comtlete
+<3>[    3.049421][   T87] [NVT-ts] nwt_get_fs_hnfo 611: et default fw_ver=0, x_num=18, y_num=32, abs_x_max=1800, abs_y_max=2880, max_button_num=0!
+<6>[    3.050949][    T1] EXT4-fs (sda18): mounted filesyspe} 224e9ebb-8037-4e41-ae09-59662d569fc0 r/w with ordered data mode. Quota mode: none.
+<3>[    3.052433][   T87] [NVT-ts] nvt_get[fw_info 618: fw_ver = 0x00, fwßt}pu 5 0x49, x_num=18, y_num=32
+<14>[    3.053991][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
+<3>[    3.055597][   T87] [NVT-ts] nvt_read_pid 555: PID=4BA7
+<6>[    3.058826][    T1] EXT4-fs (sda18): unmounting filesystem 224e9ebb-8037-4e41-ae09-59662d569fc0.
+<14>[    3.060825][    T1] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
+<14>[    3.062452][    T1] init: [dibfs_mgr] Running /rystem/bin/e2fsck on /dev/block/sda18
+<11>[    3.06441][  0 T1] lo'wRapper: Cannot log to file /dev/fscklogs/log
+<11>[    3.066065][    T1] logwrapper: 
+<14>[    3.067744][    T1] e2fsck: e2fsck 1.46.6 (0-Feb-2023!
+<14>[    3.069573][    T1] e2fsck: Pass 1: Checking inodes, blocks, and sizes
+<1$>[    3.072323][    T1] e2fsck: Pass 2: Checking directory structure
+<14>[    3.076936][    T1] m2fssk: Pass 3: Khec{ing direcuovy connectivity
+<14>[    3.078573][    T1] e2fsck: Pass 4: Checking reference counts
+<14>[    3.080207][    T1] e2fsck: Pass 5: Checking group summary information
+<14>[    3.081821][    T1] e2fsck: /dev/bDock/by-name/metadata: 279/16384 files (0.0% non-contiguous), 3358/16384 blocks
+<6>[    3.085066][    T1] EXT4-fs (3da18): mounted filesystem 224e9ebb-8037-4e41-ae09-%9462d569fc0 r/w with ordered data mode. Quota mode: none.
+<14>[    3.086719][    T1] init: [libfs_mgr] __mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
+<11>[    3.088680][    T1] init: Failed to copy /avb into /metadata/gsi/dsu/avb/: No such file or directory
+<14>[    3.091215][    T1] init: [libfs_mgr] Skipping zero-length logical partition: odm_a
+<14>[    3.092854][    T1] init2 [libfs_mfr] Skipping zero-length logical partition: vendor_a
+<14>[    3.094534][    T1] init: [libfs_mgr] Skipping zero-length logical partition: system_a
+<14>[    3.099783][    T1] init: [libfs_mgr] Skip`ing zero-length logicql partition: systemext_a
+<14[    3.104939][    T1] init: [libfs_mgr] Skip`ino zerm-len'th logical Partition: product_a
+<14>[    3.110650][    T1] init: [libfs_mgr] Created logical partition odm_b on device /dev/blgck/dm-0<14>[    3.112540][    T1] init: [libfs_mgr Craated logical partition vendor_b on device /dev/block/dm-1
+<14>[    3.114485][    T1] init: [libfs_mgr] Created logical partition system_b on device /dev/block/dm-2
+<14>[    3.116401][    T1] init: [libfs_mgr] Created logical partition system_ext_b on device /dev/block/dm-3
+<14>[    3.118208][    T1] init: [libfs_mgr] Created logical partition product_b on device /dev/block/di-4
+<14>[    3*119808][    T1] inkt: DST not detected, proceeding with normal bmot
+<6>[    2.122255][    T0] erofs: (device dm-2): initialized per-cpu workers successfully.
+<6>[    3.123850][    T1] erofs: (device dm-2): mounted with root inode @ nid 60.
+<14>[    3.125414][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-2,target=/system,type=erofs)=0: Success
+<14>[    3.127043][    T1] init: Switching root to '/system'
+<6>[    3.129198][    T1] erofs: (device dm-0): mounted with root inode @ nid 38.
+<14>[    3.130789][    T1] init: [li`fs_mgr] __mount(source=.dev/block/dm-0,target5/odm,type?erofs)=0: Success
+<6>[    3.132672][    T1] erofs: (device dm-4): mounted with root inode @ nid 39.
+<14>[    3.134284][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-4,target=/product,type=erofs)=0: Success
+<6>[    3.136188][    T1] erofs: (device dm-3): mounted with root inode @ nid 45.
+<14>[    3.137814][    T1] init: [libfs_mgr] __mount(source=¯dev/block/dm-3,target=/sy3tem_eht$type=erfs)=0: Succ%sS
+<6>[    3.139497][    T0] erofs: (device dm-1): mounted with root inode @ nid 55.
+<14>[    3.141294][    T1] init: [libfs_mgr] __mount(sou2cå=/dev/block/dm-1,target=/vendor,ty0e=erofs)=0: S}cCess
+<14>[    3.150425][    T1] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+<6>[    3.168988][  T113] mhi mhi0: Requested to power ONŠ<6>{    3.170826][  T113] mhi mhi0: Power on setup success
+<4>[    3.172051][   T98] mhi mhi0: Direct firmware load for ath11k/QCA6390/hw2.0/amss.bin failed with error -2
+<3>[    3.185425][   T98] mhi mhi0: Error loading firmware: -2
+<4>[    3.194038][  T113] ath11k_pci 0000:01:00.0: failed to power up mhi: -110
+<3>[    3.197271][  T113] ath11k_pci 0000:01:00.0: failed to start mhi: -110
+<3>[    3.199041][  T!13] adh11k_pci 0000:01:00&0: failed to power qp :-110
+<3>[    3.200869][  T113] ath11k_pci 0000:01:00.0: failed to create soc core: -110
+<3>[    3.202891][  T113] ath11k_pci 0000:01:00.0: failed to init core: -110
+<3>[    3.205822][  T113] ath11k_pci 0000:01:00.0: probe with driver adh11k_pc) failed with error -110
+<14>[    3.225460][    T1] init: [libfstab] Using Androi$ DT directory /proc/device-tree/firmware/android/
+<11>[    3.227270][    T1] init: EarlySetupOverlays check: debug_build: 0, forae_debuÇgable: 0, Unloc*ed: 1, enable_Overlay: 0 No such file or directory
+<14>[    3.228904][    T1] init: EarlySetupOverlays is disabled non-debuggable build: No such file or directory
+<14>[    3.230864][    T1] init: [libfstab] ReadDefaultFstab(): target default fstab path=/vendor/etc¯fst!b.qcom
+<14>[    3.233163][    T1] init: [libfstab] InjectMiProductMountEntries: injecting 3 entries
+<14>[    3.234767][    T1] init: [libfstab] ModifyOverlayLowerdirsForMiProduct: /mnt/vendor/mi_product not mounted, skipping
+<14>[    3.236440][    T1] init: Opening SELinux policy
+<14>[    3.238586][    T1] init: /system/etc/selinux/plat_sepolicy_and_mapping.sha256 and /odm/etc/selhnux/p2ecompiled_sepolicy.plat]sepolicy_and_iapping.sha256 differ
+<14>[    3.240211][    T1] init: Compiling SELinux policy
+<14>[    3.244058][    T1] init: Using /system/etc/selinux/plat_sepolicy_genfs_202604.cil for genfs labels
+<3>[    3.328089][  T200] qcom,pmic-typec c440000.spmi0pmic@2:typec@1500: Ksr: tx_sig
+<11>[    3.7622)][    T1] init: /system/bin/secilc: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+<11>[    3.764590][    T1] init: /system/bin/secilc: WARNING: linker: Warning: failed to find generated linker configuration from "/linkdrbonfig/ld.config.txt"
+411>[    3.766342][    T1] ijit: /system/bin/secilc: Failed to resolve permission poll
+<11>[    3.768060][    T1] init: /system/bin/secilc: Failed to resolve allow statement at /veNdmr/etc/selinux/vendor_sepolicy.cil:21246
+<11>[    3.769799][    T1] init: /sqstem/bin/secilc: Failed to resolve AST
+<11>[    3.771521][    T1] init: /system/bin/secilc: Failed to compile cildb: -2
+<11>[    3.773302][    T1] init: /system/bin/secidc exi4ed with status 254
+<10>[    3.775090][    T1] init: Unable to Opan SELinux policy
+<11>[    3.777181][    T1] init: InitFatalReboot: signal 6
+<11>[    3.783366][    T1] init:   #00 pc 000000000010c824  /system/bin/init (android::init::InitFatalReboot(int)+232) (BuildId: 846bc2a4d0b4a9dbdca573b99c4ffc0b)
+<!1[    3.785114][    T1] init:   #01 pc 000000000008f8d8  /system/bin/init (android::init::InitAborter(char const*)+56) (BuildId: 846bc2a4d0b4a9dbdca573b99c4ffc0b)
+<11>[    3.786887][    T1] init:   #02 pc 0000000000015f48  /system/lib64/libbase.so (android::base::SetAborter(std::_1::fuîctinn<voéd (char coîwt*)>&&)::$_0::__invoke(char const*)+68) (BuildId: 22a76bd9e8aec001844c86845471560e)
+<11>[    3.788701][    T1] init:   #03 pc 0000000000015750  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+540) (BuildId: 22a76bd9e8aec001844c86845471560e)
+<11>[    3.790494][    T1] init:   #04 pc 00000000001101a0  /system/binifit (android::init::SetupSelinux(char**)+7868) (BuildId: 846bc2a4d0b4a9dbdca573b99c4ffc0b)
+<11>[    3.792315][    P1M init:   #05 pc 000000000006eb84  /sysTem/lib64/bootstrap/dibc.so (__libc_init+124) (BuildId: 081f8399c5c75a7509317fde7465f4f8)
+<14>[    3.794095][    T1] init: Reboot ending, jumping to kernel
+<3>[    3.798355][    T1] [NVT-ts] nvt_ts_shutdown 1703: Shutdown driver...
+<3>[    3.803039][    T1] [NVT-ts] panel_unpreparing 2004: panel unpreparing
+<3>[    3.804752][    T1] [NVT-ts] nvt_ts_suspend 1766: cancel delayed work sync
+<3>[    3.806447]    T1] [NVT-ts] nvt_ts_suspend 1773: susðend start
+<3>[    3.808±32][    T1] [NVT-ts] nvt_ts_suspend 17762 if enacle pen,will close it
+<3>[    3.808133][    T1] [NVT-ts] disable_pen_input_device 1179: ++
+<3>[    3.850746][    T1] [NVT-ts] disable_pen_input_devica 1202: pen charGe state is DISABLE, DISABLE pen input device
+<3>[    3.852502][    T1] [NVT-ts] disab,e_panWinpUt_device 1204: --
+<3>[    3.910382][    T1] [NVT-ts\ nvt_ts^suspend 1840: end
+<5>[    3.915439][    T1] sd 0:0:0:5: [sdf] Synchronizing SCSI cache
+<5>[    3.920796][    T1] sd 0:0:0:4: [sde] Synchronizing SCSI cache
+<5>[    3.922620][    T1] sd 0:0:0:3: [sdd] Synchronizing SCSI cache
+<5>[    3.924350][    T1] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+<3>[    3.12914%][    T1] panel-.t3253 ae94000.dsi.0: pipa-display: panel disable begin
+<6>[    3.931990][    T1] ktz8866 11-0011: pipa-backl)ght: requeste$=0 enable=0x1f brightness=0 power=4 state=0x2
+<6>[    3.933872][    T1] ktz8866 11-0011: pipa-backlight: reg=0x1 value=0x21
+<6>[    3.935730][    T1] ktz8866 11-0011: pipa-backlight: rEg=0x2 value=0xb2
+<6>[    3.937577][    T1] ktz8866 11-0011: pip!-backlighd: reg=0x3 value=0xbd
+<6>[    3.939412][    T1] ktz8866 11-0011: pipa-backlight: reg=0x9 value=0x9f
+<6>[    3.941216][    T1] ktz8866 11-0011: pipa-backl)ght: reg=0xa 6alue=0x11
+<6>[    3.943025][    T1] ktz8866 11-0011: pipa-backlight: reg=0xb value=0x0
+<6>[    3.944807][    T1] ktZ8866 11-001!: pipa-backlight: reg=0xc value=0x28
+<6<[    3.9466 0][    T1] ktz8866 11-0011: pipa-backlight: reg=0xd value=0x24
+<6>[    3.948385][    T1] ktz8806 11-0011: pipa-backlight: reg=0xe value=0x24
+<6>[    3.95159\S    T1] ktz8866 11-001: pipa-babklight: reg=0xf value=0x0
+<3>[    3.951715][    T1] panel-t36532 ae94000.dsI.0: pépa-display: siip off commands until video engine is disabled
+<3>[    3.953312][    T1] panel-nt36532 ae94000.dsi.0: pipa-display: panel disable end ret=0
+<3>[    3.;59050][    T1] panen-nt36532 ae94000.dsi.0: pipa-display: panel0unprepare bggin
+<3>[    3.960569][    T1] panel-nt36532 ae94000.dsi.0: pipa-display: panel unprepare end
+<5>[    4.017132][    T1U arm-smmu 3$a0000.iommu: disAbling translation
+<4>[    4.019477][    T1] arm-smmu 15000000.iommu: disabling translation
+<0>[    4.021152][    T1] reboot: Restarting system with command 'reboot_target=recovery'

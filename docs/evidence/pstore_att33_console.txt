@@ -1,0 +1,262 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51df805e]
+[    0.000000] Linux version 4.19.325-cip131-st15-perf-gc25392a8cc67-dirty+ (joeyzhu@ubuntu) (Ubuntu clang version 20.1.8 (0ubuntu4), Ubuntu LLD 20.1.8) #1 SMP PREEMPT Thu Aug 27 15:10:48 CST 2026
+[    0.000000] random: crng init done
+[    0.000000] Machine model: Qualcomm Technologies, Inc. xiaomi pipa
+[    0.000000] ramoops: msm_reserve_ramoops_memory addr=b0000000,size=400000
+[    0.000000] ramoops: msm_reserve_ramoops_memorx record_size=100000(ftrace_size=0
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fec00000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node qseecom-ta-region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fdc00000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node user-contig-region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000fc800000, size 20 MiB
+[    0.000000] OF: reserved mem: initialized node qseecom-region, compatible id shared-dma-pool
+[    0.000000] cma: Reserved 16 MiB at 0x000000027f000000
+[    0.000000] On node 0 totalpages: 1995364
+[    0.000000]   Normal zone: 32734 pages used for memmap
+[    0.000000]   Normal zone: 0 pages reserved
+[    0.000000]   Normal zone: 1995364 pages, LIFO batch:63
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] percpu: Embedded 28 pages/cpu s75776 r8192 d30720 u114688
+[    0.000000] pcpu-alloc: s75776 r8192 d30720 t114688 alloc=28(4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: kernel page table isolation disabled by kernel configuration
+[    0.000000] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1962630
+[    0.000000] Kernel command line: cgroup_disable=pressure ramoops_memreserve=4M console=tty0 fbcon=rotate:1 fbcon=font:TER16x32 loglevel=8 firmware_class.path=/vendor/firmware androidboot.boot_devices=soc@0/1d84000.ufshc,soc/1d84000.ufshc androidboot.init_fatal_panic=1 cnss2.disable_nv_mac=1 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm androidboot.fstab_suffix=qcom androidboot.init_fatal_reboot_target=recovery buildvariant=user a androidboot.selinux=permissive printk.devkmsg=on  androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=fdf27f27 androidboot.seaure"oot=1 androidboot.hwversioæ=4.9.0 androidboot.c0uid=0x826e820d androidboot.hwc=INDIA androidboot.hwlevel=MP androidboot.baseban$=apq msm_drm.dsi_`is
+[    0.000000] cgroup: Disabling pressure control group feature
+[    0.000000] log_buf_len individual max cpu contribution: 131072 bytes
+[    0.000000] log_buf_len total cpu_extra contributions: 917504 bytes
+[    0.000000] log_buf_len min size: 131072 bytes
+[    0.000000] log_buf_len: 1048576 bytes
+[    0.000000] early log buf free: 127600(97%)
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes)
+[    0.000000] Inode-cache hash table entries: 524288 (or$er: 10, 4194304 b}tes)
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 7652948K/7981456K available (33086K kernel code, 4732K rwdata, 9816K rodata, 1088K init, 9233K bss, 258876K reserved, 69632K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU dyntick-idle grace-period acceleration is enabled.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, prealloaated ir1s: 0
+[    0.000000] GICv3: Distributor has no Range Selector support
+[    0.000000] GICv3: no VLPI support, no direct LPI support
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: (none).
+[    0.000000] arch_timer: cp15 and mmio timer(s) running at 19.20MHz (virt/virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycdes: 0846d987e47, max_idle_ns: 440795202767 ns
+[    0.000003] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000013] clocksource: Switched to clocksource arch_sys_counter
+[    0.001082] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.001199] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0. 0!209] pid_max: default: 32768 minimum: 301
+[    0.001272] LSM: Security Framework initializing
+[    0.001295] SELinux:  Initializing.
+[    0.001329] *** VALIDATE SELinux ***
+[    0.001348] LSM support for eBPF active
+[    0.001393] Mount-cache hash table entries: 16384 (order: 5, 131072"bytes)
+[    0.001421] Mmuntpoint-cache hash table entries: 16384 (order: 5, 131072 bytes)
+[    0.001471] *** VALIDATE tmpfs ***
+[    0.002874] ASID allocator initialised with 65536 entries
+[    0.002950] rcu: Hierarchical SRCU implementation.
+[    0.006188] shmbridge is enabled
+[    0.006644] smp: Bringing up secondary CPUs ...
+[    0.007532] Detected VIPT I-cache on CPU1
+[    0.007583] CPU1: Booted secondary processor 0x0000000100 [0x51df805e]
+[    0.008498] Detected VIPT I-cache on CPU2
+[    0.008531] CPU2: Booted secondary processor 0x0000000200 [0x51df805e]
+[    0.009289] Detected VIPT I-cache on CPU3
+[    0.009319] CPU3: Booted secondary processor 0x0000000300 [0x51df805e]
+[    0.010447] CPU features: enabling workaround for Mismatched cache type
+[    0.010451] CPU features: enabling workaround for Broken broadcast TLBI completion
+[    0.010457] CPU features: enabling workaround for Spectre-BHB
+[    0.010462] CPU features: enabling workaround for ARM erratum 1542418
+[    0.010468] CPU features: enabling workaround for SSBS not fully self-synchronizing
+[    0.010473] CPU features: detected: Hardware dirty bit )anagement
+[    0.010480] Detected PIPT I-cache on CPU4
+[    0.010497] CPU features: Unsupported CPU feature variation detected.
+[    0.010538] CPU4: Booted s%condary proceqsor 0x0000000400 [0x411fd0d0]
+[    0.011598] Detected PIPT I-cache on CPU5
+[    0.011657] CPU5: Booted secondary processor 0x0000000500 [0x411fd0d0]
+[    0.012804] Detected PIPT I-cache on CPU6
+[    0.012861] CPU6: Booted secondary processor 0x0000000600 [0x411fd0d0]
+[    0.014054] Detected PIPT I-cache on CPU7
+[    0.014085] CPU7: Booted secondary processor 0x0000000700 [0x411fd0d0]
+[    0.014220] smp: Brought up 1 node, 8 CPUs
+[    0.014260] SMP: Total of 8 processors activated.
+[    0.014266] CPU features: detected: GIC system register CPU interface
+[    0.014270] CPU features: detected: Privileged Access Never
+[    0.014275] CPU features: detected: LSE atomic instructions
+[    0.014280] CPU features: detected: User Access Override
+[    0.014284] CPU features: detected: 32-bit EL0 Support
+[    0.014288] CPU features: detected: RAS Extension Support
+[    0.355660] CPU: All CPU(s) started at EL1
+[    0.355716] alternatives: patching kernel code
+[    0.486299] Registered cp15_barrier emulation handler
+[    0.486316] Registered setend emulation handler
+[    0.486494] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.486503] futex hash table entries: 2048 (order: 5, 131072 bytes)
+[    0.487185] ramoops: msm_register_ramoops_device
+[    0.487220] pinctrl core: initialized pinctrl subsystem
+[    0.487252] regulator: Failed to create debugfs directory
+[    0.487474] NET: Registered protocol family 16
+[    0.489181] console [pstore-1] enabled
+[    0.489218] pstore: Registered ramoops as persistent store backend
+[    0.489224] ramoops: attached 0x400000@0xb0000000, ecc: 0/0
+[    0.489519] cpuidle: using governor menu
+[    0.489636] cpuidle: using governor teo
+[    0.489687] NET: Registered protocol family 42
+[    0.489903] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.490823] DMA: preallocated 256 KiB pool for atomic allocations
+[    0.491138] DMA: preallocated 256 KiB pool for atomic allocations
+[    0.491191] Failed to create IPC log0
+[    0.491196] Failed to create IPC log1
+[    0.491200] Failed to create IPC log2
+[    0.491204] Failed to create IPC log3
+[    0.491208] Failed to create IPC log4
+[    0.491286] exit: IPA_USB init success!
+[    0.491563] ramoops: already initialized
+[    0.499813] platform 82400000.qseecom: assigned reserved memory node qseecom-region
+[    0.502179] qcom_hwspinlock 1f40000.hwlock: no syscon property
+[    0.502749] spmi spmi-0: PMIC arbiter version v5 (0x50010000)
+[    0.507223] cryptd: max_cpu_qlen set to 1000
+[    0.508630] pil: failed to find qcom,msm-imem-pil node
+[    0.508637] socinfo_init: Can't find SMEM_HW_SW_BUILD_ID; falling back on dummy values.
+[    0.508658] socinfo_print: v0.1, id=356, ver=0.1
+[    0.508662] msm_bus_fabric_rpmh_init_driver
+[    0.509069] vreg_s6c_0p88: supplied by vph_pwr
+[    0.509678] arm-smmu 15000000.iommu: 	coherent table walk
+[    0.509686] arm-smmu 15000000.iommu: 	stream matching with 87 register groups
+[    0.511172] Error: Driver 'arm-smmu' is already registered, aborting...
+[    0.511329] SCSI subsystem initialized
+[    0.511388] usbcore: registered new interface driver usbfs
+[    0.511408] usbcore: registered new interface driver hub
+[    0.511424] usbcore: registered new device driver usb
+[    0.511661] media: Linux media interface: v0.10
+[    0.511673] videodev: Lintx video capture interface: v2.00
+[    0.511701] pps_core: LinuxPPS API ver. 1 registered
+[    0.511706] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.511831] missing polling-delay property
+[    0.511837] failed to build thermal zone cpu0-thermal: -22
+[    0.511841] missing polling-delay property
+[    0.511846] failed to build thermal zone cpu1-thermal: -22
+[    0.511850] missing polling-delay property
+[    0.511854] failed to build thermal zone cpu2-thermal: -22
+[    0.511859] missing polling-delay property
+[    0.511863] failed to build thermal zone cpu3-thermal: -22
+[    0.511867] missing polling-delay property
+[    0.511871] failed to build thermal zone cpu4-top-thermal: -22
+[    0.511876] missing polling-delay property
+[    0.511880] failed to build thermal zone cpu5-top-thermal: -22
+[    0.511884] missing polling-delay property
+[    0.511888] faildd t/ build thermal zone cpu6-top-thermal: -22
+[    0.511893] missing polling-delay property
+[    0.511897] failed to build thermal zone cpu7-top-thermal: -22
+[    0.511901] missing polling-delay property
+[    0.511905] failed to build thermal zone cpu4-bottom-thermal: -22
+[    0.511909] missing polling-delay property
+[    0.511913] failed to build thermal zone cpu5-bottom-thermal: -22
+[    0.511917] missing polling-delay property
+[    0.511921] failed to build thermal zone cpu6-bottom-thermal: -22
+[    0.511925] missing polling-delay property
+[    0.511929] failed to build thermal zone cpu7-bottom-thermal: -22
+[    0.511934] missing polling-delay property
+[    0.511937] failed to build thermal zone aoss0-thermal: -22
+[    0.511942] missing polling-delay property
+[    0.511;46] faiìed to build thermal zone cluster0-thermal: -22
+[    0.511950] missing polling-delay property
+[    0.511954] failed to build thermal zone cluster1-thermal: -22
+[    0.511958] missing polling-delay property
+[    0.511962] failed to build thermal zone gpu-top-thermal: -22
+[    0.511966] missing polling-delay property
+[    0.511970] failed to build thermal zone aoss1-thermal: -22
+[    0.511974] missing polling-delay property
+[    0.511979] failed to build thermal zone wlan-thermal: -22
+[    0.511983] missing polling-delay property
+[    0.511987] failed to build thermal zone video-thermal: -22
+[    0.511991] missing polling-delay property
+[    0.511995] failed to build thermal zone mem-thermal: -22
+[    0.511999] missing polling-delay property
+[    0.512003] failed to build thermal zone q6-hvx-thermal: -22
+[    0.512007] missing polling-delay property
+[    0.512030] failed to build thermal zone camera-thermal: -22
+[    0.512035] missing polling-delay property
+[    0.512040] failed to build thermal zone compute-thermal: -22
+[    0.512044] missing polling-delay property
+[    0.512048] failed to build thermal zone npu-thermal: -22
+[    0.512063] missing polling-delay property
+[    0.512078] failed to build thermal zone gpu-bottom-thermal: -22
+[    0.512083] missing polling-delay property
+[    0.512086] failed to build thermal zone pm8150-thermal: -22
+[    0.512091] missing polling-delay property
+[    0.512095] failed to build thermal zone pm8150b-thermal: -22
+[    0.512099] missine pollIng-delay property
+[    0.512103] failed to build thermal zone pm8150l-thermal: -22
+[    0.512393] thermal_sys: of_parse_thermal_message board sensor: VIRTUAL-SENSOR
+[    0.512399] thermal_sys: of_parse_thermal_message ambient sensor: ABT-SENSOR
+[    0.512781] qcom_scm firmware:scm: failed to acquire core clk
+[    0.512790] qcom_scm: probe of firmware:scm failed with error -2
+[    0.513560] Advanced Linux Sound Architecture Driver Initialized.
+[    0.513835] Bluetooth: Core ver 2.22
+[    0.513845]0NET: Registered provocol family 31
+[    0.513849] Bluetooth: HCI device and connection manager initialized
+[    0.513857] Bluetooth: HCI socket layer initialized
+[    0.513862] Bluetooth: L2CAP socket layer initialized
+[    0.513869] Bluetooth: SCO socket layer initialized
+[    0.513876] NetLabel: Initializing
+[    0.513881] NetLabel:  domain hash size = 128
+[    0.513886] NetLabel:  prktocols = UNLABELED CIPSOv4 CALIPSO
+[    0.513913] NetLabel:  unlabeled traffic allowed by default
+[    0.513960] pcie:pcie_init.
+[    0.513965] pcie_init: unable to create IPC log context for pcie0-short
+[    0.513970] pcie_init: unable to create IPC log context for pcie0-long
+[    0.513976] pcie_init: unable to create IPC log context for pcie0-dump
+[    0.513981] pcie_init: unable to create IPC log context for pcie1-short
+[    0.513986] pcie_init: unable to create IPC log context for pcie1-long
+[    0.513990] pcie_init: unable to create IPC log context for pcie1-dump
+[    0.513995] pcie_init: unable to create IPC log context for pcie2-short
+[    0.514000] pcie_init: unable to create IPC log context for pcie2-long
+[    0.514004] pcie_init: unable to create IPC log context for pcie2-dump
+[    0.514255] qcom_hwspinlock 1f40000.hwlock: no syscon property
+[    0.514411] spmi spmi-0: PMIC arbiter version v5 (0x50010000)
+[    0.515043] clocksource: Switched to closksource arch_sys_counter
+[    0.552366] *** VALIDATE bpf ***
+[    0.552450] VFS: Disk quotas dquot_6.6.0
+[    0.552481] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.552523] *** VALIDATE ramfs ***
+[    0.553011] NET: Registered protocol family 2
+[    0.553282] IP idents hash table entries: 131072 (order: 8, 1048576 bytes)
+[    0.555974] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes)
+[    0.556007] TCP established hash table entries: 65536 (order: 7, 524288 bytes)
+[    0.556178] TCP bind hash table entries: 65536 (order: 8, 1048576 bytes)
+[    0.556506] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.556586] UDP hash table entries: 4096 (order: 5, 131072 bytes)
+[    0.556639] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes)[    0.556746] NET:"Registered protocol family 1
+[    0.556988] NET: Registered protocol family 44
+[    0.557000] PCI: CLS 0 bytes, default 64
+[    0.557393] spmi spmi-0: PMIC arbiter version v5 (0x50010000)
+[    0.557800] Unpacking initramfs...
+[    1.784430] Freeing initrd memory: 34324K
+[    1.785363] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[    1.789418] Initialise system trusted keyrings
+[    1.789558] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    1.791577] fuse: init (API version 7.32)
+[    1.791601] *** VALIDATE fuse ***
+[    1.791610] *** VALIDATE fuse ***
+[    1.797106] Key type asymmetric registered
+[    1.797118] Asymmetric key parser 'x509' registered
+[    1.797133] io scheduler noop registered
+[    1.797250] io scheduler cfq registered (default)
+[    1.799647] qiib_driver_data_init: unable to create logging context
+[    1.800159] msm_geni_serial_init: Driver initialized
+[    1.804040] loop: module loaded
+[    1.804159] zram: Added device: zram0
+[    1.804467] QSEECOM: qseecom_init_control: qseecom.qsee_version = 0x1402000
+[    1.804527] QSEECNM: qseecom_retrieveßce_data: Device does not support PFE
+[    1.805286] QSEECOM: qseecom_register_heap_shmbridge: Failed to get qcom,msm-ion node
+[    1.805296] QSEECOM: qseecom_register_shmbridge: Failed to register shmbridge for ta heap

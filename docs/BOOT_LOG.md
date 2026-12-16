@@ -1,0 +1,122 @@
+# Boot attempt log
+
+Device: Xiaomi Pad 6 (pipa), slot b. Current boot pair: boot_b = out/parity/boot-parity.img, vendor_boot_b = out/parity/vendor_boot_ll8_perm_devkmsg.img. Its RECOVERY mode (entered via `fastboot reboot recovery`, misc BCB) provides a root adb shell with a TWRP-style toolbox.
+No 4.19 boot was performed at any point (keyblob rule respected). No attempt touched /data or /metadata.
+
+| # | Date | Changed | Image / SHA-256 | Result |
+|---|---|---|---|---|
+| 1 | 2026-12-15 | boot-parity + vendor_boot-audit (loglevel=7 audit=0); system_b rebuilt with ro.debuggable both lines =1 | boot-parity.img + vendor_boot-audit.img | FAIL: Mi logo ~3s loop; InitFatalReboot; reason line lost to printk ratelimiting |
+| 2 | 2026-12-15 | vendor_boot reverted to stock-parity (loglevel=6) | out/parity/vendor_boot.img | FAIL: identical ~3s bounce |
+| 3 | 2026-12-15 | system_b: prepended marker to init.rc | system_dbg image | FAIL: marker never logged -> death before init.rc parsing |
+| 4 | 2026-12-15 | vendor_boot: loglevel=7 + printk.devkmsg=on (audit=0 removed) | vendor_boot-devkmsg.img | FAIL, reason captured: `init: Failed to mount /vendor_dlkm: No such device or address` -> `init: InitFatalReboot: signal 6`. Super metadata contains NO vendor_dlkm partition; DTB fstab requires it |
+| 5 | 2026-12-15 | vendor_boot dtb: vendor_dlkm fstab flags `wait` -> `xait` | vendor_boot-nodevdlkmwait.img SHA-256 1F865280E098171399EA26EE07164C1144CFC342305288DDF31FCA82FCB4CBAE | FAIL: same vendor_dlkm mount failure (fs_mgr parsed 'xait' as unknown flag, mount still treated as required) |
+| 6 | 2026-12-15 | vendor_boot dtb: vendor_dlkm `first_stage_mount` -> `xirst_stage_mount` | vendor_boot-nofirststage.img SHA-256 3FD7FE437FCCCAABFF0DA386085E5D612A9434120CF04C398BE62DBC255C3E11 | FAIL: entry still mounted early (this fs_mgr mounts logical fstab entries in first stage regardless of the flag) |
+| 7 | 2026-12-15 | vendor_boot: restore out/parity/vendor_boot_no_vendor_dlkm.img (vendor_dlkm fstab node removed from dtb entirely - the config of the earlier zygote-reaching boot) | vendor_boot_no_vendor_dlkm.img | SUCCESS (STEP 2): Android userspace reached. adb up as shell. `ro.debuggable=1` (VERIFIED). zygote/surfaceflinger looping (`init.svc.zygote=restarting`), sys.boot_completed empty |
+
+## Current working configuration (state after attempt 7)
+- boot_b: out/parity/boot-parity.img
+- vendor_boot_b: out/parity/vendor_boot_no_vendor_dlkm.img (dtb fstab without vendor_dlkm entry)
+- system_b: rebuilt image, both ro.debuggable lines = 1, all 6 fstab partitions (no vendor_dlkm partition exists in super)
+- misc BCB: cleared for normal boot
+
+## Zygote blocker evidence (attempt 7)
+- `zygote64: Error reading named image component header for /system/framework/boot.art ... dex file checksum 0x7db6a710 does not match checksum 0xbda78cdc of external dex file '/system/framework/framework.jar!classes2.dex'` (same on 32-bit)
+- Zygote restarts with new PID every few seconds; no tombstone; no imageless-fallback message in logcat
+- Secondary: netd SIGABRT in BpfHandler::init -> getsockoptTest abort; adsp/cdsp daemons loop (missing firmware); hwservicemanager property denials
+- adb root: `restarting adbd as root` is printed but adbd comes back as shell (service.adb.root reset to 0) - root shell not available
+- uffd GC property names found in libart.so: `ro.dalvik.vm.enable_uffd_gc`, `persist.device_config.runtime_native_boot.{enable_uffd_gc_2,force_disable_uffd_gc,use_uffd_move_ioctl}` - none settable from shell (SELinux), device_config service absent until system_server starts
+
+## Attempt 8 (FAIL)
+- Change: add `ro.dalvik.vm.enable_uffd_gc=false` to /system/build.prop (both ro.debuggable lines stay =1)
+- Method: scripts/att8-rebuild-system-b.sh (overlay + `mkfs.erofs -z lz4hc,level=12`), LABELS_MATCH on all 4925 entries before flashing
+- Image SHA-256: 1e7283625ae8807b5329ec6b0886e41a8d5c76299b285edb1926938710bf8b95 (readback verified)
+- Result: FAIL. Flag loads (`getprop ro.dalvik.vm.enable_uffd_gc`=false), zygote still loops, surfaceflinger still loops, no system_server. Logs: logs/att8-logcat-*.txt, logs/att8-dmesg-*.txt (dmesg denied to shell)
+
+## Attempt 9b (FAIL)
+- Change: delete boot-framework.{art,oat,vdex,fsv_meta} in framework/, arm64/, arm/ (14 entries)
+- Method: scripts/att9b-rebuild-system-b.sh; diff vs previous image = exactly those 14 entries (4925 -> 4911), size guard passed
+- Image SHA-256: f46fd84fc5ede9d2e3a856087372c96951edd3735333b07e777ea17bd4b9a19d (readback verified at 1089531904 bytes)
+- Result: FAIL. ART still loads boot.art, which references the now-missing component: `Error reading named image component header for /system/framework/boot.art ... File /system/framework/arm/boot-framework.vdex does not exist`. New clue: `zygote: Could not reserve sentinel fault page` (same fixed-address mmap class of failure as the image-space error). zygote/surfaceflinger still looping
+
+## Attempt 9c / 9d (FAIL, previous session)
+- 9c: removed all boot* artifacts from framework/, arm64/, arm/ (420 entries). Same zygote loop; `Could not reserve sentinel fault page` and `Failed to mmap at expected address, mapped at 0xdb0b8000 instead of 0x0241c000` (latter verified later to be non-fatal ART warnings).
+- 9d: appended `on early-init / write /sys/fs/selinux/enforce 0` to init.rc. No effect: `getenforce` stayed Enforcing (init's write builtin reports success but does not change selinuxfs values).
+
+## Session 2026-12-16 (attempts ATT10-ATT27, still FAIL but lots of new evidence)
+Current flashed state: system_b = ATT27 image; boot_b = boot-parity.img; vendor_boot_b = vendor_boot_ll8_perm_devkmsg.img (loglevel=8, `printk.devkmsg=on`, ignored `androidboot.selinux=permissive`).
+
+Key findings (all verified on-device):
+1. `printk.devkmsg=on` disables printk ratelimiting for /dev/kmsg: init's full log is finally visible (`Service 'zygote' ... exited with status 1` every ~5s, then init SIGKILLs the pgroup and restarts).
+2. Zygote death is NOT SELinux: `(typepermissive zygote)` compiled into the policy (avc denials show permissive=1) did not help, and a global `setenforce 0` (from a root probe) also left zygote looping. `init`'s own `write /sys/fs/selinux/enforce 0` never takes effect (reason unknown; su shell `setenforce` works).
+3. ART verbose (`-verbose:image,dex,startup,oat` added to init.zygote64(.32).rc) shows the last message before exit(1): the boot image checksum error (`boot-framework.oat` vs `framework.jar!classes2.dex`). `Could not reserve sentinel fault page` is only a WARNING in ART source (not fatal).
+4. `/system/framework/framework.jar` was not 4-byte zipaligned (6 dex entries stored but misaligned) - rebuilt 4096-aligned (`scripts/align-zip.py`, logs/framework-aligned.jar) -> the `Can't mmap dex ... falling back to extracting` warnings disappeared. Still FAIL.
+5. Root execution in Android was achieved for diagnostics: init.rc appends work (`service zdtest /system/bin/sh /data/local/tmp/probe.sh` + `seclabel u:r:su:s0` + `on property:debug.att27.start=1`). Retrigger live with `setprop debug.att27.start 0; setprop debug.att27.start 1`; output at /data/local/tmp/probe.out. Note `seclabel u:r:su:s0` needs init permissive; `su` domain has almost no allow rules.
+6. With a root probe: `odrefresh --force-compile` generates /data boot images (boot.art/oat/vdex, boot-framework-adservices.*) but exits 80 (later 64) WITHOUT boot-framework.*. With those partial /data images present, the 64-bit zygote once got past preload (`end preload`, boot_progress_preload_end) and then died right after the system_server fork attempt (libprocessgroup warnings last).
+7. adbd in Android still runs as shell; TWRP adb shell runs as root (su domain).
+8. init services appended at the end of init.rc are parsed and their property-triggered actions run; a service without seclabel execs /system/bin/sh in the init domain; exec from init to shell/su is refused unless policy-permitted.
+
+Next steps suggested: (a) finish odrefresh (investigate exit codes 64/80, /data/misc/odrefresh metrics as root) so a full matching boot image set exists; or (b) verbose-log the system_server fork child; (c) capture zygote's stderr via a service domain that can actually read /data/local/tmp.
+
+## Session 2026-12-16 part 2 (FINAL TASK, steps 1-2)
+No partition change; probes only (root probe service debug.att27.start=1, script /data/local/tmp/probe.sh, output /data/local/tmp/probe.out).
+- Exit code 80 from odrefresh = `kCompilationSuccess`, 64 = `EX_USAGE` (VERIFIED: art/odrefresh/include/odrefresh/odrefresh.h, ExitCode enum, EX__MAX=78). odrefresh as root succeeds: /data/misc/apexdata/com.android.art/dalvik-cache/arm64 now has boot.art/oat/vdex + boot-framework-adservices.art/oat/vdex.
+- This ART has NO "boot-framework" image name (VERIFIED: `grep -a -o boot-framework...` over /apex/com.android.art/bin/odrefresh and lib64/libart.so returns nothing). /system/framework/boot-framework.* is legacy from the older yingtian ART; the full set for this ART is boot.art + boot-framework-adservices.
+- odsign deletes unsigned /data boot images at the next boot; they are usable only in the boot where odrefresh generated them.
+- In that configuration (images present, SELinux permissive) the 64-bit zygote gets past preload, forks system_server (`Forked child process`, `System server process N has been created`), and `init.svc.zygote=running`; system_server ran (ps showed it). Warnings: `failed write system_server pid to memcg`.
+- Remaining blocker: display. SurfaceFlinger runs but screencap times out; it waits for `android.hardware.graphics.composer@2.1::IComposer/default` (HIDL 2.1) while the vendor only ships the QTI AIDL composer (`vendor.qti.hardware.display.composer-service`, started manually via probe; still no working display). sys.boot_completed empty.
+- Artifacts: logs/step1.out, logs/step2.out, logs/step2-log.txt, logs/step2-dmesg.txt.
+
+## ATT30 (display HAL chain start) - FAIL
+- Change: system_b rebuilt from the flashed ATT27 partition (overlay method); appended to /system/etc/init/hw/init.rc: `on boot: start vendor.qti.hardware.display.allocator-service; start vendor.display.color@1.0-service; start vendor.qti.hardware.display.composer`.
+- Image SHA-256: 3c00b387a0ad1a451ada7f08c680a9cdf0182c6a791a87888f48a3670f264e72 (1110683648 bytes); flashed via dd, readback hash VERIFIED.
+- Rollback: backup/system_b_att27.img (SHA-256 a06cf33e8b2568f447bd7377de70a01713e249a96916675363d25b60ded192ee).
+- Result: FAIL - no lockscreen. Two service names in the rc were wrong (VERIFIED actual names: `vendor.qti.hardware.display.allocator`, `display-color-hal-1-0`; composer's name `vendor.qti.hardware.display.composer` was correct).
+- Probe findings after boot: allocator/color/postproc register fine when started (lshal), but the QTI composer process runs, opens /dev/dri/card1, and never registers any interface with hwservicemanager (main thread futex-waits, HWC uevent thread polls, 2 vndbinder threads). SurfaceFlinger retries HIDL `composer@2.1::IComposer/default` every second (SF binary has 2.1-2.4 and composer3 strings; no composer3 service exists anywhere on the device), is never registered as `SurfaceFlinger` AIDL, and `screencap` still times out. sys.boot_completed empty.
+- Diagnosis: display bring-up is the remaining wall; the vendor composer HAL never publishes its interface, so SF cannot bind. Needs vendor HAL-level debugging or an alternative composer strategy (not a HIDL 2.1 shim yet: the AIDL path exists in SF but no AIDL composer service exists on pipa).
+
+## ATT31 (composer stderr capture + correct HAL starts) - made the failure named
+- Change: system_b (from ATT30 state, overlay method) init.rc append: on boot starts of vendor.qti.hardware.display.allocator, display-color-hal-1-0, vendor.qti.hardware.display.composer + service vendor.qti.hardware.display.composer / override / stdio_to_kmsg.
+- Image SHA-256: 62f7c458d2f8d81c24563a91338e08fc177116166f2d1f724918aec65beeb685 (1110683648 bytes), readback VERIFIED.
+- Rollback: backup/system_b_att30.img (SHA-256 a93c78d9e5da09110fac2214e97298ff7827ef18c8965176cff7e68fd04e8e9c).
+- Result: composer now starts at boot and crashes instead of hanging. VERIFIED from kmsg + tombstone: Could not find 'vendor.display.config@2.0::IDisplayConfig/default' for ctl.interface_start, then signal 11 (SIGSEGV) fault addr 0x0 in sdm::HWCSession::Init()+1336 (null IDisplayConfig deref). init: process with updatable components exited 4 times before boot completed.
+- Named cause: the DisplayConfig HAL server (vendor.display.config@2.0::IDisplayConfig/default) is missing from pipa vendor/system_ext (only client libs exist; no provider binary found by grep over readable binaries). Kernel display side is healthy (96 DRM ioctls all ret=0, DSI-1 connected, msm_dpu on card1).
+- Next: locate/provide the IDisplayConfig server (check composer binary for a server implementation via root read; else it is a proprietary QTI component that must come from the stock pipa vendor).
+
+## ATT32 (investigation: IDisplayConfig provider) - BLOCKED, no local fix
+- Composer binary strings (root read, VERIFIED): only a client reference "IDisplayConfig"; registerAsService hit count 1; no "IDisplayConfig/default" and no version string -> the composer does NOT serve DisplayConfig itself.
+- VINTF (VERIFIED): /vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml declares vendor.display.config@2.0 (line 49); /system/etc/vintf/compatibility_matrix.device.xml requires it (lines 365, 882). No server binary exists anywhere on the device (grep over all bin dirs in vendor/system_ext/system/odm: no match for display.config@2.0).
+- Composer property strings (VERIFIED) contain no DisplayConfig bypass (vendor.display.disable_* options are unrelated).
+- Blocker: the proprietary IDisplayConfig HAL server is absent, and there is no local source for it - it must come from the stock pipa vendor/system image or mengguizzz's released vendor/odm images (neither is present in the workspace), or be compiled from QTI source (no local toolchain).
+
+## Session 2026-12-16 part 3 (ATT33-ATT40)
+
+Environment facts established this session (VERIFIED):
+- fastbootd is unavailable (`fastboot reboot fastboot` -> "Failed to boot into userspace fastboot"). Logical partitions cannot be flashed from bootloader fastboot.
+- After repeated failed boots the bootloader falls to fastboot; `fastboot set_active b` re-arms (usually) one boot attempt.
+- A root adb shell is available by booting the Android boot image in RECOVERY mode (`fastboot reboot recovery`; boot-parity ramdisk has a TWRP-style toolbox: mkfs.erofs, lpdump, readelf, losetup, secilc is in system_b). It was used for all vendor image builds.
+- LP metadata (super) header format decoded: magic@0, version@4, header_size@8, header digest@12 (32B) = SHA-256 of the header with [12:44] zeroed, tables_size@44, tables digest@48 (32B) = SHA-256 of the tables, four 64KB metadata slots at 0x3000/0x13000/0x23000/0x33000. Tools: scripts/lp-edit.py (edit), scripts/lp-extract.py (sparse-aware extraction), scripts/erofs-list.py (erofs walker with LZ4), scripts/symcheck.sh (ELF symbol closure).
+- Pre-flash backups (device dumps, hashes verified against the device-side SHA-256): backup/vendor_b_att32.img 0CA09A7C399D9841242C016DEA60851FAE50BC153615DFCFA6FF44C3DA402469, backup/odm_b_att32.img FCDE7DEBB33EE04575D003CD984878A681C85F8F54C355B29D927632B748622B, backup/super_meta_head_att32.img (first 64MB of super) 3C6FB0C95643D6DA17C6DE1C656F53A94597ED2B326F446CBD80C4FD36602CAF.
+
+### ATT33 (mengguizzz vendor.img from GitHub into resized vendor_b) - FAIL
+- Source: mengguizzz/xiaomi-pipa-mainline-android_ack6.12.x release "Developer" asset vendor.img (623222784 bytes, EROFS, SHA-256 A04751C4FB13F7032978CB1085DDA3BF41D55E37CA0D16337385493B170BCD6A). No odm.img is published in any of his releases.
+- Change: vendor_b resized 599785472 -> 623222784 via LP metadata only (extent relocated from sector 4096 to 14405632; patched metadata slot SHA-256 C1EBE7231456E7038258DFA2638FCECFBFDA81AF44DDA853EA25DA8AA7ED5ED9), image written to super at sector 14405632 and readback-verified (A04751C4...). boot_b/vendor_boot_b unchanged.
+- Result: FAIL - no adb. Mi logo, scrolling panic text, then fastboot. Rollback: original metadata head flashed back via fastboot (`fastboot flash super`, 64MB) and vendor_b restored from backup (readback 0CA09A7C... VERIFIED).
+- Note: menguizzz's vendor does not contain a display.config server either (string search over the whole image).
+
+### ATT34-ATT37 (composer experiments in vendor_b, all FAIL)
+- ATT34: stock pipa composer binary in C2 vendor -> linker error: missing vendor.xiaomi.hardware.displayfeature@1.0.so.
+- ATT35: + that lib (from stock vendor) -> linker error: missing symbol sdm::CoreInterface::SetHDRStatus(int) (C2 libsdmcore is older).
+- ATT36: + stock libsdmcore -> composer runs; crashes in HWCSession::CreatePrimaryDisplay after "Failed to create CoreInterface" (no /dev/dri/card0 exists - DPU is card1 - and SELinux denies hal_graphics_composer_default on /dev/dri/card1).
+- ATT37: C2 composer + stock libdisplayconfig.qti.so -> same SIGSEGV at Init+1336. (Reverted.)
+- Images were built in recovery from the mounted vendor_b (overlay + mkfs.erofs -z lz4hc,level=12), flashed via dd, readback hash verified each time.
+
+### ATT38 (vendor CIL allow with unversioned `device` + card0 symlink rc) - FAIL (bootloop)
+- pstore: secilc "Failed to resolve permission poll" at vendor_sepolicy.cil:21246 -> "Unable to open SELinux policy" -> InitFatalReboot. Lesson: vendor CIL must use mapped names (device_202604); there is no `poll` chr_file permission.
+
+### ATT39 (device_202604, still `poll`) - FAIL (bootloop, same secilc error class)
+
+### ATT40 (validated CIL + /dev/dri/card0 -> card1 symlink) - PARTIAL
+- Change: vendor_sepolicy.cil += `(allow hal_graphics_composer_default device_202604 (chr_file (getattr open read write ioctl map lock append watch)))`; /vendor/etc/init/zz-att40-drm.rc sets `symlink /dev/dri/card1 /dev/dri/card0` on early-init. CIL compile validated BEFORE flashing with the device's own secilc (baseline and modified both rc=0).
+- Image SHA-256: 4FDBF47EE11BC50F24585B14A64F3615FA19783508786659E757656633EE62FA (598126592 bytes, fits vendor_b), readback VERIFIED. Rollback: backup/vendor_b_att40.img (98EF125290062FA82BF77D26505F4C7AEBEB7F2184EF9CA0B01F68129F0A52C9, current content) or backup/vendor_b_att32.img (original).
+- Result: boots to adb (no bootloop). The QTI composer process now stays ALIVE (no more SIGSEGV): opens /dev/dri/card1 and idles (main thread futex wait, HWC uevent thread polls, two vndbinder threads). But it registers NO service: hwservicemanager has no vendor.qti.hardware.display.composer@3.0, no android.hardware.graphics.composer@2.4, no vendor.display.config@2.0, and SF keeps requesting HIDL composer@2.1/default. `service list` shows only the gpu AIDL service; `screencap` times out; zygote still loops. This matches the ATT30 wall (composer publishes nothing), now with the crash removed.
+- Open question: why the composer's main thread never completes Init/publishes its interfaces (it waits on a futex with the DRM fd open; the VINTF manifest declares composer@2.4, IDisplayConfig 2.0, color 1.5, postproc 1.0 but nothing is registered).
