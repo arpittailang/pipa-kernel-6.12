@@ -2,9 +2,11 @@
 
 Bring-up of a Linux 6.12 kernel (Android Common Kernel `android16-6.12-lts`) on the **Xiaomi Pad 6 ("pipa", Qualcomm SM8250 / kona)**, running the C2 Android 17 / HyperOS 4 port ROM on slot B.
 
-**Status: ACTIVE - the kernel boots the tablet to a working Android UI.** Verified working: boot to `sys.boot_completed` (43-62 s), touch, Wi-Fi, GPU rendering (Vulkan), battery/charging data (PD fast charge negotiates 9 V / 3 A), backlight control, Bluetooth adapter. **Not stable yet**: ADSP/sensors (orientation), camera and video, display-stack scattering/stuck frames/flicker, KGSL TTBR0 desync (mitigated). Do not treat this repository as a stable release.
+**Status: INACTIVE (2026-12-17) - development has moved to the 6.18 kernel.**
 
-Current state, flashed images and rollback info: `docs/STATUS.md`.
+Work continues in **[`pipa-kernel-6.18`](https://github.com/arpittailang/pipa-kernel-6.18)**, a fork of menguizzz's [`pipa-mainline-ack6.18`](https://github.com/mengguizzz/pipa-mainline-ack6.18) (branch `android17-6.18-lts`). The target is booting the 6.18 kernel with the Coco HyperOS 4 port that previously ran on this 6.12 bring-up. This repository stays as the frozen 6.12 record: boot log, root causes, patches and flashed images.
+
+Last verified 6.12 state: boots to a working Android UI (43-62 s), touch, Wi-Fi, GPU rendering (Vulkan), battery/charging, backlight, Bluetooth. Open at freeze: ADSP/sensors (orientation), camera/video userspace, display-stack scattering/flicker, KGSL TTBR0 desync (mitigated), Dolby/audio effects, Mi Video encode. Historical state and rollback info: `docs/STATUS.md`.
 
 ## What is here
 

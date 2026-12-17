@@ -671,3 +671,7 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Two failures found and fixed on the way: mkfs.erofs SIGBUS under memory pressure (root probe + drop_caches), and a failed fastboot flash of an empty file left vendor_b zero-length in super metadata -> init fatal reboot -> recovery. Reflashing a valid image restored it; pstore evidence saved in tmp_inspect/crash_*.txt.
 - RESULT (VERIFIED on v6): boots 51 s, display capture R60 G57 B122 (works), lsmod at boot has all 5 modules, /dev/video0=qcom-venus-decoder, video1=qcom-venus-encoder, video2=cam-req-mgr, video3=cam_sync, 13 cam subdevs. Venus firmware now loads (no -2 error).
 - Remaining on v6: text scrambling/CC flicker (composer present errors), sensors (adsprpc port), camera userspace sensor enumeration (0 devices), Dolby/audio effects (DSP), Mi Video encode configure error.
+
+### ATT203 (project moved to the 6.18 kernel) - no device write
+
+- 2026-12-17: development continues in arpittailang/pipa-kernel-6.18, a fork of mengguizzz/pipa-mainline-ack6.18 (branch android17-6.18-lts), targeting a boot of Linux 6.18.68 with the Coco HyperOS 4 port. This repository and its BOOT_LOG are frozen as the 6.12 record; the open 6.12 items above carry over to the 6.18 tracker.
