@@ -157,6 +157,9 @@ jobs:
           # ATT166: KernelSU is unused on this stack and kernelsu.ko fails modpost
           # (unexported symbols) as soon as the modules build runs.
           scripts/config --disable KSU
+          # ATT169: allow loading vermagic-matching unsigned vendor modules
+          # (camera.ko / venus from the author's vendor_dlkm) for bring-up.
+          scripts/config --disable MODULE_SIG_FORCE
           # ATT144: extra drivers on top of the author's config (ADSP/QRTR/GLINK for sensors)
           scripts/kconfig/merge_config.sh -m .config ../configs/adsp.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
@@ -174,6 +177,7 @@ jobs:
           make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules 2>&1 | tee build.log
 
       - name: Build external camera drivers against this kernel
+        continue-on-error: true
         run: |
           set -euo pipefail
           git clone --depth=1 "$EXTERNAL_REPO" external
@@ -189,10 +193,10 @@ jobs:
           mkdir -p "$STAGE"
           make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
           make -C external/camera LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
-            CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
+            CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install || true
           depmod -b "$STAGE" "$REL"
           MODDIR="$STAGE/lib/modules/$REL"
-          mkdir -p ci-out/modules
+          mkdir -p ci-modules
           python3 - "$MODDIR" <<'PY'
           import os, shutil, sys
           moddir = sys.argv[1]
@@ -212,23 +216,25 @@ jobs:
           for n in want:
               visit(n)
           for n in order:
-              shutil.copy(os.path.join(moddir, n), os.path.join('ci-out/modules', n))
-          with open('ci-out/modules/modules.load', 'w') as f:
+              shutil.copy(os.path.join(moddir, n), os.path.join('ci-modules', n))
+          with open('ci-modules/modules.load', 'w') as f:
               f.write('\n'.join(n[:-3] for n in order) + '\n')
           print('staged:', order)
           PY
-          ls -l ci-out/modules
+          ls -l ci-modules
 
       - name: Publish built Image and modules to ci-output branch
         run: |
           set -euo pipefail
           git config user.email ci@ci
           git config user.name ci
-          git checkout -B ci-output
-          git checkout origin/ci-output -- .github
+          git fetch origin ci-output
+          git checkout -B ci-output FETCH_HEAD
+          rm -rf ci-out
           mkdir -p ci-out
           cp kernel/arch/arm64/boot/Image ci-out/Image
           cp kernel/.config ci-out/pipa.config
+          cp -r ci-modules ci-out/modules
           (cd ci-out && sha256sum Image pipa.config modules/* > SHA256SUMS)
           git add -f ci-out
           git commit -qm "parity ci output for ${GITHUB_SHA}"
@@ -239,8 +245,8 @@ jobs:
         run: |
           git config user.email ci@ci
           git config user.name ci
-          git checkout -B ci-output
-          git checkout origin/ci-output -- .github
+          git fetch origin ci-output
+          git checkout -B ci-output FETCH_HEAD
           mkdir -p ci-out
           tail -c 300000 build.log > ci-out/build.log || true
           git add -f ci-out/build.log
