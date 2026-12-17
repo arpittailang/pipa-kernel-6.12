@@ -160,8 +160,10 @@ jobs:
           # ATT169: allow loading vermagic-matching unsigned vendor modules
           # (camera.ko / venus from the author's vendor_dlkm) for bring-up.
           scripts/config --disable MODULE_SIG_FORCE
-          # ATT144: extra drivers on top of the author's config (ADSP/QRTR/GLINK for sensors)
-          scripts/kconfig/merge_config.sh -m .config ../configs/adsp.fragment
+          # ATT177: ADSP/QRTR/GLINK fragment temporarily disabled - parity builds
+          # with it show a black screen (DSI/GPU composition) while the release
+          # kernel displays fine. Re-enable once the display regression is isolated.
+          # scripts/kconfig/merge_config.sh -m .config ../configs/adsp.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
 
       - name: Rust availability probe (fail fast if CONFIG_RUST was dropped)
