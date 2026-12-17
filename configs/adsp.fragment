@@ -1,0 +1,8 @@
+# ATT144: ADSP remoteproc + QMI transports for the sensors/SSC stack.
+# Merged on top of the parity config in parity-build (and via pipa.fragment in ack-build).
+CONFIG_QCOM_Q6V5_ADSP=y
+CONFIG_QCOM_SYSMON=y
+CONFIG_QRTR=y
+CONFIG_QRTR_SMD=y
+CONFIG_RPMSG_QCOM_GLINK_SMEM=y
+CONFIG_RPMSG_QCOM_SMD=y

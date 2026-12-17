@@ -13,6 +13,8 @@ name: parity-build
 # a rebuilt vendor_dlkm.img, SHA256SUMS and the mkbootimg command used.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       upstream_sha:
@@ -55,6 +57,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    permissions:
+      contents: write
     env:
       UPSTREAM_REPO: mengguizzz/xiaomi-pipa-mainline-android_ack6.12.x
       EXTERNAL_REPO: https://github.com/mengguizzz/xiaomi-pipa-external-drivers-ack6.12.x
@@ -66,7 +70,7 @@ jobs:
       - name: Fetch upstream baseline
         run: |
           git clone --filter=blob:none "https://github.com/${UPSTREAM_REPO}" kernel
-          git -C kernel checkout ${{ inputs.upstream_sha }}
+          git -C kernel checkout ${{ inputs.upstream_sha || 'dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0' }}
           git -C kernel rev-parse HEAD
 
       - name: Apply qseecom keymaster dump patch
@@ -144,6 +148,8 @@ jobs:
           if [ "${{ inputs.debug_kgsl_capture }}" = "true" ]; then
             scripts/config --set-val QCOM_KGSL_FAULT_CAPTURE y
           fi
+          # ATT144: extra drivers on top of the author's config (ADSP/QRTR/GLINK for sensors)
+          scripts/kconfig/merge_config.sh -m .config ../configs/adsp.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
 
       - name: Rust availability probe (fail fast if CONFIG_RUST was dropped)
@@ -160,6 +166,21 @@ jobs:
           else
             make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image
           fi
+
+      - name: Publish built Image to ci-output branch
+        run: |
+          set -euo pipefail
+          git config user.email ci@ci
+          git config user.name ci
+          git checkout -B ci-output
+          rm -rf ci-out
+          mkdir -p ci-out
+          cp kernel/arch/arm64/boot/Image ci-out/Image
+          cp kernel/.config ci-out/pipa.config
+          (cd ci-out && sha256sum Image pipa.config > SHA256SUMS)
+          git add -f ci-out
+          git commit -qm "parity ci output for ${GITHUB_SHA}"
+          git push -f origin ci-output
 
       - name: Build external camera drivers against this kernel
         if: inputs.vendor_dlkm_size_mb != ''
@@ -213,6 +234,7 @@ jobs:
           echo "vendor_dlkm.img: $(stat -c %s vendor_dlkm.img) bytes"
 
       - name: Fetch reference release assets
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           mkdir -p ref
@@ -225,11 +247,13 @@ jobs:
                             "${{ inputs.vendor_boot_asset_sha256 }}" ref/vendor_boot.img | sha256sum -c -
 
       - name: Patch vendor_boot fstab (drop vendor_dlkm first-stage mount)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           python3 scripts/patch_vendor_boot_fstab.py ref/vendor_boot.img vendor_boot_patched.img
 
       - name: Repack boot.img with only the kernel replaced
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           git clone -q https://android.googlesource.com/platform/system/tools/mkbootimg mkboot
@@ -259,6 +283,7 @@ jobs:
           test "$(sha256sum < ref_unpacked/ramdisk)" = "$(sha256sum < new_unpacked/ramdisk)"
 
       - name: Checksums
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           cp kernel/.config pipa.config
@@ -268,6 +293,7 @@ jobs:
           cat SHA256SUMS
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: parity-artifacts
           path: |
