@@ -79,6 +79,12 @@ jobs:
           git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches/0004-kgsl-skip-blocked-perfctr-sram-init.patch"
           git -C kernel diff --stat
 
+      - name: Apply touch-resume firmware fallback patch
+        run: |
+          set -euo pipefail
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches/0005-nt36xxx-tolerate-missing-firmware-at-resume.patch"
+          git -C kernel diff --stat
+
       - name: Apply qseecom keymaster dump patch
         if: inputs.debug_qseecom_dump == 'true'
         run: |
@@ -91,13 +97,6 @@ jobs:
         run: |
           set -euo pipefail
           git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0002-kgsl-fault-capture.patch"
-          git -C kernel diff --stat
-
-      - name: Apply touch-resume firmware fallback patch
-        if: inputs.debug_touch_resume == 'true'
-        run: |
-          set -euo pipefail
-          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches-debug/0003-nt36xxx-tolerate-missing-firmware-at-resume.patch"
           git -C kernel diff --stat
 
       - name: Normalise executable bits (upstream upload lost them)

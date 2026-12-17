@@ -572,3 +572,16 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Change: patches/0004-kgsl-skip-blocked-perfctr-sram-init.patch (50 insertions over 4 files, no CONFIG gate, no logging, predicate over the core protect table) applied to every build. The hbb patch (0003) is NOT applied in this build (the working kernel runs bank bit 0; its benefit is unproven). adsp fragment stays disabled. ccache added to the workflow (no binary change).
 - Predicted result: CI kernel boots; screencap has real content (display works); dmesg has no "CP | Protected mode error", no "GPU hang detected", no "gpu fault"; venus/camera/videocc modules load (sig enforcement off).
 - Falsification: display still black, or CP protected-write / gpu fault lines still appear, or the protect predicate returns false on the real table (no skip, faults unchanged).
+
+### ATT179 (isolation test: ADSP fragment exonerated as black-screen cause) - boot_b written (rolled back)
+
+- Hypothesis: the adsp.fragment config (ADSP/QRTR/GLINK) causes the parity black display (evidence: black appeared in the parity family which included it).
+- Test: flashed the ci-output build for 0450ce5 (run 35: NO adsp fragment, NO SRAM fix, hbb patch not part of it) - boot_completed after 54 s.
+- Result (VERIFIED): capture avg R0 G0 B0 - still black. CP error storm present without the SRAM skip: 32 "CP | Protected mode error WRITE addr=50e", 32 "GPU hang detected", 46 "gpu fault" (systemui GL ctx status 00800005). Hypothesis FALSIFIED for the adsp fragment.
+- Consequence: the only remaining difference to the working ATT85 kernel in this class is the SRAM-init skip (plus the touch-resume patch). This strengthens ATT178's CP-hang hypothesis. Rolled boot_b back to out/boot_b_att85_full.img (boot_completed=1, VERIFIED).
+
+### ATT178 RESULT (VERIFIED) + ATT185 (touch-resume promoted)
+
+- ATT178 hypothesis VERIFIED on device: CI Image 62E3CD65 (bb10e25, modules+config hash-verified against ci-output SHA256SUMS) repacked into boot_b over the ATT85 ramdisk (out/rebuilt/boot_b_att178.img). Boot 50 s, capture avg R59 G56 B122 (real content, display works). Kernel counters (probe dmesg): CP protected-mode errors 0 (was 32), GPU hang 0 (was 32), gpu fault 0 (was 46), ptbase mismatch 0. venus-core/venus-dec/venus-enc/videocc-sm8250/camera insmod all rc=0; /dev/video0-1, media0-1, 13 v4l-subdevs; venus probe fails later on missing venus.mdt firmware (error -2, then -22) because it lives only in /vendor/firmware_mnt/image; camera provider runs (pid) with 0 camera devices (sensor enumeration pending).
+- The kernel is kept flashed as the new working boot (slot B).
+- ATT185 (touch): the ATT178 build lacked the touch-resume fix, so touch died after the first blank (known ATT75 root cause). The nt36xxx patch is promoted from patches-debug to patches/0005 and applied unconditionally (workflow edit); tablet rebooted to restore touch in the meantime.

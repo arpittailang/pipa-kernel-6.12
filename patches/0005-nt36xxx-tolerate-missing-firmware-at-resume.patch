@@ -1,0 +1,67 @@
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+index 4efa253..5a95dbf 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+@@ -30,6 +30,9 @@
+ #define DEFAULT_DEBUG_FW_NAME     "novatek_debug_fw.bin"
+ static ktime_t start, end;
+ const struct firmware *fw_entry = NULL;
++/* Last successfully validated firmware image, kept for post-root-switch loads */
++static u8 *fw_cache;
++static size_t fw_cache_size;
+ static size_t fw_need_write_size = 0;
+ static uint8_t *fwbuf = NULL;
+ 
+@@ -302,7 +305,11 @@ return:
+ static void update_firmware_release(void)
+ {
+ 	if (fw_entry) {
+-		release_firmware(fw_entry);
++		/* The cached image outlives the request that produced it */
++		if (fw_cache && fw_entry->data == fw_cache)
++			kfree((void *)fw_entry);
++		else
++			release_firmware(fw_entry);
+ 	}
+ 
+ 	fw_entry = NULL;
+@@ -328,6 +335,26 @@ static int32_t update_firmware_request(const char *filename)
+ 		NVT_LOG("filename is %s\n", filename);
+ 
+ 		ret = request_firmware(&fw_entry, filename, &ts->client->dev);
++		if (ret) {
++			/*
++			 * The firmware file is only guaranteed to be present at
++			 * probe time (e.g. from the boot ramdisk). After the
++			 * first root switch it may be gone, so fall back to the
++			 * image cached from an earlier successful load instead
++			 * of leaving the controller without firmware on resume.
++			 */
++			if (fw_cache) {
++				struct firmware *cached;
++
++				cached = kzalloc(sizeof(*cached), GFP_KERNEL);
++				if (cached) {
++					cached->data = fw_cache;
++					cached->size = fw_cache_size;
++					fw_entry = cached;
++					ret = 0;
++				}
++			}
++		}
+ 		if (ret) {
+ 			NVT_ERR("firmware load failed, ret=%d\n", ret);
+ 			goto request_fail;
+@@ -354,6 +381,12 @@ static int32_t update_firmware_request(const char *filename)
+ 			NVT_ERR("bin header parser failed\n");
+ 			goto invalid;
+ 		} else {
++			if (!fw_cache) {
++				fw_cache = kmemdup(fw_entry->data, fw_entry->size,
++						GFP_KERNEL);
++				if (fw_cache)
++					fw_cache_size = fw_entry->size;
++			}
+ 			break;
+ 		}
+ 
