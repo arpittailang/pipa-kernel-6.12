@@ -1,0 +1,24 @@
+﻿diff --git a/drivers/gpu/msm/adreno_a6xx.c b/drivers/gpu/msm/adreno_a6xx.c
+index ca3cb71..6e4324c 100644
+--- a/drivers/gpu/msm/adreno_a6xx.c
++++ b/drivers/gpu/msm/adreno_a6xx.c
+@@ -191,6 +191,19 @@ int a6xx_init(struct adreno_device *adreno_dev)
+ 
+ 	adreno_dev->highest_bank_bit = a6xx_core->highest_bank_bit;
+ 
++	/*
++	 * ATT167: the a6xx core table carries no highest-bank-bit in this tree,
++	 * so read it from the GPU node (sm8250 pipa: 16). Without it a6xx_start
++	 * programs the RB/TPL1/SP/UCHE swizzle registers with bank bit 0.
++	 */
++	if (adreno_dev->dev.dev->of_node) {
++		u32 hbb;
++
++		if (!of_property_read_u32(adreno_dev->dev.dev->of_node,
++				"qcom,highest-bank-bit", &hbb))
++			adreno_dev->highest_bank_bit = hbb;
++	}
++
+ 	adreno_dev->gmu_hub_clk_freq = freq ? freq : 150000000;
+ 
+ 	adreno_dev->cooperative_reset = ADRENO_FEATURE(adreno_dev,

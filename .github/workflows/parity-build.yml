@@ -73,6 +73,12 @@ jobs:
           git -C kernel checkout ${{ inputs.upstream_sha || 'dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0' }}
           git -C kernel rev-parse HEAD
 
+      - name: Apply KGSL highest-bank-bit fix
+        run: |
+          set -euo pipefail
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches/0003-kgsl-highest-bank-bit-from-dt.patch"
+          git -C kernel diff --stat
+
       - name: Apply qseecom keymaster dump patch
         if: inputs.debug_qseecom_dump == 'true'
         run: |
