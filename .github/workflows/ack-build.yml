@@ -1,4 +1,4 @@
-﻿name: ack-build
+name: ack-build
 on:
   workflow_dispatch:
     inputs:
@@ -112,7 +112,7 @@ jobs:
           cp out/SHA256SUMS ci-out/SHA256SUMS
           git add -f ci-out
           git commit -qm "ci output for ${GITHUB_SHA}"
-          git push -f origin ci-output
+          git push -f origin ci-output-ack
 
   package-kernel-only:
     if: github.event_name == 'workflow_dispatch'
