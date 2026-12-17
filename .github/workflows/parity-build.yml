@@ -191,7 +191,7 @@ jobs:
           STAGE="$PWD/stage-ci"
           rm -rf "$STAGE"
           mkdir -p "$STAGE"
-          make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
+          make -C kernel LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
           make -C external/camera LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install || true
           depmod -b "$STAGE" "$REL"
@@ -261,7 +261,7 @@ jobs:
           STAGE="$PWD/stage"
           rm -rf "$STAGE" root vendor_dlkm.img
           mkdir -p "$STAGE"
-          make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
+          make -C kernel LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
           make -C external/camera LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
           depmod -b "$STAGE" "$REL"
