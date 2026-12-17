@@ -1,47 +1,73 @@
-# PIPA port - current status
+# PIPA 6.12 PORT - STATUS REPORT (2026-12-17)
 
-Updated: 2026-12-17 (device RTC is wrong; treat dates as relative)
-Device: Xiaomi Pad 6 (pipa) tablet, slot B, C2 Android 17 system (HyperOS 4 port).
-Kernel: 6.12.119-android16 ACK-based port in this repo.
+Xiaomi Pad 6 (pipa) running HyperOS 4 / Android 17 userspace on an ACK 6.12 kernel.
+Kernel repo: arpittailang/pipa-kernel-6.12 (this repo). Full history: docs/BOOT_LOG.md.
 
-## Flashed stack (as of this file)
+## Working
 
-| Partition | Content | SHA-256 (image) |
-|---|---|---|
-| boot_b | working debug kernel + ramdisk (out/boot_b_att85_full.img) | 38B25B6057F58BFE68422FA71B1A602CD6CDB72568A26872914D1F9A0253C564 |
-| vendor_boot_b | console fix: console=tty0 removed (out/vendor_boot_b_notty0.img) | C3735A9B20A006DC0DC4173CCA39D0656D87DBA104AC27E5E9251BE2AD562D21 |
-| vendor_b | loop fixes + pen/keyboard bake + debug probe (out/vendor_att146.img) | 654E565E31E449DC7331AB1BD33F1EDB5F4ED7885332A1555BED2EAC08DF73E0 |
+- Boot on the release kernel (boot_b), ~53-60 s, stable daily use.
+- Display/touch/rotation engine (manual rotation verified), DSI/DSC config clean.
+- Wi-Fi (ath11k embedded firmware), Bluetooth ON, USB adb/fastboot/fastbootd.
+- Battery readings via the health HAL fix; vendor write path fixed (see BOOT_LOG).
+- Flash/rollback workflow: slot B only, backups + SHA-256, verified readback.
 
-Rollback sources: backup/att57/{boot_b,vendor_boot_b,vendor_b}.img (workspace), and the out/*.img files above.
-Flash path: fastboot (bootloader) for physical partitions; fastbootd (`adb reboot fastboot`) for logical ones (vendor_b etc.).
+## Open issues (severity / status)
 
-## What was fixed
+1. UI scattering, shaking text, random artifacts (HIGH) - OPEN
+   Composer presents intermittently fail (presentOrValidate errors), KGSL context-switch
+   capture showed TTBR0 mismatches - later shown to be a racy observation, not a real desync.
+   Settings ANRs trace to RenderThread blocked in ioctl_kgsl_cmdstream_waittimestampevent
+   (GPU not retiring timestamps). Root cause still open.
+2. Black screen on every parity build (HIGH) - IN PROGRESS
+   CI-built kernels boot (adb fine, boot_completed=1) but compose black frames (screencap
+   all-zero while display is ON, DSI PLL(0) lock failed). The release kernel displays fine.
+   The GPU bank-bit patch was A/B tested and exonerated (pre-hbb build is black too).
+   Experiment running: parity build without the ADSP config fragment (run 34, 7c73c2e).
+   If still black: rebuild from the release source commit 5cfb321e.
+3. Control Center not touchable (HIGH) - ROOT-CAUSED, blocked
+   When the CC opens, SystemUI gives the NotificationShade window an explicit EMPTY
+   touchable region (mTouchableInsets=REGION, SkRegion()) - wifi/tiles can never be tapped.
+   Notification shade (middle swipe) is touchable. Classic-style workaround is force-
+   rewritten (use_control_panel=1 enforced). Needs a SystemUI-side (closed source) fix.
+4. No blur / "glass effect" (MEDIUM) - NOT FIXABLE at present
+   SystemUI never requests blur (backgroundBlurRadius=0 on all layers); the QTI composer
+   cannot compose blur. Fallback applied: settings global disable_window_blurs=1.
+5. Auto-rotate/orientation (HIGH) - BLOCKED on sensors
+   Display rotates fine when set manually; there are no sensors to drive auto-rotate.
+6. Sensors (HIGH) - BLOCKED, major port
+   ADSP can be brought up (embedded firmware in ramdisk -> remoteproc running,
+   /dev/fastrpc-adsp exists). But HyperOS4 vendor libadsprpc.so speaks the downstream
+   ABI; the mainline fastrpc driver answers ENOTTY. The downstream driver source was
+   located (MiCode/Xiaomi_Kernel_OpenSource pipa-t-oss drivers/char/adsprpc.c, 4949 lines)
+   and depends on legacy ion, subsystem_restart, service-locator, msm_dma_iommu_mapping.
+   Porting it is a multi-session kernel project.
+7. Camera (MEDIUM) - PARTIAL PROGRESS
+   menguizzz camera.ko + CI venus modules load cleanly (sig enforcement disabled);
+   Spectra initializes, /dev/video0-1, media0-1, 13 subdevs, provider runs.
+   dumpsys media.camera: 0 devices - the sensor/userspace layer is not complete.
+8. Mi Video / video playback (MEDIUM) - OPEN
+   Mi Video crashed (SIGSEGV in Adreno GL driver memcpy during HWUI draw) and ANR'd.
+   venus-core/dec/enc modules now load; playback untested on a displaying kernel.
+9. Dolby / miui.misound crash (LOW) - OPEN
+   AudioEffect init fails (ec7178ec-... error -3), audio_hw_socket connection refused.
+10. GPU timestamp stalls / adreno crashes (HIGH) - OPEN, folded into #1.
+    The highest-bank-bit DT property (16) is not parsed by the driver; the working kernel
+    effectively runs bank bit 0. The fix patch was built but its benefit is unproven -
+    to be re-evaluated after the black-screen regression is solved.
 
-- Kernel console text on the panel after the MI logo (console=tty0 removed from vendor_boot). Boot to sys.boot_completed: 78.9 s -> 43-62 s.
-- Battery/charging data in the framework: mainline fuel-gauge sysfs nodes labeled in vendor policy (dumpsys battery: present, level, Charging, Good, PD 9V/3A fast charge works).
-- Backlight control by the composer (sysfs_leds label + write allow + ueventd modes) - the "screen goes black and stays black" class.
-- Vendor write path: fastbootd can flash logical partitions; erofs rebuild pipeline proven bootable (fsck.erofs extract -> mkfs.erofs --all-root --mount-point=/vendor --file-contexts=... -z lz4hc,level=12).
-- Pen/keyboard files and boot-policy service baked into vendor (IDC/keylayout files, touch_cmd/xiaomi-pen, pipa-boot-bake service stops the competing refresh loops and keeps the MIUI panel pin released).
-- Charging sound re-enabled via settings (charging_sounds_enabled=1).
+## Kernel/CI pipeline
 
-## Open issues
+- CI builds Image + modules from mengguizzz's ack6.12 tree (dc423ac default) with the
+  release IKCONFIG config, publishes Image and selected signed modules to the ci-output
+  branch. KernelSU disabled (modpost), module signature enforcement currently disabled
+  for bring-up, external camera driver build still fails (asm/compiler.h) and is
+  tolerated; the author's prebuilt camera.ko is used instead.
+- Latest good ci-output: 59782595 (run 33) - displayed black; module loading verified.
 
-- ADSP / sensors / orientation: work in progress via mainline Q6V5_ADSP + QRTR/GLINK in the kernel CI. See BOOT_LOG ATT137-142.
-- Display scattering / stuck frames / flicker: composer `presentOrValidateDisplay presentFence:-1` during transitions; Coco composer binary swap failed (black screen, rolled back). KGSL TTBR0 desync persists (mitigated, no faults).
-- Camera/video: camera techpack and venus drivers absent in 6.12 (see docs/COCO_419_VS_612.md).
-- Charge-thermal v1.3 KSU module: cannot work under 6.12 (no "battery" cooling device, no usbpd node) unless downstream-compatible nodes are added.
+## Next steps
 
-## Working aids
-
-- Root probe (in vendor_att117+): `adb shell setprop debug.att93.start 1` runs /data/local/tmp/att93-probe.sh as uid 0 (u:r:su:s0). Edit that script for on-demand root commands; output files under /data/local/tmp.
-- Wi-Fi adb: `adb connect 192.168.1.58:5555` while `service.adb.tcp.port=5555` survives (it does NOT survive a reboot).
-- Recovery mode gives a root adb shell (su domain, permissive) for verification work; /data is not mounted there, but dm partitions can be mounted read-only.
-- Kernel helpers: scripts/repack-boot.py (kernel-only boot image repack, byte-exact round trip) and scripts/extract-kernel.py.
-
-## Kernel CI
-
-Repo: arpittailang/pipa-kernel-6.12. Workflow ack-build triggers on push to main.
-Because `gh` is unavailable on the build host, the workflow publishes the built Image + config to the `ci-output` branch (ci-out/Image, ci-out/pipa.config, ci-out/SHA256SUMS) - fetch with plain git.
-Config pipeline: gki_defconfig -> merge parity.config -> merge pipa.fragment -> olddefconfig (parity base is required: gki+fragment alone lacks the pipa hw stack).
-Last successful ci-output: a973842 (build 2, for 9f86fdb) - NOT bootable (missing parity base).
-Build 4 (80c7d76) was pending when this file was written; check `git ls-remote origin ci-output`.
+1. Finish the black-screen isolation (run 34; then release-commit rebuild if needed).
+2. Re-verify camera enumeration and venus playback on a displaying kernel.
+3. Control center: look for a MIUI-side setting/overlay that changes the shade touch
+   region; otherwise accept as closed-source limitation.
+4. Sensors: scope the downstream adsprpc port (driver + ion/dma-buf adapters).
