@@ -542,6 +542,11 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Verdict: the ROM needs no rebuild. The Coco vendor is structurally identical to ours (same 3 modules, same HAL set, same init files) and the 4.19 boot ramdisk has zero .ko files - every vendor driver was built into the monolithic 4.19 kernel.
 - 4.19-only drivers missing in 6.12: camera techpack (TECHPACK_CAMERA_XIAOMI_TABLET), MSM_CVP_V4L2/VIDC, SENSORS_SSC + SLIMBUS_MSM_NGD, QPNP_SMB5/FG_GEN4/PD_POLICY_MANAGER/DS28E16 battery auth, NT36532 touch family, MSM_PIL/CDSP loader. Mapped to symptoms in the doc.
 
+### ATT143 (CI wait paused after three empty checks) - no write
+
+- ci-output stayed at a973842 across three 15-minute checks; builds for 80c7d76 (parity base + gate overrides) and c59acea (README) have not published. `gh` is unavailable on this host, so the Actions run status cannot be read locally - check the workflow runs on GitHub.
+- Everything for the next boot test is already prepared: configs/pipa.fragment carries the ADSP/QRTR/GLINK additions and the gate overrides; scripts/repack-boot.py reproduces the current boot image byte-exactly; rollback is out/boot_b_att85_full.img and backup/att57/*. The next session should re-check `git ls-remote origin ci-output` before repacking boot_b.
+
 ### ATT108 (full-tablet sweep: Settings tour, crash-loop census, feature matrix) - no write
 
 - Full report: docs/BUG_SWEEP.md. Settings tour: 29/30 standard pages open (Status: ok, no Settings crash); only android.settings.DATA_USAGE_SETTINGS does not resolve (activity exists - intent-filter difference).
