@@ -177,7 +177,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth=1 "$EXTERNAL_REPO" external
-          make -C kernel M="$PWD/external/camera" modules \
+          make -C kernel LLVM=1 M="$PWD/external/camera" modules \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera
 
       - name: Stage camera and media modules for ci-output
@@ -188,7 +188,7 @@ jobs:
           rm -rf "$STAGE"
           mkdir -p "$STAGE"
           make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
-          make -C external/camera INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
+          make -C external/camera LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
           depmod -b "$STAGE" "$REL"
           MODDIR="$STAGE/lib/modules/$REL"
@@ -225,6 +225,7 @@ jobs:
           git config user.email ci@ci
           git config user.name ci
           git checkout -B ci-output
+          git checkout origin/ci-output -- .github
           mkdir -p ci-out
           cp kernel/arch/arm64/boot/Image ci-out/Image
           cp kernel/.config ci-out/pipa.config
@@ -239,6 +240,7 @@ jobs:
           git config user.email ci@ci
           git config user.name ci
           git checkout -B ci-output
+          git checkout origin/ci-output -- .github
           mkdir -p ci-out
           tail -c 300000 build.log > ci-out/build.log || true
           git add -f ci-out/build.log
@@ -254,7 +256,7 @@ jobs:
           rm -rf "$STAGE" root vendor_dlkm.img
           mkdir -p "$STAGE"
           make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
-          make -C external/camera INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
+          make -C external/camera LLVM=1 INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
           depmod -b "$STAGE" "$REL"
           MODDIR="$STAGE/lib/modules/$REL"
