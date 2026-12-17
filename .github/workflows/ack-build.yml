@@ -21,6 +21,8 @@ jobs:
   build-ack:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Fetch pinned ACK (2b5d34ceceb6, android16-6.12-lts)
@@ -96,6 +98,20 @@ jobs:
         with:
           name: ack-pipa-image
           path: out/
+      - name: Publish built Image to ci-output branch
+        run: |
+          set -euo pipefail
+          git config user.email ci@ci
+          git config user.name ci
+          git checkout -B ci-output
+          rm -rf ci-out
+          mkdir -p ci-out
+          cp out/Image ci-out/Image
+          cp out/pipa.config ci-out/pipa.config
+          cp out/SHA256SUMS ci-out/SHA256SUMS
+          git add -f ci-out
+          git commit -qm "ci output for ${GITHUB_SHA}"
+          git push -f origin ci-output
 
   package-kernel-only:
     if: github.event_name == 'workflow_dispatch'
