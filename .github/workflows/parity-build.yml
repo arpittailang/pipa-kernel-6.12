@@ -200,9 +200,10 @@ jobs:
           python3 - "$MODDIR" <<'PY'
           import os, shutil, sys
           moddir = sys.argv[1]
-          dep = {}
+          dep, path = {}, {}
           for line in open(os.path.join(moddir, 'modules.dep')):
               lhs, rhs = line.strip().split(':', 1)
+              path[os.path.basename(lhs)] = lhs
               dep[os.path.basename(lhs)] = [os.path.basename(x) for x in rhs.split() if x]
           want = ['camera.ko', 'venus-core.ko', 'venus-dec.ko', 'venus-enc.ko', 'videocc-sm8250.ko']
           order, seen = [], set()
@@ -216,7 +217,7 @@ jobs:
           for n in want:
               visit(n)
           for n in order:
-              shutil.copy(os.path.join(moddir, n), os.path.join('ci-modules', n))
+              shutil.copy(os.path.join(moddir, path[n]), os.path.join('ci-modules', n))
           with open('ci-modules/modules.load', 'w') as f:
               f.write('\n'.join(n[:-3] for n in order) + '\n')
           print('staged:', order)
