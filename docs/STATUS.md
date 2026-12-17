@@ -1,7 +1,15 @@
-# PIPA 6.12 PORT - STATUS REPORT (2026-12-17)
+# PIPA 6.12 PORT - STATUS REPORT (2026-12-17, updated after v6 bring-up)
 
 Xiaomi Pad 6 (pipa) running HyperOS 4 / Android 17 userspace on an ACK 6.12 kernel.
 Kernel repo: arpittailang/pipa-kernel-6.12 (this repo). Full history: docs/BOOT_LOG.md.
+
+## Latest milestone (v6 ROM, VERIFIED on device)
+
+- v6 vendor image boots (51 s) with display working and the media stack auto-loaded:
+  venus decoder/encoder (/dev/video0-1), camera core (video2-3, 13 subdevs),
+  camera.ko + venus modules loaded at boot by pipa-boot-bake.
+- Kernel (build 37, e99a3fa): CP-hang fix verified - 0 protected-mode errors, 0 GPU
+  hangs, 0 GPU faults (previously 32/32/46 per boot), touch survives screen blanks.
 
 ## Working
 

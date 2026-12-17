@@ -564,6 +564,85 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Candidate next fixes before kernel work (all vendor-side, flashable via fastbootd): add vendor.display.color@1.5 to /vendor/etc/vintf/manifest.xml; stop or fix the hvdcp_opti crash loop; consider disabling qrtr-ns until ADSP works.
 
 
+### ATT156 (session recovery: kernel reboot-loop root-caused from pstore; rollback) - boot_b write
+
+- Recovered the lost session (ses_d7f4c81c9ffezyT7NKuUpAAypJ). End state had the parity ADSP kernel + ADSP-firmware-embedded ramdisk flashed, UI black, no rollback completed.
+- Live state at recovery: adb up, sys.boot_completed empty, mCurrentFocus=null, display ON 1800x2880, device then REBOOTED by itself (uptime reset) - i.e. a reboot loop, not just a slow boot.
+- Pstore (console-ramoops + pmsg) from the previous boot, read via the att93 root probe, gives the exact loop: /vendor/bin/hw/android.hardware.audio.service SIGSEGVs in libacdbloader.so (acdb_loader_deallocate_ACDB) <- sound_trigger.primary.kona.so platform_stdev_init; audioserver dies repeatedly -> AudioService blocks the system_server main thread 66 s in AudioSystem.muteMicrophone -> Watchdog kills system_server -> kernel restarts.
+- ADSP progress confirmed on that boot (the embedded-firmware ramdisk works): remoteproc2 adsp = running, /dev/fastrpc-adsp exists. But sscrpcd/adsprpcd still fail open_device_node (errno 2): vendor sensor userspace expects the downstream adsprpc node names/ABI, the kernel provides mainline fastrpc. Sensors therefore still blocked even with ADSP up.
+- Rollback: boot_b reflashed with out/boot_b_att85_full.img (fastboot), boot_completed=1 in 60 s (VERIFIED). Vendor_b unchanged (vendor_att146). Tablet is usable again.
+- Lesson: any future ADSP kernel flash must also neutralise the audio-HAL SIGSEGV crash loop (sound trigger init), or the watchdog reboots the device before boot completes.
+
+### ATT156b-158 (ADSP/fastrpc ABI proven incompatible; camera modules plan) - no partition write
+
+- Recovered state: after ATT156 rollback the tablet boots the ATT85 kernel (60 s). The lost session's ADSP-firmware-embedded kernel was rolled back.
+- ADSP bring-up on the parity ADSP kernel WORKS: remoteproc2 adsp = running, /dev/fastrpc-adsp created (mainline fastrpc, mode 600 root:root), glink-edge fastrpc channels probe, 3 compute-cb iommu groups.
+- Downstream vendor userspace (/vendor/lib64/libadsprpc.so from HyperOS4) opens /dev/adsprpc-smd, /dev/adsprpc-smd-secure (intended labels: vendor_qdsp_device, vendor_xdsp_device). Symlinking adsprpc-smd -> fastrpc-adsp + chmod 666 + chcon vendor_qdsp_device gets the daemons past open, but every ioctl fails with ENOTTY "Inappropriate ioctl for device": the mainline fastrpc ABI does not match the downstream lib. VERDICT: sensors need the downstream adsprpc driver ported into the 6.12 kernel; the mainline driver cannot serve the vendor sensor stack.
+- menguizzz vendor_dlkm modules (camera.ko 37 MB, venus-core/dec/enc.ko, videocc-sm8250.ko) extracted in tmp_inspect/mz_dlkm: vermagic matches our running kernel exactly (6.12.119-android16-6-g3a452cfdd7ca-ab2026120101-4k SMP preempt mod_unload aarch64), deps: venus-dec/enc -> venus-core. Backed up + hashed in backup/att158 (camera 128E8BE0, venus-core 506585FB, venus-dec 043391C5, venus-enc 25451FE2, videocc D39ACC94).
+- insmod of all five via the att93 root probe: rejected by module signature enforcement (CONFIG_MODULE_SIG_FORCE=y, "Loading of module with unavailable key is rejected") - his modules are signed with his key, our kernel trusts only OUR key (MODULE_SIG_KEY_B64).
+- Fix path: parity-build workflow extended (tmp_repo commit 261e1fc, pushed) so every push build compiles the external camera drivers (mengguizzz/xiaomi-pipa-external-drivers-ack6.12.x) and publishes camera.ko + venus*.ko + videocc-sm8250.ko (plus transitive deps, signed with OUR key) to ci-output/modules/ next to the Image. Flashing that kernel and loading the matching modules is fully reversible (rmmod).
+
+### ATT159-160 (orientation/QS/glass triage on the ATT85 stack) - settings write only
+
+- Orientation: manual rotation VERIFIED working (user_rotation 1/3 moves the display to rotation 1/3). Auto-rotate is impossible only because there are no sensors (ADSP/fastrpc chain, see ATT156b). Nothing else to fix in the display path.
+- Glass effect: SurfaceFlinger reports backgroundBlurRadius=0 on every layer - SystemUI never requests blur, so the shade is 0.7-alpha transparency without blur. sf supports_background_blur prop is 1 but the QTI composer does not compose blur. Applied the system fallback `settings put global disable_window_blurs 1` (reversible) so scrims go solid instead of broken glass.
+- QS tiles: expanded shade accessibility tree contains only containers (control_center_container/content_container empty, msg_header at [936,0][1735,300]) - no tile nodes. miui.systemui.plugin is installed but has no process record; SystemUI restart (pid 9619) shows no plugin/dex errors. screencap still returns an all-black 1800x2880 frame (avg luminance 0.0), so the visible UI cannot be captured for evidence. Needs user-visible confirmation to go further.
+
+### ATT162-165 (QS/CC touch bug root-caused; blur; color pipeline; KGSL evidence) - settings writes only
+
+- SCREENCAP LESSON: black captures were taken while the display was OFF (state OFF in dumpsys display). With the screen awake, screencap returns real frames - usable for pixel analysis again (no image viewer here, so analysis stays numeric).
+- QS/CONTROL CENTER: after a SystemUI restart the plugin tree inflates: 12 qs_tile nodes (Bluetooth, Airplane mode, Mute, Flashlight, Screenshot, Battery saver, Xiaomi Share, Lock orientation, Screen Recorder, Cast, Hotspot, Workstation) + big_tile/media panel in a 4x3 grid at x936-1735, y1108-1708. BUT while the Control Center is expanded the NotificationShade window has mTouchableInsets=REGION with touchable region=SkRegion() (EMPTY): no touch can ever reach the CC, so wifi/other tiles are dead. The notification shade (middle swipe) has no region override and is touchable. Taps are delivered (power-key injection verified), so this is SystemUI/MIUI-plugin side.
+- Workaround attempt: Settings.System use_control_panel / force_use_control_panel = classic style. force_use_control_panel accepted 0, but use_control_panel is force-rewritten to 1 within ms by something in the stack, so classic style cannot be selected. Rotation with CC open resets CC content to empty and drops the bad region - not a usable workaround.
+- BLUR/GLASS: backgroundBlurRadius=0 on every SF layer (SystemUI never requests blur); QTI composer does not compose blur. Applied settings put global disable_window_blurs 1 (reversible) as the intended blur-less fallback.
+- COLOR: ColorDisplayManager clean (night display off, saturation off, reduce-bright off, color mode -1); display_color_mode was 258, reset to 0; captured frame averages R102 G105 B153 - blue channel present in the composition, no global blue crush found via adb.
+- KGSL: TTBR0 desync captures continue (hw pagetable != expected during context switches, e.g. hw=0x106588000 expected=0x1a3c5b000) with 0 GPU faults - the strongest candidate for the random artifacts/shaking; proper fix belongs in the transplanted KGSL TTBR0/context-switch path.
+- DSI/DSC path reports clean (slices=2 spp=2 chunk=450, panel errors=0).
+
+### ATT166 (CI module build failure root-caused and fixed) - no partition write
+
+- parity-build run 27 (261e1fc) FAILED in "Build kernel": modpost rejects drivers/kernelsu/kernelsu.ko - undefined symbols not exported to modules (path_umount, strncpy_from_user_nofault, __arm64_sys_close, kallsyms_lookup_size_offset, __tracepoint_sys_enter, __set_fixmap, copy_to_kernel_nofault, dcache_clean_inval_poc, init_mm, ns_get_path). kernelsu.ko was never built before because push builds compiled Image only; the new modules build exposed it.
+- Fix (tmp_repo b0ac077 pushed): scripts/config --disable KSU in the configure step (KernelSU unused on this stack), plus the build step now tees build.log and a failure() step publishes ci-out/build.log to ci-output so future failures are readable without a token. CI logs were retrieved via the stored git credential against the public API (no secret printed).
+
+### ATT167 (GPU glitch root cause found: highest-bank-bit never parsed; full crash capture) - no partition write
+
+- Captured a full user test session: 194 MB logcat + 9.7 MB dmesg via the persistent att93 supervisor service (logcat -b all, dmesg -w, 16M buffers).
+- a6xx_start WARNs on every GPU start (adreno_a6xx.c:736): highest_bank_bit is 0 because nothing in this hybrid tree parses qcom,highest-bank-bit (DTS says 16). a6xx_start then programs A6XX_RB_NC_MODE_CNTL / TPL1_NC_MODE_CNTL / SP_NC_MODE_CNTL / UCHE_MODE_CNTL with hbb=0 - wrong memory-bank swizzle for every GPU access.
+- Captured consequences: Settings ANRs (main thread in ViewRootImpl.destroyHardwareResources -> HardwareRenderer.nDestroy waiting on RenderThread stuck in ioctl_kgsl_cmdstream_waittimestampevent - timestamp never retired); SystemUI ANRs (NotificationShade 5 s input timeouts) and 2 SystemUI process deaths; Mi Video RenderThread SIGSEGV inside libGLESv2_adreno memcpy during HWUI draw; miui.misound (Dolby) crash: AudioEffect init ec7178ec-e5e1-4432-a3f4-4657e6795210 error -3 (audio_hw_socket connection refused).
+- The kgsl-fault-capture TTBR0 lines were re-analysed: racy observation with one-switch lag, not a real desync - not the artifact cause.
+- Fix prepared and pushed (400a454): patches/0003-kgsl-highest-bank-bit-from-dt.patch reads the DT property in a6xx_init; the workflow applies it on every build. CI rebuilding (also carries the camera/venus modules and the KernelSU modpost fix).
+
+### ATT168 (CI run 28 failure analysed; camera toolchain + publish fix) - no partition write
+
+- Run 28 (b0ac077): kernel Image + modules BUILT OK (KernelSU fix effective). Failed in the external camera build: it ran under gcc 13.3 while the kernel was built with clang 20.1.8, so gcc rejected -fsanitize=kcfi, -fsplit-lto-unit, -mllvm etc. Fix: LLVM=1 on the external camera build/install invocations (2d547b2).
+- The failure-log publish step itself failed: git checkout -B ci-output kept main's .github/workflows/parity-build.yml in the tree, and the Actions app token may not update workflow files ("refusing to allow a GitHub App to create or update workflow ... without workflows permission"). Both publish steps now run git checkout origin/ci-output -- .github first, so the commit contains only ci-out changes.
+- Run 29 (400a454, hbb fix) still in progress; run 30 (2d547b2) queued. Wakeup scheduled to verify.
+
+### ATT169 (camera toolchain dead-end -> sig-free module loading; publish path fixed) - no partition write
+
+- Run 30 (2d547b2): hbb patch applied and the kernel built; external camera build now used clang but failed on missing generated asm/compiler.h (external Kbuild LINUXINCLUDE juggling). The failure-log publish then failed on `git checkout origin/ci-output -- .github` (single-branch clone has no such ref).
+- Decision: the author's camera.ko/venus modules already have matching vermagic, so instead of fighting the external build we disable MODULE_SIG_FORCE (scripts/config in the configure step) and can insmod his vendor_dlkm modules. Camera build kept but continue-on-error so it no longer blocks ci-output.
+- Publish steps rewritten: `git fetch origin ci-output` + `git checkout -B ci-output FETCH_HEAD` before writing, and modules are staged in ci-modules/ until publish (bfa7b96). Run 31 started; wakeup scheduled.
+
+### ATT170 (run 31: kernel built, staging failed on host strip; fixed) - no partition write
+
+- Run 31 (bfa7b96): kernel Image + all modules BUILT (no errors in build.log; published to ci-output as build.log via the new failure step - the mechanism works). Failure was in "Stage camera and media modules": modules_install ran without LLVM=1, so host binutils strip could not recognise the arm64 aes-neon-blk.ko (INSTALL_MOD_STRIP=1). Camera external build still fails on asm/compiler.h (tolerated, continue-on-error).
+- Fix (04363e9): LLVM=1 on both modules_install invocations (llvm-strip handles aarch64). Run 32 started; wakeup scheduled.
+
+### ATT171 (run 32: staging python copied modules by basename; fixed) - no partition write
+
+- Run 32 (04363e9): kernel build OK, modules_install+STRIP+SIGN OK with llvm-strip, depmod OK. The staging python then failed with FileNotFoundError on venus-core.ko because modules.dep lists modules by their subdirectory path (kernel/drivers/media/platform/qcom/venus/venus-core.ko) while the script copied from the modules root by basename. The external camera modules_install (invoked directly without KERNEL_SRC/M) fails as expected and is tolerated.
+- Fix (4962965): keep a basename->relative-path map from modules.dep and copy from the real path. Run 33 started; wakeup scheduled.
+
+### ATT172-177 (camera/venus modules load; parity black screen isolated from hbb) - boot_b written (rolled back)
+
+- Flashed out/rebuilt/boot_b_ci33.img (CI Image 2b03310c + venus/videocc modules from ci-output, verified against SHA256SUMS).
+- Booted 57 s, adb OK, but the display stays black (screencap all-zero while the screen is ON; DSI PLL(0) lock failed lines appear in dmesg). This matches the black-screen behavior already recorded for parity builds in the lost session.
+- Camera bring-up on this kernel: insmod venus-core/venus-dec/venus-enc/videocc-sm8250 (CI-signed) and menguizzz camera.ko all rc=0. Spectra initialized ("All components bound successfully"), /dev/video0-1, media0-1 and 13 v4l-subdevs appeared, and the camera provider went from stopped to running with CCI powered. dumpsys media.camera still lists 0 camera devices (userspace sensor layer not complete yet).
+- A/B test: flashed the pre-hbb parity Image (EA186F04, from ci-output 2e7f69e): capture is ALSO all black. So the hbb patch is exonerated for the black screen; the regression lives in the parity build family.
+- Live DT confirms qcom,highest-bank-bit = 16 on the GPU node (kgsl-3d0@3d00000, chipid 6050002), so the hbb patch does change behavior vs the working kernel (which effectively runs 0) - to be re-evaluated separately.
+- Restored boot_b to out/boot_b_att85_full.img: boot_completed 53 s, capture has real content (R59 G56 B122) - VERIFIED.
+- Next experiment queued (7c73c2e): parity build WITHOUT the adsp fragment to isolate whether the ADSP/QRTR/GLINK config causes the black display.
+
 ### ATT178 (HYPOTHESIS + build: promote the SRAM-init skip to a proper fix) - no device write
 
 - CORRECTION to ATT172-177: "the regression lives in the parity build family" is WRONG. The working ATT85 kernel is itself a dc423ac build (run 49897508772) carrying the debug-gated SRAM-init skip and the touch-resume patch, flashed permanently at ATT83. The black parity builds are the same family WITHOUT the skip.
@@ -585,3 +664,10 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - ATT178 hypothesis VERIFIED on device: CI Image 62E3CD65 (bb10e25, modules+config hash-verified against ci-output SHA256SUMS) repacked into boot_b over the ATT85 ramdisk (out/rebuilt/boot_b_att178.img). Boot 50 s, capture avg R59 G56 B122 (real content, display works). Kernel counters (probe dmesg): CP protected-mode errors 0 (was 32), GPU hang 0 (was 32), gpu fault 0 (was 46), ptbase mismatch 0. venus-core/venus-dec/venus-enc/videocc-sm8250/camera insmod all rc=0; /dev/video0-1, media0-1, 13 v4l-subdevs; venus probe fails later on missing venus.mdt firmware (error -2, then -22) because it lives only in /vendor/firmware_mnt/image; camera provider runs (pid) with 0 camera devices (sensor enumeration pending).
 - The kernel is kept flashed as the new working boot (slot B).
 - ATT185 (touch): the ATT178 build lacked the touch-resume fix, so touch died after the first blank (known ATT75 root cause). The nt36xxx patch is promoted from patches-debug to patches/0005 and applied unconditionally (workflow edit); tablet rebooted to restore touch in the meantime.
+
+### ATT192-202 (v6 ROM: media stack baked and verified) - vendor_b written (v6)
+
+- v6 vendor image (621,293,568 B, fits the 623,222,784 B partition) = vendor_att146 content plus: original mengguizzz composer restored, 13 venus firmware files in /vendor/firmware (venus.mdt..venus.b1x copied from /vendor/firmware_mnt/image), camera.ko + venus-core/dec/enc.ko + videocc-sm8250.ko in /vendor/lib/modules, and pipa-boot-bake.sh loads them after boot (block moved before the infinite watchdog loop).
+- Two failures found and fixed on the way: mkfs.erofs SIGBUS under memory pressure (root probe + drop_caches), and a failed fastboot flash of an empty file left vendor_b zero-length in super metadata -> init fatal reboot -> recovery. Reflashing a valid image restored it; pstore evidence saved in tmp_inspect/crash_*.txt.
+- RESULT (VERIFIED on v6): boots 51 s, display capture R60 G57 B122 (works), lsmod at boot has all 5 modules, /dev/video0=qcom-venus-decoder, video1=qcom-venus-encoder, video2=cam-req-mgr, video3=cam_sync, 13 cam subdevs. Venus firmware now loads (no -2 error).
+- Remaining on v6: text scrambling/CC flicker (composer present errors), sensors (adsprpc port), camera userspace sensor enumeration (0 devices), Dolby/audio effects (DSP), Mi Video encode configure error.
