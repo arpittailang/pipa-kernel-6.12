@@ -563,3 +563,12 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - Environment: gh CLI not installed on this host (git is); the user states GitHub CI authorization is already given, so kernel builds can proceed once a push mechanism is available.
 - Candidate next fixes before kernel work (all vendor-side, flashable via fastbootd): add vendor.display.color@1.5 to /vendor/etc/vintf/manifest.xml; stop or fix the hvdcp_opti crash loop; consider disabling qrtr-ns until ADSP works.
 
+
+### ATT178 (HYPOTHESIS + build: promote the SRAM-init skip to a proper fix) - no device write
+
+- CORRECTION to ATT172-177: "the regression lives in the parity build family" is WRONG. The working ATT85 kernel is itself a dc423ac build (run 49897508772) carrying the debug-gated SRAM-init skip and the touch-resume patch, flashed permanently at ATT83. The black parity builds are the same family WITHOUT the skip.
+- Hypothesis: the CP perf-counter SRAM clear+wait submitted in a6xx_rb_context_switch and the preemption postamble can never complete because the CP protect table blocks writes to A6XX_RBBM_PERFCTR_SRAM_INIT_CMD (0x50e); the CP stalls, pagetable switches never execute, GL contexts fault (status 00800005) and RenderThread blocks in ioctl_kgsl_cmdstream_waittimestampevent. Skipping the blocked clear+wait as a NON-debug fix restores GPU progress.
+- Evidence: ATT66 capture (cp_protect_cntl=b, SRAM init status 0, protected 0x50e write); ATT67 protect-table analysis (span covers 0x50e); ATT68 controlled test (skip active: 0 CP errors / 0 gpu faults / 0 hangs; boot animation appeared); ATT83 (same skip in the permanently flashed kernel: 0 gpu faults, interactive UI).
+- Change: patches/0004-kgsl-skip-blocked-perfctr-sram-init.patch (50 insertions over 4 files, no CONFIG gate, no logging, predicate over the core protect table) applied to every build. The hbb patch (0003) is NOT applied in this build (the working kernel runs bank bit 0; its benefit is unproven). adsp fragment stays disabled. ccache added to the workflow (no binary change).
+- Predicted result: CI kernel boots; screencap has real content (display works); dmesg has no "CP | Protected mode error", no "GPU hang detected", no "gpu fault"; venus/camera/videocc modules load (sig enforcement off).
+- Falsification: display still black, or CP protected-write / gpu fault lines still appear, or the protect predicate returns false on the real table (no skip, faults unchanged).

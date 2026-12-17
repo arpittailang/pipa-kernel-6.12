@@ -73,10 +73,10 @@ jobs:
           git -C kernel checkout ${{ inputs.upstream_sha || 'dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0' }}
           git -C kernel rev-parse HEAD
 
-      - name: Apply KGSL highest-bank-bit fix
+      - name: Apply KGSL perfctr SRAM-init fix
         run: |
           set -euo pipefail
-          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches/0003-kgsl-highest-bank-bit-from-dt.patch"
+          git -C kernel apply --verbose "$GITHUB_WORKSPACE/patches/0004-kgsl-skip-blocked-perfctr-sram-init.patch"
           git -C kernel diff --stat
 
       - name: Apply qseecom keymaster dump patch
@@ -110,9 +110,17 @@ jobs:
           curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/llvm.gpg
           echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/noble/ llvm-toolchain-noble-20 main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
-          sudo apt-get install -y clang-20 lld-20 llvm-20 libclang-20-dev bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod
+          sudo apt-get install -y clang-20 lld-20 llvm-20 libclang-20-dev bc bison flex libssl-dev libelf-dev lz4 zstd cpio libdw-dev e2fsprogs kmod ccache
           echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
           clang --version | head -1
+
+      - name: ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ inputs.upstream_sha || 'dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0' }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ inputs.upstream_sha || 'dc423ac5e0cd1c7a963ab5974c6ef1925aa660f0' }}-
 
       - name: Rust toolchain and bindgen (CONFIG_RUST, Rust ashmem)
         run: |
@@ -176,7 +184,10 @@ jobs:
       - name: Build kernel
         run: |
           set -o pipefail
-          make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules 2>&1 | tee build.log
+          export CCACHE_DIR="$HOME/.cache/ccache" CCACHE_MAXSIZE=2G
+          ccache -z
+          make -C kernel LLVM=1 CC="ccache clang" ARCH=arm64 -j"$(nproc)" Image modules 2>&1 | tee build.log
+          ccache -s
 
       - name: Build external camera drivers against this kernel
         continue-on-error: true

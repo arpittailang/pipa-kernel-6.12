@@ -1,0 +1,105 @@
+diff --git a/drivers/gpu/msm/adreno_a6xx.c b/drivers/gpu/msm/adreno_a6xx.c
+index ca3cb71..54d956c 100644
+--- a/drivers/gpu/msm/adreno_a6xx.c
++++ b/drivers/gpu/msm/adreno_a6xx.c
+@@ -271,6 +271,35 @@ static void a6xx_protect_init(struct adreno_device *adreno_dev)
+ 	}
+ }
+ 
++/*
++ * a6xx_protect_range_covers() - Check if a protect span covers a register
++ * @regs: protect table of the target
++ * @reg: register dword offset
++ *
++ * Protect spans block CP writes to covered registers (struct
++ * adreno_protected_regs documents noaccess=0 as "can be read but not
++ * written"), so a covered register can never be written by the CP.
++ */
++static bool a6xx_protect_range_covers(const struct adreno_protected_regs *regs,
++		u32 reg)
++{
++	int i;
++
++	for (i = 0; regs[i].reg; i++) {
++		if (reg >= regs[i].start && reg <= regs[i].end)
++			return true;
++	}
++	return false;
++}
++
++bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev)
++{
++	const struct adreno_a6xx_core *a6xx_core = to_a6xx_core(adreno_dev);
++
++	return a6xx_protect_range_covers(a6xx_core->protected_regs,
++			A6XX_RBBM_PERFCTR_SRAM_INIT_CMD);
++}
++
+ static inline unsigned int
+ __get_rbbm_clock_cntl_on(struct adreno_device *adreno_dev)
+ {
+diff --git a/drivers/gpu/msm/adreno_a6xx.h b/drivers/gpu/msm/adreno_a6xx.h
+index 90b6941..99c27cc 100644
+--- a/drivers/gpu/msm/adreno_a6xx.h
++++ b/drivers/gpu/msm/adreno_a6xx.h
+@@ -434,6 +434,16 @@ void a6xx_reset_preempt_records(struct adreno_device *adreno_dev);
+  */
+ bool a6xx_irq_pending(struct adreno_device *adreno_dev);
+ 
++/**
++ * a6xx_perfctr_sram_init_blocked - Check if the CP may write RBBM_PERFCTR_SRAM_INIT_CMD
++ * @adreno_dev: Handle to the adreno device
++ *
++ * Return true if the target's protect table blocks CP writes to
++ * A6XX_RBBM_PERFCTR_SRAM_INIT_CMD. A blocked write can never complete, so the
++ * perf-counter SRAM clear-and-wait sequence must not be submitted.
++ */
++bool a6xx_perfctr_sram_init_blocked(struct adreno_device *adreno_dev);
++
+ #ifdef CONFIG_QCOM_KGSL_CORESIGHT
+ void a6xx_coresight_init(struct adreno_device *device);
+ #else
+diff --git a/drivers/gpu/msm/adreno_a6xx_preempt.c b/drivers/gpu/msm/adreno_a6xx_preempt.c
+index 771f6bd..27c0b15 100644
+--- a/drivers/gpu/msm/adreno_a6xx_preempt.c
++++ b/drivers/gpu/msm/adreno_a6xx_preempt.c
+@@ -733,7 +733,7 @@ int a6xx_preemption_init(struct adreno_device *adreno_dev)
+ 	 * Insert PM4 packets in device scratch buffer to clear perfcounters. This should
+ 	 * be in *device->scratch* so that userspace cannot access it.
+ 	 */
+-	if (!adreno_dev->perfcounter) {
++	if (!adreno_dev->perfcounter && !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 		u32 *postamble = device->scratch->hostptr + SCRATCH_POSTAMBLE_OFFSET;
+ 		u32 count = 0;
+ 
+diff --git a/drivers/gpu/msm/adreno_a6xx_ringbuffer.c b/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
+index ee6bf49..eafa04b 100644
+--- a/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
++++ b/drivers/gpu/msm/adreno_a6xx_ringbuffer.c
+@@ -85,8 +85,14 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
+ 
+ 	if (adreno_drawctxt_get_pagetable(rb->drawctxt_active) != pagetable) {
+ 
+-		/* Clear performance counters during context switches */
+-		if (!adreno_dev->perfcounter) {
++		/*
++		 * Clear performance counters during context switches. Skip the
++		 * clear-and-wait when the protect table blocks CP writes to the
++		 * init register: the write can never complete and the status
++		 * wait would never be satisfied.
++		 */
++		if (!adreno_dev->perfcounter &&
++		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 			cmds[count++] = cp_type4_packet(A6XX_RBBM_PERFCTR_SRAM_INIT_CMD, 1);
+ 			cmds[count++] = 0x1;
+ 		}
+@@ -95,7 +101,8 @@ static int a6xx_rb_context_switch(struct adreno_device *adreno_dev,
+ 			pagetable, &cmds[count]);
+ 
+ 		/* Wait for performance counter clear to finish */
+-		if (!adreno_dev->perfcounter) {
++		if (!adreno_dev->perfcounter &&
++		    !a6xx_perfctr_sram_init_blocked(adreno_dev)) {
+ 			cmds[count++] = cp_type7_packet(CP_WAIT_REG_MEM, 6);
+ 			cmds[count++] = 0x3;
+ 			cmds[count++] = A6XX_RBBM_PERFCTR_SRAM_INIT_STATUS;
