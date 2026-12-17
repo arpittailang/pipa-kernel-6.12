@@ -547,6 +547,14 @@ Source: exact Developer tree at 5cfb321e (drivers/gpu/msm and drivers/media/plat
 - ci-output stayed at a973842 across three 15-minute checks; builds for 80c7d76 (parity base + gate overrides) and c59acea (README) have not published. `gh` is unavailable on this host, so the Actions run status cannot be read locally - check the workflow runs on GitHub.
 - Everything for the next boot test is already prepared: configs/pipa.fragment carries the ADSP/QRTR/GLINK additions and the gate overrides; scripts/repack-boot.py reproduces the current boot image byte-exactly; rollback is out/boot_b_att85_full.img and backup/att57/*. The next session should re-check `git ls-remote origin ci-output` before repacking boot_b.
 
+### ATT144-146 (crash-loop reduction verified on device) - vendor_b writes
+
+- ATT144 (repo efd52e7): parity-build now triggers on push, merges configs/adsp.fragment (ADSP/QRTR/GLINK/SMD) on top of the known-booting parity config, and publishes its Image to ci-output; ack-build publishes to ci-output-ack so the two pipelines cannot overwrite each other.
+- vendor_att144.img (3C868454...) = ATT117 content + display.color@1.5 manifest entry + hvdcp_opti oneshot, with mengguizzz's composer restored (extracted from vendor_att117: EC68B112). Flashed, boot 58 s. hvdcp: 0 starts (fixed). Color HAL still failed - now on the missing vendor.display.postproc VINTF entry.
+- vendor_att146.img (654E565E...) adds vendor.display.postproc@1.0::IDisplayPostproc/default to the manifest and makes the camera provider oneshot (its kernel driver is absent; it was SIGABRT-restarting every 5 s). Flashed, boot 62 s. VERIFIED after boot: display-color-hal-1-0 running, hvdcp 0 starts, camera provider not restarting, 0 presentOrValidate errors this boot.
+- Remaining restart loops: vendor.qrtr-ns (15x - needs ADSP/QRTR transports), hyperos4-eye-comfort (14x, rc restart_period), pipa-charge-thermal (3x, no battery cooling node). CPU burn remains from sscrpcd/adsprpcd/cdsprpcd (~38 % combined) waiting on the ADSP.
+- Current flashed stack: boot_b ATT85 kernel, vendor_boot_b ATT85 console fix, vendor_b vendor_att146.
+
 ### ATT108 (full-tablet sweep: Settings tour, crash-loop census, feature matrix) - no write
 
 - Full report: docs/BUG_SWEEP.md. Settings tour: 29/30 standard pages open (Status: ok, no Settings crash); only android.settings.DATA_USAGE_SETTINGS does not resolve (activity exists - intent-filter difference).

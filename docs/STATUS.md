@@ -10,7 +10,7 @@ Kernel: 6.12.119-android16 ACK-based port in this repo.
 |---|---|---|
 | boot_b | working debug kernel + ramdisk (out/boot_b_att85_full.img) | 38B25B6057F58BFE68422FA71B1A602CD6CDB72568A26872914D1F9A0253C564 |
 | vendor_boot_b | console fix: console=tty0 removed (out/vendor_boot_b_notty0.img) | C3735A9B20A006DC0DC4173CCA39D0656D87DBA104AC27E5E9251BE2AD562D21 |
-| vendor_b | baked fixes incl. pen/keyboard + debug probe (out/vendor_att117.img) | 312A36044642B3313D171AC5C7684171F61EA749DEA9B997F9326074576A5545 |
+| vendor_b | loop fixes + pen/keyboard bake + debug probe (out/vendor_att146.img) | 654E565E31E449DC7331AB1BD33F1EDB5F4ED7885332A1555BED2EAC08DF73E0 |
 
 Rollback sources: backup/att57/{boot_b,vendor_boot_b,vendor_b}.img (workspace), and the out/*.img files above.
 Flash path: fastboot (bootloader) for physical partitions; fastbootd (`adb reboot fastboot`) for logical ones (vendor_b etc.).
