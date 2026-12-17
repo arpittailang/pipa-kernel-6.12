@@ -148,6 +148,9 @@ jobs:
           if [ "${{ inputs.debug_kgsl_capture }}" = "true" ]; then
             scripts/config --set-val QCOM_KGSL_FAULT_CAPTURE y
           fi
+          # ATT166: KernelSU is unused on this stack and kernelsu.ko fails modpost
+          # (unexported symbols) as soon as the modules build runs.
+          scripts/config --disable KSU
           # ATT144: extra drivers on top of the author's config (ADSP/QRTR/GLINK for sensors)
           scripts/kconfig/merge_config.sh -m .config ../configs/adsp.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
@@ -161,7 +164,8 @@ jobs:
 
       - name: Build kernel
         run: |
-          make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules
+          set -o pipefail
+          make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules 2>&1 | tee build.log
 
       - name: Build external camera drivers against this kernel
         run: |
@@ -221,6 +225,18 @@ jobs:
           (cd ci-out && sha256sum Image pipa.config modules/* > SHA256SUMS)
           git add -f ci-out
           git commit -qm "parity ci output for ${GITHUB_SHA}"
+          git push -f origin ci-output
+
+      - name: Publish build failure log to ci-output
+        if: failure()
+        run: |
+          git config user.email ci@ci
+          git config user.name ci
+          git checkout -B ci-output
+          mkdir -p ci-out
+          tail -c 300000 build.log > ci-out/build.log || true
+          git add -f ci-out/build.log
+          git commit -qm "build failure log for ${GITHUB_SHA}"
           git push -f origin ci-output
 
       - name: Stage and package vendor_dlkm
