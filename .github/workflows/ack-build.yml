@@ -55,10 +55,11 @@ jobs:
           sed -i '/^endmenu/i source "drivers/kernelsu/Kconfig"' kernel/drivers/Kconfig
           tail -2 kernel/drivers/Makefile
           grep -n 'drivers/kernelsu/Kconfig' kernel/drivers/Kconfig
-      - name: Configure (gki_defconfig + pipa fragment)
+      - name: Configure (gki_defconfig + parity base + pipa fragment)
         run: |
           cd kernel
           make LLVM=1 ARCH=arm64 gki_defconfig
+          scripts/kconfig/merge_config.sh -m .config ../configs/parity.config
           scripts/kconfig/merge_config.sh -m .config ../configs/pipa.fragment
           make LLVM=1 ARCH=arm64 olddefconfig
           grep -q '^CONFIG_KSU=y' .config || { echo "ERROR: CONFIG_KSU did not resolve to y"; grep -n KSU .config || true; exit 1; }
