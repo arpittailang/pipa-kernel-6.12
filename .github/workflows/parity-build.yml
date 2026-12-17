@@ -161,34 +161,67 @@ jobs:
 
       - name: Build kernel
         run: |
-          if [ -n "${{ inputs.vendor_dlkm_size_mb }}" ]; then
-            make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules
-          else
-            make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image
-          fi
-
-      - name: Publish built Image to ci-output branch
-        run: |
-          set -euo pipefail
-          git config user.email ci@ci
-          git config user.name ci
-          git checkout -B ci-output
-          rm -rf ci-out
-          mkdir -p ci-out
-          cp kernel/arch/arm64/boot/Image ci-out/Image
-          cp kernel/.config ci-out/pipa.config
-          (cd ci-out && sha256sum Image pipa.config > SHA256SUMS)
-          git add -f ci-out
-          git commit -qm "parity ci output for ${GITHUB_SHA}"
-          git push -f origin ci-output
+          make -C kernel LLVM=1 ARCH=arm64 -j"$(nproc)" Image modules
 
       - name: Build external camera drivers against this kernel
-        if: inputs.vendor_dlkm_size_mb != ''
         run: |
           set -euo pipefail
           git clone --depth=1 "$EXTERNAL_REPO" external
           make -C kernel M="$PWD/external/camera" modules \
             CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera
+
+      - name: Stage camera and media modules for ci-output
+        run: |
+          set -euo pipefail
+          REL=$(make -s -C kernel kernelrelease)
+          STAGE="$PWD/stage-ci"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE"
+          make -C kernel INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 modules_install
+          make -C external/camera INSTALL_MOD_PATH="$STAGE" INSTALL_MOD_STRIP=1 \
+            CAMERA_KERNEL_ROOT="$PWD/external/camera" KERNEL_ROOT="$PWD/kernel" MODNAME=camera modules_install
+          depmod -b "$STAGE" "$REL"
+          MODDIR="$STAGE/lib/modules/$REL"
+          mkdir -p ci-out/modules
+          python3 - "$MODDIR" <<'PY'
+          import os, shutil, sys
+          moddir = sys.argv[1]
+          dep = {}
+          for line in open(os.path.join(moddir, 'modules.dep')):
+              lhs, rhs = line.strip().split(':', 1)
+              dep[os.path.basename(lhs)] = [os.path.basename(x) for x in rhs.split() if x]
+          want = ['camera.ko', 'venus-core.ko', 'venus-dec.ko', 'venus-enc.ko', 'videocc-sm8250.ko']
+          order, seen = [], set()
+          def visit(n):
+              if n in seen or n not in dep:
+                  return
+              seen.add(n)
+              for x in dep[n]:
+                  visit(x)
+              order.append(n)
+          for n in want:
+              visit(n)
+          for n in order:
+              shutil.copy(os.path.join(moddir, n), os.path.join('ci-out/modules', n))
+          with open('ci-out/modules/modules.load', 'w') as f:
+              f.write('\n'.join(n[:-3] for n in order) + '\n')
+          print('staged:', order)
+          PY
+          ls -l ci-out/modules
+
+      - name: Publish built Image and modules to ci-output branch
+        run: |
+          set -euo pipefail
+          git config user.email ci@ci
+          git config user.name ci
+          git checkout -B ci-output
+          mkdir -p ci-out
+          cp kernel/arch/arm64/boot/Image ci-out/Image
+          cp kernel/.config ci-out/pipa.config
+          (cd ci-out && sha256sum Image pipa.config modules/* > SHA256SUMS)
+          git add -f ci-out
+          git commit -qm "parity ci output for ${GITHUB_SHA}"
+          git push -f origin ci-output
 
       - name: Stage and package vendor_dlkm
         if: inputs.vendor_dlkm_size_mb != ''
